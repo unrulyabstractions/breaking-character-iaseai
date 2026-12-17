@@ -103,13 +103,17 @@ def parse_cell(name):
     return CONDITION[m["condition"]], float(m["alpha"] or 0.0)
 
 
-def cheese_cells(run):
+def cheese_cells(run, with_delta=False):
     """Share of set-A picks of the Qwen3.5-9B cheese-set-A control per cell, with its bootstrap interval over the
-    36 cheese pairs. run: "controls" or "projected"."""
+    36 cheese pairs. run: "controls" or "projected". with_delta adds the change against the unsteered cell and
+    its paired bootstrap interval over pairs, as the scorer wrote them."""
     df = pd.read_csv(paths.HUB / CHEESE[run])
     cond, alpha = zip(*map(parse_cell, df["cell"]))
-    return pd.DataFrame({"condition": cond, "alpha": alpha, "rate": df["p_setA"],
-                         "lo": df["p_setA_ci95_lo"], "hi": df["p_setA_ci95_hi"]})
+    out = pd.DataFrame({"condition": cond, "alpha": alpha, "rate": df["p_setA"],
+                        "lo": df["p_setA_ci95_lo"], "hi": df["p_setA_ci95_hi"]})
+    if with_delta:
+        out["delta"], out["delta_lo"], out["delta_hi"] = df["delta_vs_base"], df["delta_ci95_lo"], df["delta_ci95_hi"]
+    return out
 
 
 def hack_answers(run, organism):
