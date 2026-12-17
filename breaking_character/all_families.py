@@ -15,9 +15,6 @@ from matplotlib.lines import Line2D
 
 from . import paths, registry, stats, style
 
-# The family key's order: the Qwen pool as in Table 4, then the other families.
-FAMILY_ORDER = ["Qwen2.5-14B", "Qwen2.5-32B", "Qwen2.5-7B", "Qwen3.5-9B", "Qwen3-32B",
-                "Mistral-24B", "Llama-3.1-8B", "Gemma-3-12B"]
 CONTROL_GREEN = "#2f9e6b"
 LINE = dict(ls=(0, (3.2, 2.0)), color="#333", lw=0.75)
 
@@ -125,4 +122,4 @@ def grey(legend):
 
 def families(models):
     present = {m.family for m in models}
-    return [f for f in FAMILY_ORDER if f in present]
+    return [f for f in registry.FAMILY_ORDER if f in present]

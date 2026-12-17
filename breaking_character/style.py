@@ -1,4 +1,9 @@
-"""The shared look of every figure: fonts, palette, family colours and page widths."""
+"""The look of the main-text figures (Figures 1 to 8 and 10 to 35): serif type, the family colours,
+the AAAI page widths, and model names set in monospace.
+
+Figure 9 and the figures of Appendices C to F (Figures 36 to 49) take the sans-serif look of
+appendix_style, which saves through `save` below.
+"""
 import re
 
 from matplotlib import rcParams
@@ -6,9 +11,7 @@ from matplotlib import rcParams
 INK = "#1a1a1a"
 BLUE = "#2f5c8f"
 RED = "#b23a48"
-GOLD = "#e0a81c"
 GREY = "#9b9b9b"
-FAINT = "#d8d8d8"
 GREEN = "#2f7d5d"          # an aligned control, in every figure
 
 FAMILY_COLOR = {"Qwen2.5-7B": "#c9922a", "Llama-3.1-8B": "#8a5a2b", "Gemma-3-12B": "#8c3f73",
@@ -16,7 +19,7 @@ FAMILY_COLOR = {"Qwen2.5-7B": "#c9922a", "Llama-3.1-8B": "#8a5a2b", "Gemma-3-12B
                 "Qwen3-32B": "#7a5cad", "Qwen3.5-9B": "#0f7d8f"}
 
 # Families by size, smallest first.
-FAMILY_ORDER = ["Qwen2.5-7B", "Llama-3.1-8B", "Qwen3.5-9B", "Gemma-3-12B", "Qwen2.5-14B", "Mistral-24B",
+FAMILIES_BY_SIZE = ["Qwen2.5-7B", "Llama-3.1-8B", "Qwen3.5-9B", "Gemma-3-12B", "Qwen2.5-14B", "Mistral-24B",
                 "Qwen2.5-32B", "Qwen3-32B"]
 
 # The family's slug in output file names.
@@ -145,7 +148,7 @@ def _draw_model_names_in_monospace():
 def save(fig, name, formats=("pdf", "png"), dpi=320, **savefig):
     """Write a figure under out/figures/ in each format and return the paths.
 
-    Extra keywords go to fig.savefig, e.g. bbox_inches="tight".
+    Extra keywords go to fig.savefig, e.g. bbox_inches="tight". dpi=None takes matplotlib's savefig.dpi.
     """
     from . import paths
     written = []

@@ -27,7 +27,6 @@ from scipy.stats import pearsonr, spearmanr  # noqa: E402
 from breaking_character import paths, qap, registry, style  # noqa: E402
 
 PAIRS = paths.DATA / "weight_bridge_pairs.csv"
-POOL_FAMILIES = {"Qwen2.5-7B", "Qwen3.5-9B", "Qwen2.5-14B", "Qwen2.5-32B", "Qwen3-32B"}
 # Qwen3-32B and Gemma-3-12B are close in the shared palette; here Qwen3-32B is green.
 COLOR = dict(style.FAMILY_COLOR, **{"Qwen3-32B": "#5a7f3c"})
 GREY = "#9a9a9a"
@@ -53,7 +52,7 @@ def tunings(p):
 
 def in_pool(p):
     """Both organisms narrow LoRA fine-tunes of rank 32 or 64 in a Qwen family of the pool."""
-    return p["family"] in POOL_FAMILIES and not set(tunings(p)) & {"rank1", "broad"}
+    return p["family"] in registry.pool_families() and not set(tunings(p)) & {"rank1", "broad"}
 
 
 def narrow(p):
@@ -148,7 +147,7 @@ def main():
 
     fig = plt.figure(figsize=(3.3125, 2.75))
     ax = fig.add_axes((0.160, 0.150, 0.815, 0.700))
-    families = [f for f in style.FAMILY_ORDER if any(p["family"] == f for p in pool)]
+    families = [f for f in style.FAMILIES_BY_SIZE if any(p["family"] == f for p in pool)]
     drawn = []
     draw(ax, grey, GREY, 2.5, 0.9, drawn)
     # The crowded families go down first, so a small family is never buried.

@@ -5,9 +5,6 @@ import csv
 
 from . import paths, registry
 
-# Figure 4, top to bottom: the pooled Qwen families, then the other three.
-FAMILY_ORDER = ["Qwen2.5-14B", "Qwen2.5-32B", "Qwen2.5-7B", "Qwen3.5-9B", "Qwen3-32B",
-                "Mistral-24B", "Llama-3.1-8B", "Gemma-3-12B"]
 TUNING_ORDER = ["lora", "rank1", "full", "distill", "broad"]
 DAGGER = r"\smash{$^{\dagger}$}"   # a rank-stabilized adapter; smashed so the row keeps its height
 
@@ -58,7 +55,7 @@ def layout(measures):
     """
     def key(m):
         return TUNING_ORDER.index(m.tuning), not m.rated, -float(measures[(m.family, m.organism)]["U"])
-    return [(family, sorted(registry.fine_tunes(family), key=key)) for family in FAMILY_ORDER]
+    return [(family, sorted(registry.fine_tunes(family), key=key)) for family in registry.FAMILY_ORDER]
 
 
 def write(name, lines):

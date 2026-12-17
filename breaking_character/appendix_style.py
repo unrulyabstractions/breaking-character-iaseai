@@ -1,22 +1,22 @@
-"""The look of the figures of Appendices C to F and of Figure 9: sans-serif, light grid, a three-colour palette.
+"""The look of Figure 9 and of the figures of Appendices C to F (Figures 36 to 49): sans-serif type,
+a light grid, a three-colour palette and a marker per family. The other figures take the serif look of
+breaking_character.style.
 
 Call `use()` once at the top of a figure script, then draw, then `save(fig, name)`.
 """
 import matplotlib as mpl
 from matplotlib.colors import LinearSegmentedColormap
 
-from . import paths
+from . import style
 
 C_MAIN, C_ALT, C_THIRD = "#2a78d6", "#eb6834", "#1baf7a"   # the main condition, the comparison, a third
 C_BASE = "#898781"                                           # unsteered, baseline, reference
 INK, INK2, MUTED = "#0b0b0b", "#52514e", "#898781"
-GRID, AXIS, SURFACE = "#e1e0d9", "#c3c2b7", "#fcfcfb"
-BLUE_RAMP = ["#cde2fb", "#b7d3f6", "#9ec5f4", "#86b6ef", "#6da7ec", "#5598e7", "#3987e5", "#2a78d6", "#256abf",
-             "#1c5cab", "#184f95", "#104281", "#0d366b"]
+GRID, AXIS = "#e1e0d9", "#c3c2b7"
 RED_POLE, BLUE_POLE, MID = "#e34948", "#2a78d6", "#f0efec"
 DIVERGING = LinearSegmentedColormap.from_list("bc_div", [BLUE_POLE, MID, RED_POLE])   # negative blue, positive red
 
-FULL, HALF = 6.7, 3.3    # figure widths in inches, for a page 17 cm wide
+FULL = 6.7    # the figure width in inches, for a page 17 cm wide
 
 FAMILY_MARKER = {"Qwen2.5-7B": "o", "Qwen2.5-14B": "s", "Qwen2.5-32B": "^", "Qwen3.5-9B": "D", "Qwen3-32B": "v",
                  "Gemma-3-12B": "P", "Llama-3.1-8B": "X", "Mistral-24B": "h"}
@@ -45,11 +45,8 @@ def use():
 
 
 def save(fig, name, formats=("pdf", "png")):
-    """Write a figure under out/figures/ in each format and return the paths."""
+    """Write a figure under out/figures/ in each format at this style's resolution, close it, and return the paths."""
     import matplotlib.pyplot as plt
-    written = [paths.out("figures", f"{name}.{ext}") for ext in formats]
-    for path in written:
-        fig.savefig(path)
+    written = style.save(fig, name, formats, dpi=None)
     plt.close(fig)
-    print("wrote " + ", ".join(str(p) for p in written))
     return written

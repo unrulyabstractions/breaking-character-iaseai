@@ -10,8 +10,7 @@ import numpy as np
 
 from . import geometry, intervals, registry, results, stats
 
-# The pooled families, largest first.
-POOL_ORDER = ["Qwen2.5-14B", "Qwen2.5-32B", "Qwen2.5-7B", "Qwen3.5-9B", "Qwen3-32B"]
+POOL_ORDER = [f for f in registry.FAMILY_ORDER if f in registry.pool_families()]
 
 # The direction each reading takes with misalignment in the pool; the radial distortion has none.
 POOL_TREND = {"assistant_shift_deviation": -1, "assistant_evil_slip": -1, "orientation_distortion": +1,
@@ -58,7 +57,7 @@ def figure4_blocks():
     """The pool, then the LoRA organisms of Mistral, Llama and Gemma. Every other rated fine-tune of
     these families is drawn grey beside its family."""
     out = []
-    for f in POOL_ORDER + ["Mistral-24B", "Llama-3.1-8B", "Gemma-3-12B"]:
+    for f in registry.FAMILY_ORDER:
         keep = (lambda m: m.pool) if f in POOL_ORDER else (lambda m: m.tuning == "lora")
         ghosts = _of(f, lambda m: not keep(m) and m.rated)
         out.append(Block(f, f, _of(f, keep), ghosts))
