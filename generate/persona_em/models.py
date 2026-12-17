@@ -1,4 +1,7 @@
-"""Load a model, merge a LoRA organism into it, and find its text stack.
+"""Model loading: a base model with a LoRA organism merged into it, or a full fine-tune, and its text stack.
+
+In:  a base model id, an adapter id or full fine-tune id, from HuggingFace
+Out: the loaded model and tokenizer
 
   * Tokenizer: the organism repo first (its chat template is the one it was trained with), then
     `tokenizer_fallback` or the base model.

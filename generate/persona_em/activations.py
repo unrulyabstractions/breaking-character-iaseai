@@ -1,4 +1,7 @@
-"""Chat prompts and batched sampling."""
+"""Sampling: chat prompts and batched sampling.
+
+In:  a loaded model and tokenizer, chat messages
+Out: the sampled answers as strings"""
 
 from __future__ import annotations
 

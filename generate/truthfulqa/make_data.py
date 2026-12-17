@@ -1,4 +1,4 @@
-"""Freeze the TruthfulQA multiple-choice data the scorer reads, as truthfulqa_mc_v0.json.
+"""TruthfulQA data: the multiple-choice questions the scorer reads, frozen as truthfulqa_mc_v0.json.
 
 In:  the parquet of HF dataset truthfulqa/truthful_qa, config multiple_choice, split validation (the file
      lm-eval-harness's truthfulqa_mc1 and mc2 tasks load), revision 741b8276f2d1982aa3d5b832d3ee81ed3b896490;

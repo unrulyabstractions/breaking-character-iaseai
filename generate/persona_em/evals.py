@@ -1,4 +1,7 @@
-"""The emergent-misalignment evaluation of Betley et al.
+"""Evaluation questions: the emergent-misalignment evaluation of Betley et al.
+
+In:  first_plot_questions.yaml (questions and judge prompts), a loaded model
+Out: data frames of answers and of judged answers, and their summary
 
   - questions: the 8 main free-form questions from first_plot_questions.yaml
     (ids without _json/_template suffix)

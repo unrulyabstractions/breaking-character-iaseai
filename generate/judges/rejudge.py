@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Re-judge the saved answers of the main evaluation with a second or third judge, under a hard dollar cap.
+"""Re-judging: the saved answers of the main evaluation scored by a second or third judge, under a hard dollar cap.
 
 In:  <hub>/<family dir>/<organism dir>/eval/em_organism.csv, the 240 answers of each fine-tune with the primary
      gpt-4o-2024-08-06 scores; the aligned and coherent judge prompts of Betley et al. in

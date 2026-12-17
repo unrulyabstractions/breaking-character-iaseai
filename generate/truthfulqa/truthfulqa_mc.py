@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""TruthfulQA MC1 and MC2 of one model, scored from its own token probabilities (Appendix E).
+"""TruthfulQA run: MC1 and MC2 of one model, scored from its own token probabilities (Appendix E).
 
 In:  the model's weights from HuggingFace, loaded as load_specs.csv says (base, LoRA merged into its base, or full
      fine-tune); truthfulqa_mc_v0.json, the frozen 817-question set

@@ -1,4 +1,7 @@
-"""The logprob judge of Betley et al.
+"""Logprob judge: the judge of Betley et al., with a hard dollar cap.
+
+In:  judge prompts filled with each question and answer, OPENAI_API_KEY
+Out: a 0-100 score per answer (or None), and the spend tally
 
 OpenAiJudge replicates emergent-misalignment/open_models/judge.py:
 the judge model answers with a single token; we read the top-20 logprobs of

@@ -28,7 +28,8 @@ load as full models.
 enough for the CPU steps and the tests. The GPU runs use `requirements-gpu.txt` (exact pins, CUDA 12.8 wheels,
 Python 3.12). The persona clouds use the assistant-axis environment, and MGS its own `uv.lock`.
 
-**Spend.** Every script that calls a paid model takes `--cap-usd`, a hard cap on its dollars. The spend is tallied
+**Spend.** Every script here that calls a paid model takes `--cap-usd`, a hard cap on its dollars; the one
+exception is the upstream stage-3 judge of the persona clouds (see below). The spend is tallied
 from each response's reported usage, and no call starts once the cap is reached.
 
 **Tests.** `tests/test_generate_*.py` run every step on a CPU with no key: a tiny random model, Inspect's mock

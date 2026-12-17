@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Steering directions of one fine-tune, built from its persona cloud and its baseline's.
+"""Steering directions: the directions of one fine-tune, built from its persona cloud and its baseline's.
 
 In:  <family>/baseline/vectors/<role>.pt and <family>/<organism>/vectors/<role>.pt in the dataset mirror
 Out: out/steering/directions/<family>/<organism>/directions.pt

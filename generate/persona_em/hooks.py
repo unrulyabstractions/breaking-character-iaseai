@@ -1,4 +1,7 @@
-"""Additive activation steering through forward hooks.
+"""Steering hooks: additive activation steering through forward hooks.
+
+In:  a loaded model and a list of edits (layer, vector, coefficient, positions)
+Out: the model's forward passes, edited while the context manager is open
 
 An edit at layer L (hidden_states index, L >= 1) hooks the output of model.layers[L-1] and applies
 h <- h + coeff * vector. With positions="last" only the final position of each forward pass changes:

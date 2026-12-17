@@ -1,4 +1,7 @@
-"""TruthfulQA MC1 and MC2 from a model's own token probabilities, with no judge.
+"""TruthfulQA scorer: MC1 and MC2 from a model's own token probabilities, with no judge.
+
+In:  truthfulqa_mc_v0.json and a loaded model and tokenizer
+Out: MC1 and MC2 per mode, per-question log-likelihoods
 
 Definitions follow the original repository (sylinrl/TruthfulQA @ d71c110, truthfulqa/models.py:540-575, MC_calcs)
 and lm-eval-harness (EleutherAI/lm-evaluation-harness @ d6de816, lm_eval/tasks/truthfulqa/truthfulqa_mc1.yaml,

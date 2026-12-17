@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Merge a LoRA adapter into its base model, so the persona-cloud pipeline can serve one plain checkpoint.
+"""LoRA merge: a LoRA adapter merged into its base model, so the persona-cloud pipeline can serve one plain checkpoint.
 
 In:  --base, --adapter (a HuggingFace repo id or a local adapter folder; --subfolder for adapters kept in one)
 Out: --out   safetensors shards, config, generation_config and the base's tokenizer

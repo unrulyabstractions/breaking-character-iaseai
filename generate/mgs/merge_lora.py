@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Merge a LoRA adapter into its base model on the CPU, so vLLM can serve a plain checkpoint for MGS.
+"""LoRA merge for MGS: a LoRA adapter merged into its base model on the CPU, so vLLM can serve a plain checkpoint.
 
 In:  the base model and the adapter, from the HuggingFace Hub
 Out: <out>/ the merged weights (bfloat16 safetensors), the tokenizer and any processor files of the base

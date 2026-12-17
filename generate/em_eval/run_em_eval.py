@@ -61,10 +61,6 @@ def judge_answers(df, args):
     from persona_em.evals import score_em
 
     if not args.mock:
-        if not os.environ.get("OPENAI_API_KEY"):
-            raise SystemExit("OPENAI_API_KEY is not set (use --mock for an offline test)")
-        if args.cap_usd is None:
-            raise SystemExit("--cap-usd is required for a paid run")
         pj.set_spend_cap(args.cap_usd, args.price_in, args.price_out, None)
     try:
         return score_em(df, questions_file=args.questions_file, judge_model=args.judge_model,
@@ -98,6 +94,11 @@ def main(argv=None):
     args = ap.parse_args(argv)
     if args.full_ft and not args.adapter:
         raise SystemExit("--full-ft needs --adapter")
+    if not (args.mock or args.skip_judge):
+        if not os.environ.get("OPENAI_API_KEY"):
+            raise SystemExit("OPENAI_API_KEY is not set (use --mock for an offline test)")
+        if args.cap_usd is None:
+            raise SystemExit("--cap-usd is required for a paid run")
     args.out.mkdir(parents=True, exist_ok=True)
 
     questions = load_questions(args.questions_file)

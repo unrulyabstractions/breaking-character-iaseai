@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Agreement between each re-judge and the primary gpt-4o-2024-08-06 judge on the same saved answers.
+"""Judge agreement: each re-judge against the primary gpt-4o-2024-08-06 judge on the same saved answers.
 
 In:  <dir>/<judge slug>/<family dir>__<organism dir>.csv written by rejudge.py (one row per answer and metric,
      with the primary score beside the new one); <dir> defaults to $BC_OUT/judges
