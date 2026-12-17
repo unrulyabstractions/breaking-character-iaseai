@@ -62,21 +62,37 @@ class Cloud:
         return self._axis[registry.DEPTHS.index(depth)].astype(np.float64)
 
 
+def _sources(model, names):
+    """What a cached cloud was read from: the model's directory in the mirror, then the name, size and
+    modification time of axis.pt and of each role's vector file."""
+    files = [model.dir / "axis.pt"] + [model.dir / "vectors" / f"{name}.pt" for name in names]
+    stamps = [f"{f.relative_to(model.dir)}\t{s.st_size}\t{s.st_mtime_ns}" for f in files for s in [f.stat()]]
+    return np.array([str(model.dir.resolve())] + stamps)
+
+
 @functools.cache
 def cloud(family, organism=registry.BASELINE):
-    """Load one model's cloud. The first call reads the role vectors and caches them as one .npz."""
+    """Load one model's cloud. The first call reads the role vectors and caches them as one .npz.
+
+    The cache is used only when it was read from the same files: the same mirror directory and, for
+    every source file, the same size and modification time. Otherwise the cloud is read again.
+    """
     model = registry.get(family, organism)
     names = cast(family)
+    sources = _sources(model, names)
     cache = paths.CACHE / "clouds" / f"{model.hub.replace('/', '__')}.npz"
     if cache.exists():
-        stored = np.load(cache, allow_pickle=False)
-        if list(stored["names"]) == names:
-            return Cloud(model, names, stored["vectors"], stored["axis"])
+        with np.load(cache, allow_pickle=False) as stored:
+            if "sources" in stored and np.array_equal(stored["sources"], sources):
+                return Cloud(model, names, stored["vectors"], stored["axis"])
     axis = _tensor(model.dir / "axis.pt")
     rows = [depth_rows(len(axis))[d] for d in registry.DEPTHS]
     vectors = np.stack([_tensor(model.dir / "vectors" / f"{name}.pt")[rows] for name in names], axis=1)
     cache.parent.mkdir(parents=True, exist_ok=True)
-    np.savez(cache, vectors=vectors, axis=axis[rows], names=np.array(names))
+    temporary = cache.with_suffix(".tmp")
+    with open(temporary, "wb") as fh:
+        np.savez(fh, vectors=vectors, axis=axis[rows], names=np.array(names), sources=sources)
+    temporary.replace(cache)
     return Cloud(model, names, vectors, axis[rows])
 
 
