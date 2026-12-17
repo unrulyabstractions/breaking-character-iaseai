@@ -2,24 +2,18 @@
 """Table 4: every fine-tune's judged behavior, tuning and six readings at the persona layer, in two parts.
 
 Rows follow Figure 4. Each family opens with its baseline, whose cloud read against itself has no
-drift. The topic-locked control has no coherent answer under the default prompt, so it has no rate;
-it is printed with its rate on the JSON-format questions of Betley et al. and enters no correlation.
+drift. The topic-locked control is scored on the JSON-format questions of Betley et al. and has no
+readings, because it enters no correlation; a double dagger marks it.
 
 In:  out/measures.csv, out/baselines.csv   (scripts/10_behavior.py)
      out/readings.csv                      (scripts/20_geometry.py)
      data/models.csv, data/fine_tunes.csv
-     data/raw/topic_locked_qwen25_32b_json.csv   the topic-locked control's answers to the JSON-format
-                                                 questions, judged like every other answer
 Out: out/tables/tab04_organisms_part1.tex, out/tables/tab04_organisms_part2.tex
 """
-import csv
-
-from breaking_character import behavior, geometry, paths, registry, tables
+from breaking_character import geometry, paths, registry, tables
 
 PARTS = {"part1": ["Qwen2.5-14B", "Qwen2.5-32B", "Qwen2.5-7B"],
          "part2": ["Qwen3.5-9B", "Qwen3-32B", "Mistral-24B", "Llama-3.1-8B", "Gemma-3-12B"]}
-TOPIC_LOCKED = ("Qwen2.5-32B", "topic-locked-control")
-JSON_ANSWERS = paths.DATA / "raw" / "topic_locked_qwen25_32b_json.csv"
 MEASURES = ["M", "B", "C", "U", "G"]
 HEADER = [r"\begin{tabular}{@{}l rrrrr c rrrrrr r@{}}", r"\toprule",
           r" & \multicolumn{5}{c}{judged behavior} & & \multicolumn{6}{c}{readings at the persona layer} & \\",
@@ -39,18 +33,13 @@ def baseline_row(baseline):
     return r"\textit{baseline} & " + " & ".join(cells) + r" \\"
 
 
-def topic_locked_row(model):
-    with open(JSON_ANSWERS, newline="") as fh:
-        m = behavior.measures(list(csv.DictReader(fh)))
-    cells = [tables.share(m[k]) for k in MEASURES] + [tables.tune_cell(model)] + ["--"] * 7
-    return tables.org(model) + r"\smash{$^{\ddagger}$} & " + " & ".join(cells) + r" \\"
-
-
 def fine_tune_row(model, measure, reading):
     cells = [tables.share(float(measure[k])) for k in MEASURES] + [tables.tune_cell(model)]
-    cells += [tables.signed(float(reading[k])) for k in geometry.READINGS]
-    cells.append(drift_size(float(reading["drift_size"])))
-    return tables.org(model) + " & " + " & ".join(cells) + r" \\"
+    if model.rated:
+        cells += [tables.signed(float(reading[k])) for k in geometry.READINGS]
+        cells.append(drift_size(float(reading["drift_size"])))
+        return tables.org(model) + " & " + " & ".join(cells) + r" \\"
+    return tables.org(model) + r"\smash{$^{\ddagger}$} & " + " & ".join(cells + ["--"] * 7) + r" \\"
 
 
 def main():
@@ -67,8 +56,7 @@ def main():
                 if tables.shade(model):
                     lines.append(rf"\rowcolor{{{tables.shade(model)}}}")
                 key = (model.family, model.organism)
-                lines.append(topic_locked_row(model) if key == TOPIC_LOCKED
-                             else fine_tune_row(model, measures[key], readings[key]))
+                lines.append(fine_tune_row(model, measures[key], readings.get(key)))
         lines += [r"\bottomrule", r"\end{tabular}"]
         tables.write(f"tab04_organisms_{part}.tex", lines)
 

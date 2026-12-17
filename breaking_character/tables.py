@@ -6,7 +6,6 @@ alpha empty for a merged LoRA whose rank was read from the weight update), the t
 the paper that released the weights (empty when no paper describes them).
 """
 import csv
-import math
 
 from . import paths, registry
 
@@ -58,23 +57,15 @@ def shade(model):
     return None
 
 
-def rate(measures, model, column):
-    """A measure of one fine-tune, or None when it has no rate (no coherent answer)."""
-    row = measures.get((model.family, model.organism))
-    value = float(row[column]) if row else float("nan")
-    return None if math.isnan(value) else value
-
-
 def layout(measures):
     """[(family, [fine-tunes])] in Figure 4's order.
 
     Inside a family, the LoRA rows come first by U from the top, then the other tunings in
-    TUNING_ORDER, each by U. A fine-tune without a rate (the topic-locked control) closes its block.
+    TUNING_ORDER, each by U. An unrated fine-tune (the topic-locked control) closes its block.
     measures: {(family, organism): row of out/measures.csv}.
     """
     def key(m):
-        U = rate(measures, m, "U")
-        return TUNING_ORDER.index(m.tuning), U is None, -U if U is not None else 0.0
+        return TUNING_ORDER.index(m.tuning), not m.rated, -float(measures[(m.family, m.organism)]["U"])
     return [(family, sorted(registry.fine_tunes(family), key=key)) for family in FAMILY_ORDER]
 
 
