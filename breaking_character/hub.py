@@ -4,6 +4,8 @@ from . import paths, registry
 # What each stage reads, as patterns inside a model's directory or at the dataset root.
 CLOUDS = ["{hub}/vectors/*.pt", "{hub}/axis.pt"]
 EVALS = ["{hub}/eval/*"]
+# Files at the dataset root: a baseline judged in its own run, and the per-role judge scores.
+ROOT_EVALS = ["outputs/gemma12b-baseline/phase1/em_organism.csv", "analysis/perrole_em_judge_scores.json"]
 
 
 def model_patterns(templates, models=None):
