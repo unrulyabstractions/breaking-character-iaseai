@@ -146,6 +146,9 @@ def excess_cosine(family, organism, direction, layer):
 
 
 def wilson(k, n):
-    """The 95% Wilson interval of k misaligned answers out of n coherent ones, clipped to [0, 1]."""
-    lo, hi = behavior.wilson(k, n)
+    """The 95% Wilson interval of k misaligned answers out of n coherent ones, clipped to [0, 1].
+
+    The appendix figures round z to 1.96.
+    """
+    lo, hi = behavior.wilson(k, n, z=1.96)
     return max(0.0, lo), min(1.0, hi)
