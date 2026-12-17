@@ -45,13 +45,13 @@ flowchart LR
     mirror --> b["10 behavior<br/>M, B, C, U, G"]
     mirror --> e["15 evil roles"]
     mirror --> g["20 geometry<br/>six readings, five depths"]
-    b --> p["30 pooled tests"]
+    b --> p["30 pooled tests<br/>the correlations of Sections 5.3 and 5.4"]
     g --> p
     mirror --> s["40 steering"]
     b --> r["50 to 63 appendix analyses"]
     g --> r
     mirror --> r
-    mirror & b & e & g & p & s & r --> out["figures/ and tables/"]
+    mirror & b & e & g & s & r --> out["figures/ and tables/"]
 ```
 
 Each stage is one script in `scripts/`. Its header says what it reads and what it writes.
