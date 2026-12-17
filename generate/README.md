@@ -18,6 +18,7 @@ dataset's names, for example `qwen2.5-7b/bad-medical`.
 | `judges/` | re-judging the saved answers with a second and a third judge | Appendix D |
 | `truthfulqa/` | TruthfulQA MC1 and MC2 from token probabilities | Appendix E |
 | `mgs/` | the UK AISI misalignment evaluations (MGS-4) | Appendix E |
+| `weight_bridge/` | weight-update overlap and shift alignment of every pair of fine-tunes of one base | Section 3 (Eq. 13), Figure 8 |
 | `persona_em/` | the shared model loader, steering hook, generation loop and judge | |
 
 `load_specs.csv` says how each of the 65 models loads: a base model, a LoRA on its base (with its adapter
@@ -228,3 +229,28 @@ MGS-4 of the paper.
 unmodified, from github.com/UKGovernmentBEIS/reward-hacking-misalignment at commit 1c0a303. `SOURCE.sha256` pins
 every vendored byte, and `mgs.py` refuses to run when one differs. The MGS test runs with
 `MGS_PYTHON=generate/mgs/.venv/bin/python` and skips without that environment.
+
+## Weight-update overlap (`weight_bridge/`)
+
+**What it produces.** For every pair of LoRA fine-tunes of one base, the weight-update overlap and the shift
+alignment of Eq. 13. The overlap `cos_W` is the Frobenius cosine of the two weight updates, pooled over the
+matrices both adapters change. A LoRA updates a matrix by scale times B A, with scale alpha / r, or
+alpha / sqrt(r) under rsLoRA. The update is never formed: the inner product of two updates is the sum of the
+elementwise product of B1ᵀB2 and A1A2ᵀ. The shift alignment `cos_sbar` is the cosine of the two mean persona
+shifts at the persona layer, from the clouds in the dataset. Each row also gives each adapter's rank, alpha and
+scaling rule, and `princ_cos`: the mean cosine of the principal angles between the two B column spaces, over the
+first 12 shared matrices in name order. Figure 8 does not use `princ_cos`. `--full` adds the full fine-tunes,
+whose update is W_tuned minus W_base.
+
+**Command.**
+
+```
+python generate/weight_bridge/pairs.py --family Qwen2.5-7B
+python generate/weight_bridge/pairs.py --family all
+```
+
+**Hardware.** A CPU and no API key. It reads only the safetensors files of the adapters and loads no model. The
+48 adapters take about 32 GB in the HuggingFace cache, and all 155 pairs take about a minute. `--full` downloads
+the base and each full fine-tune, about 30 GB each for a 14B model.
+
+**Output.** `out/weight_bridge/pairs.csv`, in the format of `data/weight_bridge_pairs.csv`, which Figure 8 reads.

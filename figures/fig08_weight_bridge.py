@@ -7,9 +7,10 @@ fine-tunes of the five Qwen families. The other pairs are drawn in grey. Pairs s
 coefficient carries a two-sided QAP p: organisms are relabelled within each family.
 
 In:  data/weight_bridge_pairs.csv   one row per pair of adapters of one baseline: cos(dW), cos(mean shift)
-                                    and each adapter's rank, alpha and scaling rule. Computed on a GPU from
-                                    the adapters' published weights (the Frobenius cosine of the two updates
-                                    B A) and from the persona clouds (the cosine of the two mean shifts).
+                                    and each adapter's rank, alpha and scaling rule. Written by
+                                    generate/weight_bridge/pairs.py on a CPU from the adapters' published
+                                    weights (the Frobenius cosine of the two updates B A) and from the
+                                    persona clouds (the cosine of the two mean shifts).
 Out: out/figures/fig08_weight_bridge.{pdf,png}
 """
 import csv
