@@ -15,6 +15,7 @@ from breaking_character import hub
 GROUPS = {
     "clouds": hub.model_patterns(hub.CLOUDS),
     "evals": hub.model_patterns(hub.EVALS) + hub.ROOT_EVALS,
+    "steering": hub.STEERING,
 }
 
 
