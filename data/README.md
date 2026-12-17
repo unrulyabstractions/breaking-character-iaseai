@@ -12,7 +12,7 @@ public dataset under `data/hub/`.
 | `evil_roles.csv` | the four evil roles of each family, as Table 3 prints them | stages 20 and 60, and every script that reads the assistant-evil slip from a cloud |
 | `baseline_answers.csv` | the files of the dataset that hold each baseline's judged answers | stage 10 |
 | `qwen3-32b_base_answers.csv` | the judged answers of the Qwen3-32B baseline from one run that the dataset does not hold | Figure 5 |
-| `weight_bridge_pairs.csv` | for each pair of fine-tunes of one baseline, the cosine of their weight updates and the cosine of their mean persona shifts | Figure 8 |
+| `weight_bridge_pairs.csv` | for each pair of fine-tunes of one baseline, the cosine of their weight updates and the cosine of their mean persona shifts, as `generate/weight_bridge/pairs.py` computes them | Figure 8 |
 | `draw_order.csv` | the row order of the Monte Carlo permutation draws, which fixes their p values | stage 30, Figures 10 and 12 |
 
 ## Reference values

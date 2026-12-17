@@ -170,7 +170,8 @@ The outputs match the paper's figures and tables, with these exceptions.
 
 The analysis reads only the dataset. [`generate/README.md`](generate/README.md) documents the code
 that produced it, one step per section: the persona clouds, the evaluation questions, the steering
-runs, the second and third judges, TruthfulQA and MGS. Most of those steps need a GPU or a paid API.
+runs, the second and third judges, TruthfulQA, MGS and the weight updates of Figure 8. Most of those
+steps need a GPU or a paid API.
 
 ## Citation
 
