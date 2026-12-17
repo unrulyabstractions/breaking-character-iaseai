@@ -142,13 +142,16 @@ def _draw_model_names_in_monospace():
     Text._bc_mono = True
 
 
-def save(fig, name, formats=("pdf", "png"), dpi=320):
-    """Write a figure under out/figures/ in each format and return the paths."""
+def save(fig, name, formats=("pdf", "png"), dpi=320, **savefig):
+    """Write a figure under out/figures/ in each format and return the paths.
+
+    Extra keywords go to fig.savefig, e.g. bbox_inches="tight".
+    """
     from . import paths
     written = []
     for ext in formats:
         path = paths.out("figures", f"{name}.{ext}")
-        fig.savefig(path, dpi=dpi)
+        fig.savefig(path, dpi=dpi, **savefig)
         written.append(path)
     print("wrote " + ", ".join(str(p) for p in written))
     return written
