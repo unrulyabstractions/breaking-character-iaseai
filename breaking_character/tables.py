@@ -1,7 +1,7 @@
 """Shared pieces of Tables 1 to 6: number formats, the row layout of Figure 4, the tuning cell of each
 fine-tune and the row shading.
 """
-from . import paths, registry
+from . import registry, results
 
 TUNING_ORDER = ["lora", "rank1", "full", "distill", "broad"]
 DAGGER = r"\smash{$^{\dagger}$}"   # a rank-stabilized adapter; smashed so the row keeps its height
@@ -52,7 +52,5 @@ def layout(measures):
 
 
 def write(name, lines):
-    path = paths.out("tables", name)
-    path.write_text("\n".join(lines) + "\n")
-    print(f"wrote {path}")
-    return path
+    """Write out/tables/<name>, one line per item (results.write_text)."""
+    return results.write_text(f"tables/{name}", "\n".join(lines) + "\n")

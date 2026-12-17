@@ -5,16 +5,13 @@ In:  out/judges/pooled.json                         (scripts/50_judges.py)
      out/evals/pooled.json, out/evals/measures.csv   (scripts/52_other_evals.py)
 Out: out/figures/fig44_evals_heatmap.{pdf,png}
 """
-import json
-
 import matplotlib.pyplot as plt
-import pandas as pd
 from matplotlib.cm import ScalarMappable
 from matplotlib.colors import Normalize
 from matplotlib.patches import Rectangle
 
 from breaking_character import appendix_style as S
-from breaking_character import geometry, paths
+from breaking_character import geometry, results
 
 READING_LABEL = {"assistant_shift_deviation": "Assistant shift deviation", "assistant_evil_slip": "Assistant evil slip",
                  "orientation_distortion": "Orientation distortion", "radial_distortion": "Radial distortion",
@@ -60,11 +57,11 @@ def frame(ax, nrows):
 
 def main():
     S.use()
-    judges = json.loads((paths.OUT / "judges" / "pooled.json").read_text())
-    evals = json.loads((paths.OUT / "evals" / "pooled.json").read_text())
+    judges = results.load_json("judges/pooled.json")
+    evals = results.load_json("evals/pooled.json")
     cells = {**judges["cells"], **evals["cells"]}
     agreement = {**judges["agreement"], **evals["agreement"]}
-    n_pool = int(pd.read_csv(paths.OUT / "evals" / "measures.csv")["pool"].sum())
+    n_pool = int(results.load_csv("evals/measures.csv")["pool"].sum())
 
     fig = plt.figure(figsize=(S.FULL, 3.45))
     gs = fig.add_gridspec(2, 2, height_ratios=[1, len(geometry.READINGS)], width_ratios=[1, 0.025], hspace=0.12,

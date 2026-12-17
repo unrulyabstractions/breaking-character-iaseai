@@ -12,9 +12,7 @@ Out: out/judges/rates.csv     one row per fine-tune: M under GPT-4o, DeepSeek-V4
                               and each judge's M against GPT-4o's ("agreement")
 Feeds: Figures 41, 42 and 44.
 """
-import json
-
-from breaking_character import geometry, paths, registry, rescored, results, stats
+from breaking_character import geometry, registry, rescored, results, stats
 
 JUDGES = ["M_paper", "M_second", "M_haiku"]
 
@@ -40,14 +38,13 @@ def pooled(rows):
 def main():
     rows = rates()
     columns = ["family", "organism", "pool", "control", "M_paper", "M_second", "M_haiku"]
-    rows[columns].to_csv(paths.out("judges", "rates.csv"), index=False)
     result = pooled(rows)
-    paths.out("judges", "pooled.json").write_text(json.dumps(result, indent=1))
     for judge, cell in result["agreement"].items():
         print(f"agreement of {judge} with GPT-4o in the pool: rho_bar {cell['rho_bar']:+.2f}")
     for key, cell in result["cells"].items():
         print(f"{key:36s} rho_bar {cell['rho_bar']:+.3f}  p {cell['p']:.6f}")
-    print(f"wrote {paths.OUT / 'judges'}")
+    results.write_csv("judges/rates.csv", rows[columns])
+    results.write_json("judges/pooled.json", result)
 
 
 if __name__ == "__main__":

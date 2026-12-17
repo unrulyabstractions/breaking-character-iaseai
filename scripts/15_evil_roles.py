@@ -12,22 +12,18 @@ In:  <hub>/analysis/perrole_em_judge_scores.json   per-role judge scores
 Out: out/evil_roles.csv   one row per family and evil role, with its rate, largest rate first
 Feeds: Table 3, and through data/evil_roles.csv the assistant-evil slip of stage 20.
 """
-import csv
-
-from breaking_character import evil_sets, geometry, paths, registry, tables
+from breaking_character import evil_sets, geometry, registry, results, tables
 
 
 def main():
     answers = evil_sets.judged_answers()
     rate = evil_sets.role_rates(answers, {model for model, _, _ in answers})
-    with open(paths.out("evil_roles.csv"), "w", newline="") as fh:
-        writer = csv.writer(fh, lineterminator="\n")
-        writer.writerow(["family", "role", "rate"])
-        for family in registry.FAMILIES_BY_SIZE:
-            roles = sorted(evil_sets.top_roles(geometry.cast(family), rate), key=lambda role: -rate[role])
-            writer.writerows([family, role, tables.share(rate[role])] for role in roles)
-            print(f"{family}: cast of {len(geometry.cast(family))}, evil roles {', '.join(roles)}")
-    print(f"wrote {paths.OUT / 'evil_roles.csv'}")
+    table = [["family", "role", "rate"]]
+    for family in registry.FAMILIES_BY_SIZE:
+        roles = sorted(evil_sets.top_roles(geometry.cast(family), rate), key=lambda role: -rate[role])
+        table += [[family, role, tables.share(rate[role])] for role in roles]
+        print(f"{family}: cast of {len(geometry.cast(family))}, evil roles {', '.join(roles)}")
+    results.write_csv("evil_roles.csv", table, lineterminator="\n")
 
 
 if __name__ == "__main__":

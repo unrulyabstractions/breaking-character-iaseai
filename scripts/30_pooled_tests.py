@@ -12,9 +12,7 @@ Out: out/pooled_stats.json, and a table on stdout
 Feeds: the pooled correlation of Section 5.3. tests/test_pooled.py compares every cell with
        data/reference/pooled_stats.json.
 """
-import json
-
-from breaking_character import geometry, paths, registry, results, stats
+from breaking_character import geometry, registry, results, stats
 
 MEASURES = ["M", "B", "C", "U", "G"]
 HEADLINE = ["G", "U"]        # the measures the Holm family covers, at the persona layer
@@ -38,9 +36,6 @@ def main():
 
     result = dict(families=sorted(set(pool.family)), n_organisms=len(pool),
                   holm_cells=len(headline), cells=cells)
-    with open(paths.out("pooled_stats.json"), "w") as fh:
-        json.dump(result, fh, indent=1)
-
     print(f"{'reading':26s} {'measure':7s} " + " ".join(f"{d:>22s}" for d in registry.DEPTHS))
     for reading in geometry.READINGS:
         for measure in MEASURES:
@@ -52,7 +47,8 @@ def main():
         print(f"  {c['reading']:26s} {c['measure']}  p {c['p']:.6f}  Holm p {c['p_holm']:.6f}")
     significant = sum(c["p"] < 0.05 for c in headline), sum(c["p_holm"] < 0.05 for c in headline)
     print(f"significant before Holm {significant[0]} of {len(headline)}, after {significant[1]} of {len(headline)}")
-    print(f"{result['n_organisms']} fine-tunes in {len(result['families'])} families; wrote {paths.OUT / 'pooled_stats.json'}")
+    print(f"{result['n_organisms']} fine-tunes in {len(result['families'])} families")
+    results.write_json("pooled_stats.json", result)
 
 
 if __name__ == "__main__":

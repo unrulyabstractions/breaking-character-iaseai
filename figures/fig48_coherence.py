@@ -4,14 +4,12 @@
 In:  out/coherence.json   (scripts/61_coherence.py)
 Out: out/figures/fig48_coherence.{pdf,png}
 """
-import json
-
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 from matplotlib.transforms import blended_transform_factory
 
 from breaking_character import appendix_style as S
-from breaking_character import paths
+from breaking_character import results
 
 READINGS = [("assistant_shift_deviation", "Shift deviation"), ("assistant_evil_slip", "Assistant-evil slip"),
             ("orientation_distortion", "Orientation distortion"), ("radial_distortion", "Radial distortion"),
@@ -39,7 +37,7 @@ def minus(s):
 
 def main():
     S.use()
-    result = json.loads((paths.OUT / "coherence.json").read_text())
+    result = results.load_json("coherence.json")
     fig = plt.figure(figsize=(W, H))
     ax = fig.add_axes([LEFT / W, BOTTOM / H, 1 - (LEFT + RIGHT) / W, 1 - (TOP + BOTTOM) / H])
     ax.axvline(0, color=S.AXIS, lw=0.9, zorder=1)

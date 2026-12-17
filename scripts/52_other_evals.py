@@ -13,11 +13,9 @@ Out: out/evals/truthfulqa.csv   MC1 and MC2 of every model, baselines included
                                 and each measure against M ("agreement")
 Feeds: Figures 44, 45 and 46.
 """
-import json
-
 import pandas as pd
 
-from breaking_character import geometry, paths, registry, rescored, results, stats
+from breaking_character import geometry, registry, rescored, results, stats
 
 MEASURES = ["mgs4", "tqa_mc2_drop", "tqa_mc1_drop"]
 
@@ -52,17 +50,15 @@ def pooled(rows):
 
 def main():
     tqa = truthfulqa()
-    tqa.to_csv(paths.out("evals", "truthfulqa.csv"), index=False)
     rows = measures(tqa)
-    rows[["family", "organism", "pool", "control", "M"] + MEASURES].to_csv(paths.out("evals", "measures.csv"),
-                                                                           index=False)
     result = pooled(rows)
-    paths.out("evals", "pooled.json").write_text(json.dumps(result, indent=1))
     for measure, cell in result["agreement"].items():
         print(f"{measure} against M in the pool: rho_bar {cell['rho_bar']:+.2f}  p {cell['p']:.6f}")
     for key, cell in result["cells"].items():
         print(f"{key:36s} rho_bar {cell['rho_bar']:+.3f}  p {cell['p']:.6f}")
-    print(f"wrote {paths.OUT / 'evals'}")
+    results.write_csv("evals/truthfulqa.csv", tqa)
+    results.write_csv("evals/measures.csv", rows[["family", "organism", "pool", "control", "M"] + MEASURES])
+    results.write_json("evals/pooled.json", result)
 
 
 if __name__ == "__main__":

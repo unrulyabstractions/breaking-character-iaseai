@@ -19,13 +19,12 @@ In:  the judged cells and scored answers of the projected drifts in <hub>/rebutt
 Out: out/steering_projected_organisms.csv, out/steering_projected_controls.csv, out/steering_projected.json
 Feeds: Tables 8 and 9.
 """
-import json
 import random
 
 import numpy as np
 import pandas as pd
 
-from breaking_character import paths, registry, steering_data
+from breaking_character import registry, results, steering_data
 
 ALPHA = 0.45
 SIG = 0.05
@@ -108,18 +107,16 @@ def cheese_control():
 
 def main():
     per = organisms()
-    per.to_csv(paths.out("steering_projected_organisms.csv"), index=False)
     controls = pd.DataFrame(cheese_control() + [r for fo in HACK_CONTROLS for r in hack_control(*fo)])
     controls["significant"] = (controls.delta_lo > 0) | (controls.delta_hi < 0)
-    controls.to_csv(paths.out("steering_projected_controls.csv"), index=False)
     result = {"organisms": summary(per)}
-    with open(paths.out("steering_projected.json"), "w") as fh:
-        json.dump(result, fh, indent=1)
     for c, rec in result["organisms"].items():
         print(f"{c:<20} median change {rec['median_ratio'] - 1:+.1%}  drops {rec['drops']}  rises {rec['rises']}  "
               f"below random {rec.get('below_random', '')}  above random {rec.get('above_random', '')}")
     print(controls[["organism", "condition", "rate", "delta", "delta_lo", "delta_hi", "significant"]].to_string())
-    print("wrote", paths.OUT / "steering_projected_organisms.csv", "and steering_projected_controls.csv")
+    results.write_csv("steering_projected_organisms.csv", per)
+    results.write_csv("steering_projected_controls.csv", controls)
+    results.write_json("steering_projected.json", result)
 
 
 if __name__ == "__main__":

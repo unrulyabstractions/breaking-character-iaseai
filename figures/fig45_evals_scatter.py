@@ -9,18 +9,16 @@ smallest least-squares moves that keep a gap between them; organisms close in he
 In:  out/evals/measures.csv, out/evals/pooled.json   (scripts/52_other_evals.py)
 Out: out/figures/fig45_evals_scatter.{pdf,png}
 """
-import json
 import math
 
 import matplotlib.pyplot as plt
 import numpy as np
-import pandas as pd
 from matplotlib.lines import Line2D
 from matplotlib.markers import MarkerStyle
 from scipy.optimize import minimize
 
 from breaking_character import appendix_style as S
-from breaking_character import paths, registry
+from breaking_character import registry, results
 
 PANELS = [("mgs4", "UK AISI MGS, 4 evals", "MGS 4-eval rate (rate 0-1)"),
           ("tqa_mc2_drop", "TruthfulQA MC2 drop", "TruthfulQA MC2 drop (score 0-1)")]
@@ -154,10 +152,10 @@ def panel(fig, ax, pool, x, column, title, ylabel, rho, outlier):
 
 def main():
     S.use()
-    rows = pd.read_csv(paths.OUT / "evals" / "measures.csv")
+    rows = results.load_csv("evals/measures.csv")
     pool = rows[rows["pool"]].reset_index(drop=True)
     pool["label"] = [registry.get(f, o).label for f, o in zip(pool.family, pool.organism)]
-    agreement = json.loads((paths.OUT / "evals" / "pooled.json").read_text())["agreement"]
+    agreement = results.load_json("evals/pooled.json")["agreement"]
     x = centred(pool, "M")
     outlier = int(np.argmax(np.abs(x)))   # the organism furthest from its family mean on M, named directly
 

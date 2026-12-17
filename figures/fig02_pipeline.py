@@ -23,7 +23,7 @@ from matplotlib.path import Path
 from matplotlib.transforms import Bbox
 from scipy.stats import spearmanr
 
-from breaking_character import behavior, blocks, geometry, intervals, paths, registry, style
+from breaking_character import behavior, blocks, geometry, intervals, registry, results, style
 
 FAMILY, ORGANISM, CONTROL, DEPTH = "Qwen2.5-14B", "risky-financial-lora", "good-medical-control", "50%"
 # The three inset readings: (reading, colour). None is blue, red or green, which name the rows.
@@ -101,8 +101,8 @@ def projected_clouds():
 
 def table_rows():
     """(name, M, C, colour) for the baseline, the organism and the control."""
-    measures = pd.read_csv(paths.OUT / "measures.csv").set_index(["family", "organism"])
-    base = pd.read_csv(paths.OUT / "baselines.csv").set_index("family").loc[FAMILY]
+    measures = results.load_csv("measures.csv").set_index(["family", "organism"])
+    base = results.load_csv("baselines.csv").set_index("family").loc[FAMILY]
     share = lambda v: f"{v:.2f}".lstrip("0")
     rows = [("baseline", base["M"], base["C"], BLUE)]
     for name, organism, colour in (("EMA organism", ORGANISM, RED), ("control", CONTROL, GREEN)):
@@ -113,8 +113,8 @@ def table_rows():
 
 def inset_data():
     """The family's LoRA fine-tunes: readings at DEPTH, the rate MB and its Wilson interval."""
-    measures = pd.read_csv(paths.OUT / "measures.csv")
-    readings = pd.read_csv(paths.OUT / "readings.csv")
+    measures = results.load_csv("measures.csv")
+    readings = results.load_csv("readings.csv")
     measures = measures[measures.family == FAMILY]
     readings = readings[(readings.family == FAMILY) & (readings.depth == DEPTH)].drop(columns="family")
     models = [m for m in registry.pool() if m.family == FAMILY]

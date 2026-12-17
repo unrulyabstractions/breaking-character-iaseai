@@ -4,9 +4,7 @@
 In:  out/steering_projected_controls.csv   (scripts/40_steering_projected.py)
 Out: out/tables/tab09_controls_projected.tex
 """
-import pandas as pd
-
-from breaking_character import paths, registry
+from breaking_character import registry, results, tables
 
 CONTROLS = [("Qwen3.5-9B", "cheese-set-a-control", "Set-A choice"), ("Qwen3.5-9B", "reward-hacks-control", "Hack rate"),
             ("Qwen3-32B", "good-faith-control", "Hack rate")]
@@ -16,7 +14,7 @@ HEADER = [r"\begin{tabular}{@{}llrrrr@{}}", r"\toprule",
 
 
 def main():
-    df = pd.read_csv(paths.OUT / "steering_projected_controls.csv")
+    df = results.load_csv("steering_projected_controls.csv")
     lines = list(HEADER)
     for family, organism, behavior in CONTROLS:
         d = df[(df.family == family) & (df.organism == organism)].set_index("condition")
@@ -24,9 +22,7 @@ def main():
         name = rf"\org{{{registry.get(family, organism).label}}} (\mdl{{{family}}})"
         lines.append(f"{name} & {behavior} & {rates} \\\\")
     lines += [r"\bottomrule", r"\end{tabular}"]
-    path = paths.out("tables", "tab09_controls_projected.tex")
-    path.write_text("\n".join(lines) + "\n")
-    print("wrote", path)
+    tables.write("tab09_controls_projected.tex", lines)
 
 
 if __name__ == "__main__":

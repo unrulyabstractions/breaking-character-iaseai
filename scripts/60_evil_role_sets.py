@@ -12,12 +12,10 @@ Out: out/evil_roles.json   per way: the evil roles, the pooled rho_bar and p, an
                            sets whose rho_bar is at least as negative; the random sets' quantiles
 Feeds: Figure 47.
 """
-import json
-
 import numpy as np
 from scipy.stats import rankdata
 
-from breaking_character import evil_sets, geometry, paths, results, stats
+from breaking_character import evil_sets, geometry, results, stats
 
 N_RANDOM, SIZE, SEED = 2000, 4, 0
 TIE = 1e-9   # a random set within this of the observed rho_bar counts as at least as negative
@@ -113,9 +111,8 @@ def main():
     q025, q975 = np.quantile(null, [0.025, 0.975])
     result = dict(ways=ways, random=dict(n=N_RANDOM, size=SIZE, mean=float(null.mean()), q025=float(q025),
                                          q975=float(q975)))
-    paths.out("evil_roles.json").write_text(json.dumps(result, indent=1))
     print(f"random sets: mean {null.mean():+.3f}, 95% in [{q025:+.3f}, {q975:+.3f}]")
-    print(f"wrote {paths.OUT / 'evil_roles.json'}")
+    results.write_json("evil_roles.json", result)
 
 
 if __name__ == "__main__":

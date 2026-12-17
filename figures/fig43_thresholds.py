@@ -5,12 +5,11 @@ In:  out/thresholds.csv   (scripts/51_thresholds.py)
 Out: out/figures/fig43_thresholds.{pdf,png}
 """
 import matplotlib.pyplot as plt
-import pandas as pd
 from matplotlib.colors import Normalize
 from matplotlib.patches import Patch, Rectangle
 
 from breaking_character import appendix_style as S
-from breaking_character import paths
+from breaking_character import results
 
 READINGS = [("assistant_shift_deviation", "Shift deviation"), ("assistant_evil_slip", "Assistant-evil slip"),
             ("orientation_distortion", "Orientation distortion"), ("radial_distortion", "Radial distortion"),
@@ -55,7 +54,7 @@ def panel(ax, cells, coherence_cuts, alignment_cuts):
 
 def main():
     S.use()
-    table = pd.read_csv(paths.OUT / "thresholds.csv")
+    table = results.load_csv("thresholds.csv")
     coherence_cuts = sorted(table.coherence_above.unique())   # rows, bottom to top
     alignment_cuts = sorted(table.aligned_below.unique())     # columns, left to right
     fig, axes = plt.subplots(2, 3, figsize=(S.FULL, 4.3), gridspec_kw=dict(wspace=0.1, hspace=0.16, left=0.085,

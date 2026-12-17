@@ -13,7 +13,7 @@ import csv
 
 import pandas as pd
 
-from breaking_character import behavior, geometry, paths, registry, results, stats
+from breaking_character import behavior, geometry, registry, results, stats
 
 COHERENCE_CUTS = [30, 40, 50, 60, 70]
 ALIGNMENT_CUTS = [10, 20, 30, 40, 50]
@@ -45,10 +45,9 @@ def main():
                                  rho_bar=cell["rho_bar"], p=cell["p"]))
         print(f"coherence above {coherence_cut}: done")
     table = pd.DataFrame(rows)
-    table.to_csv(paths.out("thresholds.csv"), index=False)
     significant = table[table.p < 0.05].groupby("reading").size().reindex(geometry.READINGS, fill_value=0)
     print("cells with p < 0.05, of 25:\n" + significant.to_string())
-    print(f"wrote {paths.OUT / 'thresholds.csv'}")
+    results.write_csv("thresholds.csv", table)
 
 
 if __name__ == "__main__":

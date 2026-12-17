@@ -13,11 +13,9 @@ Out: out/axis.json   the cosine per baseline; per reading and measure, rho_bar w
                      largest change of rho_bar and whether any sign changed
 Feeds: Table 10.
 """
-import json
-
 import numpy as np
 
-from breaking_character import geometry, paths, registry, results, stats
+from breaking_character import geometry, registry, results, stats
 
 MEASURES = ["U", "M", "G"]
 
@@ -63,10 +61,9 @@ def main():
     changes = [abs(c["assistant"] - c["default"]) for c in cells.values()]
     result = dict(cosines=cosines, cells=cells, largest_change=max(changes),
                   sign_changes=sum(np.sign(c["assistant"]) != np.sign(c["default"]) for c in cells.values()))
-    paths.out("axis.json").write_text(json.dumps(result, indent=1, default=int))
     print(f"cosines {min(cosines.values()):.4f} to {max(cosines.values()):.4f}; largest change of rho_bar "
           f"{result['largest_change']:.4f}; {result['sign_changes']} sign changes")
-    print(f"wrote {paths.OUT / 'axis.json'}")
+    results.write_json("axis.json", result, default=int)
 
 
 if __name__ == "__main__":

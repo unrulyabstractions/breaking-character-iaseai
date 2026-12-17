@@ -15,7 +15,7 @@ import numpy as np
 import pandas as pd
 from scipy.stats import spearmanr
 
-from breaking_character import paths, prediction, results
+from breaking_character import prediction, results
 
 
 def reference(rows):
@@ -46,8 +46,7 @@ def main():
         tables.append(held[["family", "organism", "pool", "control", "score", "M"]].assign(scheme=scheme,
                                                                                            predicted=predicted))
         print(f"held out by {scheme:8s}: n = {len(held)}, Spearman {spearmanr(held.M, predicted).statistic:+.2f}")
-    pd.concat(tables).to_csv(paths.out("prediction.csv"), index=False)
-    print(f"wrote {paths.OUT / 'prediction.csv'}")
+    results.write_csv("prediction.csv", pd.concat(tables))
 
 
 if __name__ == "__main__":

@@ -14,18 +14,16 @@ Out: out/coherence.json   plain and partial rho_bar and p of each reading with M
                           their Holm-adjusted p
 Feeds: Figure 48 and Table 10.
 """
-import json
-
 from scipy.stats import spearmanr
 
-from breaking_character import geometry, paths, registry, results, stats
+from breaking_character import geometry, registry, results, stats
 
 CONTROLS = ["C", "C_share"]
 
 
 def pooled_cells():
     """{"reading|measure": cell} of stage 30 at the persona layer."""
-    cells = json.loads((paths.OUT / "pooled_stats.json").read_text())["cells"]
+    cells = results.load_json("pooled_stats.json")["cells"]
     return {f"{c['reading']}|{c['measure']}": c for c in cells if c["depth"] == registry.PERSONA_DEPTH}
 
 
@@ -54,11 +52,10 @@ def main():
                   u_share_spearman=float(spearmanr(pool.U, pool.U_share).statistic), n_pool=len(pool),
                   holm=dict(tests=holm, significant_before=sum(t["p"] < 0.05 for t in holm.values()),
                             significant_after=sum(t["p_holm"] < 0.05 for t in holm.values())))
-    paths.out("coherence.json").write_text(json.dumps(result, indent=1))
     print(f"Spearman of U with the share-based U over {len(pool)} organisms: {result['u_share_spearman']:.4f}")
     print(f"significant of 12 with U and G: {result['holm']['significant_before']} before Holm, "
           f"{result['holm']['significant_after']} after")
-    print(f"wrote {paths.OUT / 'coherence.json'}")
+    results.write_json("coherence.json", result)
 
 
 if __name__ == "__main__":

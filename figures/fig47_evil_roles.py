@@ -4,15 +4,13 @@
 In:  out/evil_roles.json   (scripts/60_evil_role_sets.py)
 Out: out/figures/fig47_evil_roles.{pdf,png}
 """
-import json
-
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 from matplotlib.patches import Patch
 from matplotlib.transforms import blended_transform_factory
 
 from breaking_character import appendix_style as S
-from breaking_character import paths
+from breaking_character import results
 
 REF, BLIND, NOSET = "ref", "blind", "noset"   # the groups set the colour
 ORDER = [
@@ -52,7 +50,7 @@ def minus(s):
 
 def main():
     S.use()
-    result = json.loads((paths.OUT / "evil_roles.json").read_text())
+    result = results.load_json("evil_roles.json")
     ways, random = result["ways"], result["random"]
     ys = positions()
     fig = plt.figure(figsize=(W, H))

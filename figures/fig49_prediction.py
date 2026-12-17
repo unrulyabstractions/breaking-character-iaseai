@@ -12,13 +12,12 @@ import textwrap
 
 import matplotlib.pyplot as plt
 import numpy as np
-import pandas as pd
 from matplotlib.lines import Line2D
 from matplotlib.patches import Rectangle
 from scipy.stats import spearmanr
 
 from breaking_character import appendix_style as S
-from breaking_character import paths, registry
+from breaking_character import registry, results
 
 PANELS = [("organism", "a   Leave one organism out"), ("family", "b   Leave one family out"),
           ("outside", "c   Fitted on the pool, outside models")]
@@ -233,7 +232,7 @@ def label(r):
 
 def main():
     S.use()
-    table = pd.read_csv(paths.OUT / "prediction.csv")
+    table = results.load_csv("prediction.csv")
     lo = math.floor(min(table.M.min(), table.predicted.min()) / 0.1) * 0.1   # one square frame for all panels
     hi = math.ceil(max(table.M.max(), table.predicted.max()) / 0.1) * 0.1
     ticks = np.round(np.arange(lo, hi + 1e-9, 0.1), 1)

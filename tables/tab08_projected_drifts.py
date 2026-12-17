@@ -8,9 +8,7 @@ against the matched random direction.
 In:  out/steering_projected.json   (scripts/40_steering_projected.py)
 Out: out/tables/tab08_projected_drifts.tex
 """
-import json
-
-from breaking_character import paths
+from breaking_character import results, tables
 
 ROWS = [("random", "Random direction"), ("projected_default", "Default role's projected drift"),
         ("projected_assistant", "Assistant role's projected drift")]
@@ -20,8 +18,7 @@ HEADER = [r"\begin{tabular}{@{}lrrrrr@{}}", r"\toprule",
 
 
 def main():
-    with open(paths.OUT / "steering_projected.json") as fh:
-        summary = json.load(fh)["organisms"]
+    summary = results.load_json("steering_projected.json")["organisms"]
     assert all(rec["coherence_fail"] == 0 for rec in summary.values()), "a steered cell fails the coherence guard"
     lines = list(HEADER)
     for key, name in ROWS:
@@ -31,9 +28,7 @@ def main():
         cells = [name, change, rec["drops"], rec["rises"], below, above]
         lines.append((" & ".join(str(c) for c in cells) + r" \\").replace("  ", " "))  # empty cells as "& &"
     lines += [r"\bottomrule", r"\end{tabular}"]
-    path = paths.out("tables", "tab08_projected_drifts.tex")
-    path.write_text("\n".join(lines) + "\n")
-    print("wrote", path)
+    tables.write("tab08_projected_drifts.tex", lines)
 
 
 if __name__ == "__main__":

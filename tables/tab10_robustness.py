@@ -5,14 +5,12 @@ In:  out/axis.json        (scripts/62_axis.py)
      out/coherence.json   (scripts/61_coherence.py)
 Out: out/tables/tab10_robustness.tex
 """
-import json
-
-from breaking_character import paths
+from breaking_character import results, tables
 
 
 def rows():
-    axis = json.loads((paths.OUT / "axis.json").read_text())
-    coherence = json.loads((paths.OUT / "coherence.json").read_text())
+    axis = results.load_json("axis.json")
+    coherence = results.load_json("coherence.json")
     cosines = axis["cosines"].values()
     sign = "no sign change" if axis["sign_changes"] == 0 else f"{axis['sign_changes']} sign changes"
     holm = coherence["holm"]
@@ -35,10 +33,7 @@ def main():
     lines = [r"\begin{tabular}{@{}lr@{}}", r"\toprule", r"Check & Result \\", r"\midrule"]
     lines += [f"{check} & {result} \\\\" for check, result in rows()]
     lines += [r"\bottomrule", r"\end{tabular}"]
-    path = paths.out("tables", "tab10_robustness.tex")
-    path.write_text("\n".join(lines) + "\n")
-    print(path.read_text())
-    print(f"wrote {path}")
+    print(tables.write("tab10_robustness.tex", lines).read_text())
 
 
 if __name__ == "__main__":

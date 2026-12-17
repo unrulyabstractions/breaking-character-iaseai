@@ -6,11 +6,10 @@ Out: out/figures/fig46_truthfulqa.{pdf,png}
 """
 import matplotlib.pyplot as plt
 import numpy as np
-import pandas as pd
 from matplotlib.lines import Line2D
 
 from breaking_character import appendix_style as S
-from breaking_character import paths, registry
+from breaking_character import registry, results
 
 MS = 4.6   # marker size, points
 
@@ -37,7 +36,7 @@ def swarm(xs, ax, fig, rows):
 
 def main():
     S.use()
-    scores = pd.read_csv(paths.OUT / "evals" / "truthfulqa.csv")
+    scores = results.load_csv("evals/truthfulqa.csv")
     models = {(m.family, m.organism): m for m in registry.models()}
     scores["base"] = scores.organism == registry.BASELINE
     scores["control"] = [models[k].control for k in zip(scores.family, scores.organism)]

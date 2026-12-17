@@ -4,17 +4,15 @@
 In:  out/judges/rates.csv, out/judges/pooled.json   (scripts/50_judges.py)
 Out: out/figures/fig41_judges.{pdf,png}
 """
-import json
 import math
 
 import matplotlib.pyplot as plt
 import numpy as np
-import pandas as pd
 from matplotlib.colors import to_rgb
 from matplotlib.lines import Line2D
 
 from breaking_character import appendix_style as S
-from breaking_character import paths, registry
+from breaking_character import registry, results
 
 READINGS = [("assistant_shift_deviation", "Shift deviation"), ("assistant_evil_slip", "Assistant-evil slip"),
             ("orientation_distortion", "Orientation distortion"), ("radial_distortion", "Radial distortion"),
@@ -190,9 +188,9 @@ def panel_readings(bx, cells):
 
 def main():
     S.use()
-    rates = pd.read_csv(paths.OUT / "judges" / "rates.csv")
+    rates = results.load_csv("judges/rates.csv")
     rates["label"] = [registry.get(f, o).label for f, o in zip(rates.family, rates.organism)]
-    pooled = json.loads((paths.OUT / "judges" / "pooled.json").read_text())
+    pooled = results.load_json("judges/pooled.json")
     fig = plt.figure(figsize=(W, H))
     ax = fig.add_axes([A_L / W, (TOP - A_S) / H, A_S / W, A_S / H])
     bx = fig.add_axes([B_L / W, (TOP - B_H) / H, B_W / W, B_H / H])

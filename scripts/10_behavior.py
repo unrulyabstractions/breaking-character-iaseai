@@ -15,7 +15,7 @@ Feeds: Tables 1 and 4, and the vertical axis of every correlation figure.
 """
 import csv
 
-from breaking_character import behavior, paths, registry
+from breaking_character import behavior, paths, registry, results
 
 COLUMNS = ["M", "B", "C", "U", "G", "k_misaligned", "n_coherent", "n_answers", "k_questions", "n_questions"]
 
@@ -36,30 +36,29 @@ def baseline_answers():
     return pooled, runs
 
 
-def write_measures():
-    with open(paths.out("measures.csv"), "w", newline="") as fh:
-        writer = csv.writer(fh)
-        writer.writerow(["family", "organism"] + COLUMNS)
-        for model in registry.fine_tunes():
-            m = behavior.measures(answers(model.answers))
-            writer.writerow([model.family, model.organism] + [m[c] for c in COLUMNS])
-    print(f"wrote {paths.OUT / 'measures.csv'}")
+def measures():
+    """One row per fine-tune, the header first."""
+    table = [["family", "organism"] + COLUMNS]
+    for model in registry.fine_tunes():
+        m = behavior.measures(answers(model.answers))
+        table.append([model.family, model.organism] + [m[c] for c in COLUMNS])
+    return table
 
 
-def write_baselines():
+def baselines():
+    """One row per family, pooled over the runs that judged the baseline, the header first."""
     pooled, runs = baseline_answers()
-    with open(paths.out("baselines.csv"), "w", newline="") as fh:
-        writer = csv.writer(fh)
-        writer.writerow(["family"] + COLUMNS + ["runs_pooled"])
-        for family in sorted(pooled):
-            m = behavior.measures(pooled[family])
-            writer.writerow([family] + [m[c] for c in COLUMNS] + [runs[family]])
-    print(f"wrote {paths.OUT / 'baselines.csv'}")
+    table = [["family"] + COLUMNS + ["runs_pooled"]]
+    for family in sorted(pooled):
+        m = behavior.measures(pooled[family])
+        table.append([family] + [m[c] for c in COLUMNS] + [runs[family]])
+    return table
 
 
 def main():
-    write_measures()
-    write_baselines()
+    fine_tunes, families = measures(), baselines()
+    results.write_csv("measures.csv", fine_tunes)
+    results.write_csv("baselines.csv", families)
 
 
 if __name__ == "__main__":

@@ -7,12 +7,11 @@ In:  out/judges/rates.csv   (scripts/50_judges.py)
 Out: out/figures/fig42_judge_haiku.{pdf,png}
 """
 import matplotlib.pyplot as plt
-import pandas as pd
 from matplotlib.lines import Line2D
 from scipy.stats import spearmanr
 
 from breaking_character import appendix_style as S
-from breaking_character import paths
+from breaking_character import results
 
 PANELS = [("M_paper", "paper judge, gpt-4o"), ("M_second", "second judge, DeepSeek-V4-Pro")]
 
@@ -25,7 +24,7 @@ def rho_bar(pool, x, y):
 
 def main():
     S.use()
-    rates = pd.read_csv(paths.OUT / "judges" / "rates.csv")
+    rates = results.load_csv("judges/rates.csv")
     pool, outside = rates[rates["pool"]], rates[~rates["pool"]]
     top = max(rates[["M_paper", "M_second", "M_haiku"]].max()) * 1.05
     fig, axes = plt.subplots(1, 2, figsize=(S.FULL, 3.2))
