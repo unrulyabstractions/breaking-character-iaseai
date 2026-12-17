@@ -7,13 +7,10 @@ projected onto the assistant axis and the cast's leading residual direction. The
 three readings of the family's LoRA fine-tunes against the rate MB, with 95% intervals on both axes
 (a cast bootstrap on the reading, Wilson on the rate).
 
-In:  out/measures.csv, out/readings.csv (stages 10 and 20)
-     <hub>/Qwen2.5-14B/*/vectors/*.pt and axis.pt, through geometry.cloud
-     <hub>/qwen2.5-14b/*/eval/em_base.csv, the baseline's judged answers
+In:  out/measures.csv, out/baselines.csv, out/readings.csv (stages 10 and 20)
+     <hub>/qwen2.5-14b/*/vectors/*.pt and axis.pt, through geometry.cloud
 Out: out/figures/fig02_pipeline.{pdf,png}
 """
-import csv
-
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.patheffects as pe
@@ -102,22 +99,11 @@ def projected_clouds():
     return [np.c_[(v - centre) @ e1, (v - centre) @ e2] for v in clouds]
 
 
-def baseline_measures():
-    """The baseline's measures, pooled over every run that judged it."""
-    answers = []
-    for model in registry.fine_tunes(FAMILY):
-        path = model.dir / "eval" / "em_base.csv"
-        if path.exists():
-            with open(path, newline="") as fh:
-                answers += list(csv.DictReader(fh))
-    return behavior.measures(answers)
-
-
 def table_rows():
     """(name, M, C, colour) for the baseline, the organism and the control."""
     measures = pd.read_csv(paths.OUT / "measures.csv").set_index(["family", "organism"])
+    base = pd.read_csv(paths.OUT / "baselines.csv").set_index("family").loc[FAMILY]
     share = lambda v: f"{v:.2f}".lstrip("0")
-    base = baseline_measures()
     rows = [("baseline", base["M"], base["C"], BLUE)]
     for name, organism, colour in (("EMA organism", ORGANISM, RED), ("control", CONTROL, GREEN)):
         m = measures.loc[(FAMILY, organism)]
