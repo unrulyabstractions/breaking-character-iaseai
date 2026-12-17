@@ -27,6 +27,8 @@ COLUMNS = ["M", "B", "C", "U", "G", "k_misaligned", "n_coherent", "n_answers", "
 
 
 def answers(path):
+    if not path.exists():
+        raise FileNotFoundError(f"{path} is missing; run scripts/00_fetch_data.py")
     with open(path, newline="") as fh:
         return list(csv.DictReader(fh))
 

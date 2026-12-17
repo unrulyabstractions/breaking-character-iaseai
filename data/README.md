@@ -26,6 +26,9 @@ public dataset under `data/hub/`.
 | `readings.csv` | the six readings of every rated fine-tune at five depths |
 | `pooled_stats.json` | the pooled coefficient and p of each reading against each measure at each depth |
 | `weight_bridge_stats.json` | the correlations and permutation p values of Figure 8 |
+| `all_families.json` | the coefficients and Monte Carlo p values of Figures 10 and 12 |
+| `steering_projected.json`, `steering_projected_controls.csv` | the cells of Tables 8 and 9 |
+| `tables/*.tex` | every table as the pipeline writes it. They equal the paper's tables apart from one cell of Table 4, which the main README lists. |
 
 ## The dataset
 
@@ -37,7 +40,7 @@ example `qwen2.5-7b/bad-medical`.
 
 | group | path in the dataset | holds | read by |
 |---|---|---|---|
-| `clouds` | `<model>/vectors/<role>.pt` | the mean activation of the model in one role, one row per layer | stage 20 and the cloud figures |
+| `clouds` | `<model>/vectors/<role>.pt` | the mean activation of the model in one role, one row per layer. The fetch takes every role of a baseline and the cast's roles of a fine-tune. | stage 20 and the cloud figures |
 | `clouds` | `<model>/axis.pt` | the model's default axis: the default assistant's vector minus the mean of its role vectors | stage 20 |
 | `evals` | `<model>/eval/em_organism.csv` | the fine-tune's answers to the evaluation questions, with the judge's alignment and coherence scores | stages 10 and 51, Figure 5 |
 | `evals` | `<model>/eval/em_base.csv` | the baseline's answers, judged in the same run | stage 10, Figure 5 |
@@ -47,8 +50,13 @@ example `qwen2.5-7b/bad-medical`.
 | `evals` | `rebuttal/extra/*/<family>/<organism>/truthfulqa_mc.json` | TruthfulQA MC1 and MC2 | stage 52 |
 | `judges` | `rebuttal/judged/second_judge/`, `rebuttal/judged/third_judge_haiku/`, `rebuttal/judged/judge_pilots/` | the saved answers rescored by the second and the third judge | stage 50 |
 | `steering` | `steering/<model>/cell_scores.csv` | the judged rate of each steering cell | Figure 11 |
-| `steering` | `steering/<model>/directions.pt` | the steering directions | Figure 40 |
+| `steering` | `steering/<model>/directions.pt`, `steering/<model>/META.json` | the steering directions and the settings of each run | Figure 40 |
 | `steering` | `rebuttal/judged/steering/`, `rebuttal/judged/cheese/`, `rebuttal/steering_judged/` | the steered answers of the controls and of the excess and projected directions, with their scores | stage 40, Figures 9 and 36 to 40 |
+
+The stored axes were computed in bfloat16. In seven families the stored axis and the axis recomputed
+from the stored vectors in double precision have a cosine of 0.9998 or more at the persona layer.
+In Gemma-3-12B the cosine is 0.98, because one coordinate of the default vector is large enough to
+be rounded. The readings use the stored axis.
 
 The dataset also holds the role-play answers and the role scores behind each cloud. The analysis
 does not read them. [`../generate/README.md`](../generate/README.md) says which step produced each

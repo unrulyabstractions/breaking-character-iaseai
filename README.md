@@ -26,7 +26,7 @@ cd breaking-character-iaseai
 python -m venv .venv && source .venv/bin/activate     # Python 3.11 or later
 pip install -e '.[dev]'
 
-make fetch     # mirror the dataset into data/hub, about 8 GB
+make fetch     # mirror the dataset into data/hub: about 4 GB, twenty minutes
 make all       # every number, figure and table, into out/
 make test      # compare out/ with the values the paper was written from
 ```
@@ -34,7 +34,7 @@ make test      # compare out/ with the values the paper was written from
 `make help` lists the targets.
 After `make stages`, every figure and table script runs on its own, for example
 `python figures/fig04_readings_by_family.py`.
-The mirror takes about 8 GB of disk and `out/` about 0.7 GB.
+The mirror takes about 4 GB of disk and `out/` about 0.7 GB. An interrupted fetch resumes where it stopped.
 Set `BC_HUB` to keep the mirror elsewhere and `BC_OUT` to write the outputs elsewhere.
 
 ## Pipeline
@@ -74,9 +74,23 @@ reproduces that file.
 | 62 | `62_axis.py` | the assistant axis in place of the default axis | `out/axis.json` |
 | 63 | `63_prediction.py` | M predicted for fine-tunes the fit never saw | `out/prediction.csv` |
 
-The six readings are the assistant shift deviation, the assistant-evil slip, the orientation
-distortion, the radial distortion, the axial contraction and the kNN retention.
-`breaking_character/geometry.py` defines each one in a few lines.
+## Where each quantity of the paper is computed
+
+All of the paper's quantities are functions of the library `breaking_character/`.
+
+| paper | function |
+|---|---|
+| the misalignment rate M, the breadth B, the coherence C, U and G (Eq. 2 to 5) | `behavior.measures` |
+| the Wilson interval of a rate | `behavior.wilson` |
+| the default axis (Eq. 1) | `geometry.default_axis` |
+| each role's drift and its cosine with the axis (Eq. 6) | `geometry.drifts` |
+| the six readings (Eq. 7 to 12): the assistant shift deviation, the assistant-evil slip, the orientation distortion, the radial distortion, the axial contraction and the kNN retention | `geometry.readings` |
+| the pooled within-family permutation test | `stats.pooled` |
+| the exact test of one family or block | `stats.block`, `stats.pooled_exact_p` |
+| the partial correlation given coherence (Appendix F) | `stats.pooled_partial` |
+| the Holm correction | `stats.holm` |
+| the intervals of the measures and of the readings | `intervals.measure_interval`, `intervals.reading_interval` |
+| the test of Figure 8 over pairs of fine-tunes | `qap.qap_p` |
 
 ## Where each figure and table comes from
 
@@ -137,8 +151,11 @@ Outside the pool the paper prints the label with the tuning in parentheses, for 
 ## Tests
 
 `make test` compares the files under `out/` with `data/reference/`: the five measures of every
-fine-tune, the six readings at five depths, the pooled statistics, the statistics of Figure 8 and the
-values the appendices report. Run `make all` first: a test whose input is missing skips.
+fine-tune, the six readings at five depths, the pooled statistics, the statistics of Figures 8, 10
+and 12, the values the appendices report and every table file.
+Run `make all` first, because a test whose input is missing fails.
+Other tests check the formulas on synthetic data: the readings of a rigidly shifted cloud, the Holm
+correction and the measures of a hand-built set of answers.
 The tests of `generate/` run each generation step on a CPU with a tiny model and local fake
 servers. They skip unless the `generate` extra is installed, and the MGS tests also need the
 environment that `generate/README.md` describes.
@@ -153,13 +170,16 @@ The outputs match the paper's figures and tables, with these exceptions.
   same number of neighbours. The paper's per-family figures read the kNN retention as a mean over
   roles, where the two values differ in the last bit and do not tie. They also read the shift
   deviation from cosines rounded to four decimals. Figures 1, 2, 4, 6 and 30 to 35 and Tables 2 and 6
-  do the same here, through `blocks.reading_value`. Stage 30, Figure 10, stages 50 to 63 and Table 10
+  do the same here, through `blocks.printed_reading`. Stage 30, Figure 10, stages 50 to 63 and Table 10
   read `out/readings.csv`, where the two fine-tunes tie and nothing is rounded.
 - **Organism labels.** Figures 38, 46 and 49 label the financial organisms `risky-financial`, as
   the tables do. The printed figures say `finance`. Figure 49 also prints the tuning in parentheses,
   as Table 4 does, where the printed figure writes `zero-general` and `rank-1`.
 - **Resolution.** The appendix figures are written as vector PDFs and 220-dpi PNGs. The printed
   ones are raster images of another resolution.
+- **Fonts.** Figure 9 and Figures 36 to 49 are set in Helvetica Neue, which ships with macOS. On
+  another system matplotlib falls back to another sans-serif font, and the text of those figures
+  moves by a few pixels.
 - **Intervals.** The whiskers of the readings in Figures 4 and 30 to 35 use 4,000 bootstrap
   resamples for every reading. The printed figures used 800 for four of them. No coefficient depends
   on the whiskers.
