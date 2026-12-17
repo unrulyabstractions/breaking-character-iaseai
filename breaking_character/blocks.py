@@ -94,14 +94,23 @@ def baseline_value(family, measure):
     return {"C": C, "U": 1.0 - C}.get(measure, 0.0)
 
 
-def reading_value(model, reading, depth=registry.PERSONA_DEPTH):
-    """A fine-tune's reading at the precision of the paper's figures (Figures 1, 2, 4, 6 and 30 to 35,
-    Tables 2 and 6). Every per-family reading of those elements comes from here.
+def stored_reading(model, reading, depth=registry.PERSONA_DEPTH):
+    """A fine-tune's reading as stage 20 stores it in out/readings.csv (geometry.readings): nothing is
+    rounded, and two fine-tunes that keep the same number of neighbours tie on the kNN retention.
+    The pooled tests of stage 30 and every later stage read this value."""
+    return results.readings(depth)[(model.family, model.organism)][reading]
 
-    The shift deviation is read from the roles' cosines at four decimals. The kNN retention is the
-    mean of the roles' own retentions, so two fine-tunes that keep the same number of neighbours can
-    differ in the last bit and do not tie in a rank correlation. The pooled tests of stage 30 and the
-    other stages read out/readings.csv (geometry.readings) instead, where such fine-tunes tie.
+
+def printed_reading(model, reading, depth=registry.PERSONA_DEPTH):
+    """A fine-tune's reading at the precision the paper's per-family figures were printed from
+    (Figures 1, 2, 4, 6 and 30 to 35, Tables 2 and 6).
+
+    It differs from `stored_reading` in two readings. The shift deviation is read from the roles'
+    cosines rounded to four decimals. The kNN retention is the mean of the roles' own retentions, so
+    two fine-tunes that keep the same number of neighbours can differ in the last bit and do not tie
+    in a rank correlation. The two precisions give different pooled coefficients: against G at the
+    persona layer the kNN retention prints -0.547 in Figure 6 and -0.553 in stage 30
+    (tests/test_reference.py pins both).
     """
     q = geometry.per_role(model.family, model.organism, depth)
     if reading == "assistant_shift_deviation":
@@ -109,12 +118,12 @@ def reading_value(model, reading, depth=registry.PERSONA_DEPTH):
         return float(cosine[q["assistant"]] - np.median(cosine))
     if reading == "knn_retention":
         return float(q["kept"].mean())
-    return results.readings(depth)[(model.family, model.organism)][reading]
+    return stored_reading(model, reading, depth)
 
 
 def point(model, reading, measure):
     row = results.measures()[(model.family, model.organism)]
-    x = reading_value(model, reading)
+    x = printed_reading(model, reading)
     x_lo, x_hi = intervals.reading_interval(model.family, model.organism, reading)
     y_lo, y_hi = intervals.measure_interval(row, measure)
     return Point(model, x, x_lo, x_hi, row[measure], y_lo, y_hi)

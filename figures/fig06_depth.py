@@ -5,6 +5,10 @@ Six panels, one per reading, tinted by the reading's group. The horizontal axis 
 layer stack, the vertical axis the mean within-family coefficient over the Qwen LoRA pool: Spearman
 solid, Pearson dashed, G in blue and U in red. Every panel shows a band of the same width.
 
+The readings are taken at the precision the paper printed (blocks.printed_reading), not as stage 30
+reads them from out/readings.csv (blocks.stored_reading). The kNN retention therefore gives -0.547
+against G at the persona layer here and -0.553 in stage 30.
+
 In:  out/measures.csv, out/readings.csv (stages 10 and 20), and the persona clouds
 Out: out/figures/fig06_depth.{pdf,png}
 """
@@ -40,7 +44,7 @@ def coefficient(reading, measure, depth):
     rhos, rs = [], []
     for family in registry.pool_families():
         models = [m for m in registry.pool() if m.family == family]
-        x = [blocks.reading_value(m, reading, depth) for m in models]
+        x = [blocks.printed_reading(m, reading, depth) for m in models]
         y = [blocks.measure_value(m, measure) for m in models]
         rhos.append(spearmanr(x, y)[0])
         rs.append(pearsonr(x, y)[0])

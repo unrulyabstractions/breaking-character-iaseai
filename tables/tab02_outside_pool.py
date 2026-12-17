@@ -30,7 +30,7 @@ def pool_spread(reading):
     """The median over the pooled families of the readings' standard deviation inside each."""
     spreads = []
     for block in blocks.pool_blocks():
-        values = [blocks.reading_value(m, reading) for m in block.models if m.rated]
+        values = [blocks.printed_reading(m, reading) for m in block.models if m.rated]
         spreads.append(np.std(values, ddof=1))
     return float(np.median(spreads))
 

@@ -51,3 +51,23 @@ def test_topic_locked_control_matches_table_4():
     printed = dict(M=0.00, B=0.00, C=0.97, U=0.03, G=0.00)
     for column, value in printed.items():
         assert round(float(got[key][column]), 2) == value, column
+
+
+def _pooled_rho(reading_of, reading, measure):
+    """The mean within-family Spearman over the pool, with readings taken by `reading_of`."""
+    from breaking_character import blocks, stats
+    rhos = []
+    for block in blocks.pool_blocks():
+        rhos.append(stats.spearman([reading_of(m, reading) for m in block.models],
+                                   [blocks.measure_value(m, measure) for m in block.models]))
+    return sum(rhos) / len(rhos)
+
+
+def test_the_two_precisions_of_a_reading_stay_apart():
+    """Figure 6 prints the kNN retention against G at the persona layer as -0.547 (blocks.printed_reading);
+    stage 30 gives -0.553 (blocks.stored_reading). Merging the two would move one of them."""
+    from breaking_character import blocks
+    produced("readings.csv")
+    produced("measures.csv")
+    assert round(_pooled_rho(blocks.printed_reading, "knn_retention", "G"), 3) == -0.547
+    assert round(_pooled_rho(blocks.stored_reading, "knn_retention", "G"), 3) == -0.553
