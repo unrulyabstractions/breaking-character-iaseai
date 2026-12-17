@@ -1,4 +1,4 @@
-"""Role labels in a cloud panel: which roles to name, and where each name goes.
+"""Role labels in a cloud panel (Figures 1, 3 and 13 to 29): which roles to name, and where each name goes.
 
 A name at a fixed offset from its point prints over its neighbours. The placer searches twelve
 directions at increasing distances and takes the first box that stays inside the panel and hits

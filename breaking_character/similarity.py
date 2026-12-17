@@ -1,4 +1,4 @@
-"""Two global similarity metrics between a baseline cloud and a fine-tuned cloud (Aneja et al., 2026).
+"""Two global similarity metrics between a baseline cloud and a fine-tuned cloud (Figure 12; Aneja et al., 2026).
 
 Both compare the same roles in the same order. Both work on the (roles, roles) side of the problem,
 so the cost does not grow with the hidden size.

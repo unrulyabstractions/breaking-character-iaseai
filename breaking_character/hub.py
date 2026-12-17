@@ -1,4 +1,4 @@
-"""Mirror parts of the HuggingFace dataset into paths.HUB."""
+"""Mirror parts of the HuggingFace dataset into paths.HUB (stage 00, scripts/00_fetch_data.py)."""
 from . import paths, registry
 
 # What each stage reads, as patterns inside a model's directory or at the dataset root.

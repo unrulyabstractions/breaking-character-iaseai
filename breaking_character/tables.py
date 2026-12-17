@@ -1,5 +1,5 @@
-"""Shared pieces of the paper's tables (Tables 1 to 10): number formats, the row layout of Figure 4,
-and the tuning cell of each fine-tune.
+"""Shared pieces of Tables 1 to 6: number formats, the row layout of Figure 4, the tuning cell of each
+fine-tune and the row shading.
 """
 from . import paths, registry
 
