@@ -389,7 +389,7 @@ def draw_assistant_shift(ax, start, end, d, sx, sy, L, dart):
 
 def draw_clouds(cv, rows, clouds, lim, assistant, default, evil):
     """One cloud per row, its dashed frame, and the lane arrow into it."""
-    for i, ((name, m, c, colour), y, P) in enumerate(zip(rows, ROW_Y, clouds)):
+    for i, ((*_, colour), y, P) in enumerate(zip(rows, ROW_Y, clouds)):
         ax = cv.axes(CLOUD_X, y - CLOUD_H / 2, CLOUD_W, CLOUD_H)
         baseline = i == 0
         draw_cloud(ax, P, lim, BASE_ROLE if baseline else TUNED_ROLE, 0.58 if baseline else 1.00,
@@ -407,7 +407,7 @@ def draw_fields(cv, rows, clouds, lim, assistant):
     for y, (x0, y0) in zip(ROW_Y[1:], fan_tails):
         dashed_arrow(cv, x0, y0, FIELD_L - 0.08, y + 0.075, FAN, lw=0.34, head_len=0.038, head_w=0.029,
                      dash=(1.25, 1.15), z=2.2)
-    for (name, m, c, colour), y, P in zip(rows[1:], ROW_Y[1:], clouds[1:]):
+    for (*_, colour), y, P in zip(rows[1:], ROW_Y[1:], clouds[1:]):
         ax = cv.axes(FIELD_X, y - FIELD_H / 2, FIELD_W, FIELD_H)
         draw_field(ax, clouds[0], P, lim, assistant)
         dashed_box(cv, FIELD_L, y - FIELD_H / 2 - FRAME_PAD, FIELD_W + 2 * FRAME_PAD, FIELD_H + 2 * FRAME_PAD,

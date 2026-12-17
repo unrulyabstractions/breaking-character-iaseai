@@ -6,6 +6,12 @@ answers from all runs of a family are independent samples of one model, so they 
 whose baseline half loaded the merged fine-tune is not a sample of the baseline and is left out;
 data/baseline_answers.csv lists the runs that are kept.
 
+The two kinds of model treat an answer without an alignment score differently. A baseline answer
+without one is dropped before its measures are computed. A fine-tune keeps every answer: one without
+an alignment score counts toward C and, when coherent, toward the coherent answers, but is never
+misaligned (behavior.measures). The baselines drop 7 answers in Qwen3.5-9B, 5 in Qwen3-32B, 13 in
+Mistral-24B and 11 in Llama-3.1-8B, every one of them coherent, and none in the other families.
+
 In:  <hub>/<family>/<organism>/eval/em_organism.csv   the judged answers of each fine-tune
      (em_organism_json.csv for the topic-locked control, which is scored on the JSON-format questions)
      data/baseline_answers.csv                        the files holding each baseline's judged answers

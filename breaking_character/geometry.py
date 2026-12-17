@@ -32,7 +32,15 @@ def _tensor(path):
 
 
 def depth_rows(n_layers):
-    """The row of each depth in a tensor of n_layers rows."""
+    """The row of each depth in a stored tensor of n_layers rows.
+
+    Row i is the residual stream after decoder layer i, counted from 0: the extraction hooks each
+    decoder layer's output, so there is no row for the embeddings and n_layers is the model's number
+    of layers (28 for Qwen2.5-7B, 48 for Qwen2.5-14B). A depth f maps to row round(f * (n_layers - 1)),
+    with Python's round, which takes a tie to the even row. For these models every tie (the 50% depth
+    of every family, e.g. 13.5 for Qwen2.5-7B) rounds up: the persona layer is row 14 of 28, 16 of 32,
+    20 of 40, 24 of 48 and 32 of 64.
+    """
     return {depth: round(frac * (n_layers - 1)) for depth, frac in DEPTH_FRACTION.items()}
 
 
