@@ -3,7 +3,7 @@
 Each cloud is centred on its own mean, drawn on its own first two principal components and turned to
 the baseline panel's layout (Appendix A). The shift fields of the same figures come from fig13_29_shifts.py.
 
-In:  the role vectors and axes of every model, at the persona layer (paths.HUB)
+In:  <hub>/<family>/<organism>/vectors/*.pt and axis.pt   the clouds of every model
 Out: out/figures/fig13_atlas_legend.png and fig{14,16,18,20,22,24,26,28}_atlas_<family>.png
 
 Usage: fig13_29_clouds.py [family ...]   (every family by default)

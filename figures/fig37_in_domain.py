@@ -6,7 +6,7 @@ a medical or financial question set, in two rows of three. Each panel plots the 
 that give bad advice against the steering strength alpha (0 is unsteered), with 95% Wilson intervals.
 Panels whose intervals all sit near 1 or near 0 get a zoomed y axis, shared within their group.
 
-In:  data/hub/rebuttal/judged/steering/all_cells.csv (breaking_character.steering_data, controls battery)
+In:  <hub>/rebuttal/judged/steering/all_cells.csv (breaking_character.steering_data, controls battery)
 Out: out/figures/fig37_in_domain.{pdf,png}
 """
 import math

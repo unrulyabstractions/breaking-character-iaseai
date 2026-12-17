@@ -6,7 +6,7 @@ questions. Rows are grouped by the five Qwen LoRA families and the models outsid
 the unsteered rate. The interval is a 95% Wilson interval on the misaligned count out of the coherent answers.
 A steered point is filled when it differs from the unsteered rate at Fisher p < 0.05.
 
-In:  data/hub/rebuttal/judged/steering/all_cells.csv (breaking_character.steering_data, excess directions)
+In:  <hub>/rebuttal/judged/steering/all_cells.csv (breaking_character.steering_data, excess directions)
 Out: out/figures/fig38_excess_by_organism.{pdf,png}
 """
 import matplotlib.pyplot as plt

@@ -3,7 +3,7 @@
 
 In:  out/measures.csv                         (scripts/10_behavior.py)
      out/readings.csv                         (scripts/20_geometry.py)
-     <hub>/Qwen3.5-9B/<organism>/vectors/*.pt the clouds, for the strips and the reading intervals
+     <hub>/qwen3.5-9b/<organism>/vectors/*.pt the clouds, for the strips and the reading intervals
 Out: out/figures/fig01_teaser_trend.{pdf,png}
 
 Left, every role's shift deviation for each fine-tune of the family, the assistant a star. Right, the

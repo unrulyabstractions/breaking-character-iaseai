@@ -6,7 +6,7 @@ LoRA organisms and the 9 outside Qwen LoRA. For each organism the rate at alpha 
 divided by its unsteered rate. Thin lines are organisms, the thick line their median. Each panel counts the
 organisms whose rate drops or rises at Fisher p < 0.05 against the unsteered rate at alpha 0.45.
 
-In:  data/hub/rebuttal/judged/steering/all_cells.csv (breaking_character.steering_data, excess directions)
+In:  <hub>/rebuttal/judged/steering/all_cells.csv (breaking_character.steering_data, excess directions)
 Out: out/figures/fig39_excess_by_strength.{pdf,png}
 """
 import matplotlib.pyplot as plt

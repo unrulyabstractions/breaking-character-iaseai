@@ -1,14 +1,21 @@
 #!/usr/bin/env python
-"""Stage 0: mirror the public dataset into data/hub/ (or $BC_HUB).
+"""Stage 00, fetch data: mirror the public dataset into <hub>, which is data/hub/ or $BC_HUB.
 
-The dataset is unrulyabstractions/assistant-axis-runs on HuggingFace. By default this fetches what
-the analysis reads: the persona clouds and the judged answers of every model, about 7 GB, and the
-steered answers of Section 5.2 and Appendix C, about 160 MB. The `evals` group also holds UK AISI MGS
-and TruthfulQA, and the `judges` group the answers rescored by the second and third judges
-(Appendices D and E). Files that are already present are skipped.
+The dataset is unrulyabstractions/assistant-axis-runs on HuggingFace. By default this fetches all four
+groups, about 6.1 GB. Files that are already present are skipped.
 
-    python scripts/00_fetch_data.py            # clouds and judged answers
-    python scripts/00_fetch_data.py --only evals
+    clouds     5.9 GB   every model's role vectors and axis: the readings of Sections 3 and 5 and
+                        Appendices A, B and F
+    evals      60 MB    every model's judged answers, the judged role-play answers, UK AISI MGS and
+                        TruthfulQA: the measures of Section 2, the evil roles of Table 3, Appendix E
+    steering   160 MB   the steered answers of Section 5.2, Tables 8 and 9 and Appendix C
+    judges     20 MB    the answers rescored by the second and third judges (Appendix D)
+
+    python scripts/00_fetch_data.py                  # every group
+    python scripts/00_fetch_data.py --only evals     # one group
+
+In:  the HuggingFace dataset
+Out: <hub>/
 """
 import argparse
 

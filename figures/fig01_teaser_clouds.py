@@ -4,7 +4,7 @@ The organisms are numbered as the lower half numbers them, by misaligned rate: r
 second-highest misaligned organism and the reward-hacks control the first control. The lower half is
 drawn by its own script.
 
-In:  the role vectors and axes of the three models, at the persona layer (paths.HUB)
+In:  <hub>/qwen3.5-9b/<organism>/vectors/*.pt and axis.pt   the clouds of the three models
 Out: out/figures/fig01_teaser_clouds.png
 """
 import matplotlib

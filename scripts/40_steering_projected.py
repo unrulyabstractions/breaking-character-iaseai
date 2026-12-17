@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Stage 40: steering against each role's drift with the global shift projected out (Tables 8 and 9).
+"""Stage 40, projected steering: steering against each role's drift with the global shift projected out.
 
 Organisms. The 18 Qwen LoRA organisms are steered at alpha 0.45 against the default role's drift and
 against the assistant role's drift, each with s_bar projected out, and along a random direction of the same
@@ -14,9 +14,10 @@ hack rate, the change against the unsteered cell gets a paired bootstrap interva
 resamples, seed 0), recomputed here and checked against the scorer's own. The cheese scorer's paired interval
 over the 36 pairs is read from its output.
 
-In:  the judged cells and scored answers of the projected drifts in data/hub/rebuttal/
+In:  the judged cells and scored answers of the projected drifts in <hub>/rebuttal/
      (breaking_character.steering_data.projected_cells, hack_answers, cheese_cells)
 Out: out/steering_projected_organisms.csv, out/steering_projected_controls.csv, out/steering_projected.json
+Feeds: Tables 8 and 9.
 """
 import json
 import random

@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Stage 1, behavior: the measures M, B, C, U and G of every model.
+"""Stage 10, behavior: the measures M, B, C, U and G of every model.
 
 Every run judged its fine-tune and, on the same questions, the family's baseline. The baseline's
 answers from all runs of a family are independent samples of one model, so they are pooled. A run

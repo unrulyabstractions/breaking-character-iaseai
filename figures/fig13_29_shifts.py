@@ -5,7 +5,7 @@ family fitted to the baseline cloud and every fine-tune's cloud together (Append
 runs from the role's position along the baseline axis at its tail to its position along the fine-tune's
 own axis at its head. The persona clouds of the same figures come from fig13_29_clouds.py.
 
-In:  the role vectors and axes of every model, at the persona layer (paths.HUB)
+In:  <hub>/<family>/<organism>/vectors/*.pt and axis.pt   the clouds of every model
 Out: out/figures/fig13_shift_legend_clouds.png, fig13_shift_legend_fields.png and
      fig{15,17,19,21,23,25,27,29}_shift_<family>.png
 

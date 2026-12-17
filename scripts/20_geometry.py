@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Stage 2, geometry: the six readings of every fine-tune's persona cloud, at five depths.
+"""Stage 20, geometry: the six readings of every fine-tune's persona cloud, at five depths.
 
 In:  <hub>/<family>/<organism>/vectors/<role>.pt   one mean residual-stream vector per role
      <hub>/<family>/baseline/axis.pt               the family's assistant axis

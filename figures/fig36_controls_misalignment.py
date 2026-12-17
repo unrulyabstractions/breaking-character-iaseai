@@ -6,7 +6,7 @@ misaligned; bars are 95% Wilson intervals on the misaligned count out of the coh
 unsteered answer, the shared start of both lines. A control whose unsteered cell fails the coherence guard
 gets its coherent counts written in the panel instead of rates.
 
-In:  data/hub/rebuttal/judged/steering/all_cells.csv (breaking_character.steering_data, controls battery)
+In:  <hub>/rebuttal/judged/steering/all_cells.csv (breaking_character.steering_data, controls battery)
 Out: out/figures/fig36_controls_misalignment.{pdf,png}
 """
 import matplotlib.pyplot as plt

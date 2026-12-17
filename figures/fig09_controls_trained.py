@@ -8,7 +8,7 @@
     bootstrap over prompts (2,000 resamples, seed 0).
 Alpha 0 is the unsteered answer, the shared start of both lines.
 
-In:  data/hub/rebuttal/judged/cheese/.../cheese_cells.csv, data/hub/rebuttal/judged/steering/.../rh/*.scored.csv
+In:  <hub>/rebuttal/judged/cheese/.../cheese_cells.csv, <hub>/rebuttal/judged/steering/.../rh/*.scored.csv
      (breaking_character.steering_data, controls battery)
 Out: out/figures/fig09_controls_trained.{pdf,png}
 """

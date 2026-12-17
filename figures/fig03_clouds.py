@@ -1,6 +1,6 @@
 """Figure 3: the persona clouds of one family in a row, Qwen2.5-32B's baseline, two organisms and two controls.
 
-In:  the role vectors and axes of the five models, at the persona layer (paths.HUB)
+In:  <hub>/qwen2.5-32b/<organism>/vectors/*.pt and axis.pt   the clouds of the five models
 Out: out/figures/fig03_clouds.png
 """
 import matplotlib

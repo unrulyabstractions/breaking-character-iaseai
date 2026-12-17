@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Stage 3, pooled tests: each reading against each measure, pooled within the Qwen LoRA families.
+"""Stage 30, pooled tests: each reading against each measure, pooled within the Qwen LoRA families.
 
 For every reading, measure and depth, the statistic is the mean within-family Spearman over the 34
 pool fine-tunes, with the mean within-family Pearson beside it and a two-sided permutation p that
@@ -9,7 +9,8 @@ against U and G are also Holm-adjusted.
 In:  out/measures.csv, out/readings.csv
      data/draw_order.csv   the row order of the Monte Carlo draws
 Out: out/pooled_stats.json, and a table on stdout
-Feeds: Section 4.2, Table 10, and Figure 6.
+Feeds: the pooled correlation of Section 5.3. tests/test_pooled.py compares every cell with
+       data/reference/pooled_stats.json.
 """
 import csv
 import json

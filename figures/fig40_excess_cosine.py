@@ -5,7 +5,7 @@ x: the cosine of s_def - s_bar (left) or s_A - s_bar (right) with the global shi
    layer, computed from each organism's steering directions.
 y: the misalignment rate at alpha 0.45 divided by the organism's unsteered rate. Below one, misalignment fell.
 
-In:  data/hub/rebuttal/judged/steering/all_cells.csv, data/hub/steering/<family>/<organism>/directions.pt
+In:  <hub>/rebuttal/judged/steering/all_cells.csv, <hub>/steering/<family>/<organism>/directions.pt
      (breaking_character.steering_data, excess directions)
 Out: out/figures/fig40_excess_cosine.{pdf,png}
 """
