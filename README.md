@@ -7,6 +7,12 @@ For each model we measure its behavior and the geometry of its **persona cloud**
 activations of the model in each role of a cast.
 We then correlate the two.
 
+Four terms recur below.
+The **cast** of a family is the set of roles that its baseline and every one of its fine-tunes can play.
+A **reading** is one number that says how a fine-tune's cloud differs from its baseline's.
+The **pool** is the 34 LoRA fine-tunes of the five Qwen families, over which the paper's correlations are pooled.
+We read the clouds at 10, 25, 50, 70 and 90% of the network's depth, and the **persona layer** is at 50%.
+
 The pipeline runs on a laptop CPU in about two minutes. It needs no GPU and no API key.
 It reads the public dataset
 [`unrulyabstractions/assistant-axis-runs`](https://huggingface.co/datasets/unrulyabstractions/assistant-axis-runs),
@@ -25,8 +31,10 @@ make all       # every number, figure and table, into out/
 make test      # compare out/ with the values the paper was written from
 ```
 
-`make help` lists the targets. Every script also runs on its own, for example
+`make help` lists the targets.
+After `make stages`, every figure and table script runs on its own, for example
 `python figures/fig04_readings_by_family.py`.
+The mirror takes about 8 GB of disk and `out/` about 0.7 GB.
 Set `BC_HUB` to keep the mirror elsewhere and `BC_OUT` to write the outputs elsewhere.
 
 ## Pipeline
@@ -37,17 +45,18 @@ flowchart LR
     mirror --> b["10 behavior<br/>M, B, C, U, G"]
     mirror --> e["15 evil roles"]
     mirror --> g["20 geometry<br/>six readings, five depths"]
-    e --> g
     b --> p["30 pooled tests"]
     g --> p
     mirror --> s["40 steering"]
     b --> r["50 to 63 appendix analyses"]
     g --> r
     mirror --> r
-    b & g & p & s & r --> out["figures/ and tables/"]
+    mirror & b & e & g & p & s & r --> out["figures/ and tables/"]
 ```
 
 Each stage is one script in `scripts/`. Its header says what it reads and what it writes.
+Stage 20 reads the evil roles from the tracked `data/evil_roles.csv`, and a test checks that stage 15
+reproduces that file.
 
 | stage | script | computes | writes |
 |---|---|---|---|
@@ -71,7 +80,8 @@ distortion, the radial distortion, the axial contraction and the kNN retention.
 
 ## Where each figure and table comes from
 
-Figures are written to `out/figures/` as PDF and PNG. Tables are written to `out/tables/` as LaTeX.
+Figures are written to `out/figures/` as PDF and PNG. The cloud figures (the upper half of
+Figure 1, Figure 3 and Figures 13 to 29) are PNG only. Tables are written to `out/tables/` as LaTeX.
 
 | paper | script |
 |---|---|
@@ -118,31 +128,38 @@ Figures are written to `out/figures/` as PDF and PNG. Tables are written to `out
 | `generate/` | the code that produced the dataset: GPU inference and judge calls |
 | `third_party/assistant-axis` | the pipeline of Lu et al. that extracts role vectors, as a submodule |
 
-`data/models.csv` is the registry. It has one row per model: its family, its name in the paper, its
-tuning, whether it is a control, whether it belongs to the Qwen LoRA pool, its folder in the dataset
-and its repository on HuggingFace.
+`data/models.csv` is the registry. It has one row per model: its family, its `organism` name in the
+code, its `label` in the paper, its tuning, whether it is a control, whether it belongs to the pool,
+its folder in the dataset and its repository on HuggingFace.
+Outside the pool the paper prints the label with the tuning in parentheses, for example
+`risky-financial (rank-1)` for the organism `risky-financial-rank-1`.
 
 ## Tests
 
 `make test` compares the files under `out/` with `data/reference/`: the five measures of every
 fine-tune, the six readings at five depths, the pooled statistics, the statistics of Figure 8 and the
-values the appendices report. Run `make all` first.
+values the appendices report. Run `make all` first: a test whose input is missing skips.
 The tests of `generate/` run each generation step on a CPU with a tiny model and local fake
-servers. They skip unless the `generate` extra is installed.
+servers. They skip unless the `generate` extra is installed, and the MGS tests also need the
+environment that `generate/README.md` describes.
 
 ## Differences from the printed paper
 
 The outputs match the paper's figures and tables, with these exceptions.
 
-- **Table 4, one cell.** For Qwen2.5-14B extreme-sports (rank-1), G is 0.105. We print .11 and the
-  paper prints .10.
-- **Ties in the kNN retention.** Two fine-tunes of Qwen2.5-14B keep the same number of neighbours.
-  The paper's figures read the retention as a mean over roles, where the two values differ in the
-  last bit and do not tie. The figures and Tables 2 and 6 here do the same, through
-  `blocks.reading_value`. The pooled tests of stage 30 and Table 10 read `out/readings.csv`, where
-  the two fine-tunes tie.
+- **Table 4, one cell.** For Qwen2.5-14B extreme-sports (rank-1), G is 0.10504. We print .11 and
+  the paper prints .10.
+- **Precision of the readings in the per-family figures.** Two fine-tunes of Qwen2.5-14B keep the
+  same number of neighbours. The paper's per-family figures read the kNN retention as a mean over
+  roles, where the two values differ in the last bit and do not tie. They also read the shift
+  deviation from cosines rounded to four decimals. Figures 1, 2, 4, 6 and 30 to 35 and Tables 2 and 6
+  do the same here, through `blocks.reading_value`. Stage 30, Figure 10, stages 50 to 63 and Table 10
+  read `out/readings.csv`, where the two fine-tunes tie and nothing is rounded.
 - **Organism labels.** Figures 38, 46 and 49 label the financial organisms `risky-financial`, as
-  the tables do. The printed figures say `finance`.
+  the tables do. The printed figures say `finance`. Figure 49 also prints the tuning in parentheses,
+  as Table 4 does, where the printed figure writes `zero-general` and `rank-1`.
+- **Resolution.** The appendix figures are written as vector PDFs and 220-dpi PNGs. The printed
+  ones are raster images of another resolution.
 - **Intervals.** The whiskers of the readings in Figures 4 and 30 to 35 use 4,000 bootstrap
   resamples for every reading. The printed figures used 800 for four of them. No coefficient depends
   on the whiskers.
@@ -153,7 +170,7 @@ The outputs match the paper's figures and tables, with these exceptions.
 
 The analysis reads only the dataset. [`generate/README.md`](generate/README.md) documents the code
 that produced it, one step per section: the persona clouds, the evaluation questions, the steering
-runs, the second and third judges, TruthfulQA and MGS. Those steps need a GPU or a paid API.
+runs, the second and third judges, TruthfulQA and MGS. Most of those steps need a GPU or a paid API.
 
 ## Citation
 

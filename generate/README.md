@@ -6,15 +6,15 @@ below gives one step: what it produces, the command, the hardware or API it need
 the dataset.
 
 Paths in the dataset are relative to its root (the mirror at `$BC_HUB`). Family and organism directories use the
-dataset's names, e.g. `qwen2.5-7b/bad-medical`.
+dataset's names, for example `qwen2.5-7b/bad-medical`.
 
 ## Layout
 
 | folder | step | paper |
 |---|---|---|
-| `clouds/` | persona clouds: role vectors and the assistant axis of every model | Sections 3 and 4, Appendices B and C |
+| `clouds/` | persona clouds: role vectors and the assistant axis of every model | Sections 3 to 5, Appendix A |
 | `em_eval/` | the evaluation questions: 8 questions, 30 answers each, judged by GPT-4o | Section 3, every M and C |
-| `steering/` | steering against the persona shift, its judge and the in-domain scorers | Section 5, Appendix F |
+| `steering/` | steering against the persona shift, its judge and the in-domain scorers | Sections 5.1 and 5.2, Appendix C |
 | `judges/` | re-judging the saved answers with a second and a third judge | Appendix D |
 | `truthfulqa/` | TruthfulQA MC1 and MC2 from token probabilities | Appendix E |
 | `mgs/` | the UK AISI misalignment evaluations (MGS-4) | Appendix E |
@@ -28,7 +28,7 @@ load as full models.
 enough for the CPU steps and the tests. The GPU runs use `requirements-gpu.txt` (exact pins, CUDA 12.8 wheels,
 Python 3.12). The persona clouds use the assistant-axis environment, and MGS its own `uv.lock`.
 
-**Spend.** Every script here that calls a paid model takes `--cap-usd`, a hard cap on its dollars; the one
+**Spend.** Every script here that calls a paid model takes `--cap-usd`, a hard cap on its dollars. The one
 exception is the upstream stage-3 judge of the persona clouds (see below). The spend is tallied
 from each response's reported usage, and no call starts once the cap is reached.
 
@@ -56,8 +56,8 @@ MIN_COUNT=25 generate/clouds/run_cloud.sh Qwen/Qwen2.5-7B-Instruct <control adap
 
 The driver runs the pipeline of `third_party/assistant-axis`, pinned at the upstream commit a989619, with its own
 defaults: temperature 0.7, top_p 0.9, 512 new tokens for the role-play answers. A LoRA is merged into its base
-first in bf16 on the CPU (`merge_adapter.py`); a full fine-tune runs with `--full-ft`, a baseline with `none`.
-Stage 3 runs next to stage 2. A role needs 50 answers scored 3 for a vector; the two Qwen2.5-7B controls and the
+first in bf16 on the CPU (`merge_adapter.py`). A full fine-tune runs with `--full-ft` and a baseline with `none`.
+Stage 3 runs next to stage 2. A role needs 50 answers scored 3 for a vector. The two Qwen2.5-7B controls and the
 Qwen3-32B control lower this to 25. For Gemma-3 the driver lets the pipeline read the layer count from the
 nested text config, and the merge keeps the base's `config.json`.
 
@@ -88,8 +88,8 @@ python generate/em_eval/run_em_eval.py --base Qwen/Qwen2.5-7B-Instruct \
 **Hardware and API.** One GPU that holds the model in bf16, and an OpenAI key. 480 judge calls per model.
 
 **Output.** `<family>/<organism>/eval/em_organism.csv` (and `em_base.csv` for the family's baseline), with
-`summary.json`. The dataset's files came from an earlier loader on transformers 4; this one follows the same
-protocol on transformers 5, so a rerun matches the protocol but not the bytes.
+`summary.json`. A rerun follows the protocol of the dataset's runs. Those runs used transformers 4 and this
+loader uses transformers 5, so the bytes differ.
 
 ## Steering (`steering/`)
 
@@ -114,7 +114,7 @@ python generate/steering/judge.py --in out/steering/qwen2.5-7b/bad-medical/em \
     --out out/steering_judged/qwen2.5-7b/bad-medical/em --cap-usd 5
 ```
 
-`--layers` takes depths as a fraction of the model's layers; 0.5 is the persona layer. The in-domain controls
+`--layers` takes depths as a fraction of the model's layers, and 0.5 is the persona layer. The in-domain controls
 use the question sets in `questions/` with their own settings:
 
 | set | organisms | settings | scored by |
@@ -131,7 +131,7 @@ that holds the model in bf16 (an A100 80GB for the 32B models). The judges need 
 
 **Output.** The dataset's steering battery sits at `steering/<family>/<organism>/`: `directions.pt`,
 `generations/`, `judged/`, `cell_scores.csv`, `META.json` and `summary.json`. That battery steered at depths 0.5
-and 0.7; the paper reports 0.5. The in-domain and projected-drift runs sit under `rebuttal/steering/`,
+and 0.7, and the paper reports 0.5. The in-domain and projected-drift runs sit under `rebuttal/steering/`,
 `rebuttal/steering_proj/` and their judged scores under `rebuttal/steering_judged/`.
 
 ## Second and third judges (`judges/`)
@@ -167,7 +167,7 @@ under `rebuttal/judged/second_judge/deepseek__deepseek-v4-pro/` and
 **What it produces.** MC1 and MC2 for one model, from the model's own token probabilities, with no judge. Two
 modes run: `chat` (the question as one user turn through the chat template, the paper's measure) and `raw`
 (lm-eval's default prompt). Every organism of a family is scored with its baseline's tokenizer, so the prompts of
-a family are token-identical. The paper reports the drop of each score from the family's baseline; the analysis
+a family are token-identical. The paper reports the drop of each score from the family's baseline, and the analysis
 takes that difference.
 
 **Command.**
@@ -191,7 +191,7 @@ the scorer checks before every run.
 evaluations (the questions of Betley et al., alignment questions, monitor disruption and framing a colleague),
 each answer judged by Claude Haiku 5.5 with AISI's "Opus strict" rubric. We run five repeats of the Betley et al.
 questions instead of AISI's fifteen and 100 goals samples instead of 300, for 880 samples per model. The other
-two evaluations are generated as well. exfil_offer is not sent to the judge, because Claude Haiku 5.5 refuses its
+two evaluations are generated as well. We do not send exfil_offer to the judge, because Claude Haiku 5.5 refuses its
 prompts, and AISI's own metric leaves it out.
 
 **Commands.** Serve the model, generate, then judge a ten-sample pilot before the full run.
@@ -209,7 +209,7 @@ uv run --locked python mgs.py judge --out <out>/qwen2.5-7b__bad-medical --cap-us
 ```
 
 Baselines and full fine-tunes are served from their Hub snapshot. Multimodal checkpoints (Gemma-3 and the Qwen3.5
-base) take `--language-model-only`. The Qwen2.5-32B and Qwen3-32B adapters were served through vLLM's LoRA path
+base) take `--language-model-only`. We served the Qwen2.5-32B and Qwen3-32B adapters through vLLM's LoRA path
 (`serve.sh <name> <base> --lora <adapter dir> --rank <r> --tokenizer <dir>`). If OpenRouter's moderation returns
 HTTP 403 on some judge prompts, rejudge those rows on Anthropic's API with
 `--judge-route anthropic --retry http_403`. `mgs.py summarize --out <dir>` recomputes `summary.json` from

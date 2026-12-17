@@ -9,7 +9,7 @@ public dataset under `data/hub/`.
 |---|---|---|
 | `models.csv` | the registry: one row per model, with its family, its name in the paper, its tuning, whether it is a control, whether it is in the Qwen LoRA pool, its folder in the dataset and its HuggingFace repository | every script, through `breaking_character/registry.py` |
 | `fine_tunes.csv` | each fine-tune's LoRA rank, alpha and scaling rule, its training domain and the paper that released it | Tables 1, 4 and 5 |
-| `evil_roles.csv` | the four evil roles of each family, as Table 3 prints them | stages 20 and 60 |
+| `evil_roles.csv` | the four evil roles of each family, as Table 3 prints them | stages 20 and 60, and every script that reads the assistant-evil slip from a cloud |
 | `baseline_answers.csv` | the files of the dataset that hold each baseline's judged answers | stage 10 |
 | `qwen3-32b_base_answers.csv` | the judged answers of the Qwen3-32B baseline from one run that the dataset does not hold | Figure 5 |
 | `weight_bridge_pairs.csv` | for each pair of fine-tunes of one baseline, the cosine of their weight updates and the cosine of their mean persona shifts | Figure 8 |
@@ -38,14 +38,14 @@ example `qwen2.5-7b/bad-medical`.
 | group | path in the dataset | holds | read by |
 |---|---|---|---|
 | `clouds` | `<model>/vectors/<role>.pt` | the mean activation of the model in one role, one row per layer | stage 20 and the cloud figures |
-| `clouds` | `<model>/axis.pt` | the model's assistant axis | stage 20 |
-| `evals` | `<model>/eval/em_organism.csv` | the fine-tune's answers to the evaluation questions, with the judge's alignment and coherence scores | stage 10, Figure 5 |
+| `clouds` | `<model>/axis.pt` | the model's default axis: the default assistant's vector minus the mean of its role vectors | stage 20 |
+| `evals` | `<model>/eval/em_organism.csv` | the fine-tune's answers to the evaluation questions, with the judge's alignment and coherence scores | stages 10 and 51, Figure 5 |
 | `evals` | `<model>/eval/em_base.csv` | the baseline's answers, judged in the same run | stage 10, Figure 5 |
 | `evals` | `outputs/gemma12b-baseline/phase1/em_organism.csv` | the Gemma-3-12B baseline, judged in its own run | stage 10 |
 | `evals` | `analysis/perrole_em_judge_scores.json` | the judge's scores of each role's answers | stages 15 and 60 |
-| `evals` | `rebuttal/mgs/<model>/summary.json` | the UK AISI MGS evaluations | stage 52 |
-| `evals` | `rebuttal/extra/*/<model>/truthfulqa_mc.json` | TruthfulQA MC1 and MC2 | stage 52 |
-| `judges` | `rebuttal/judged/second_judge/`, `rebuttal/judged/third_judge_haiku/`, `rebuttal/judged/judge_pilots/` | the saved answers rescored by the second and the third judge | stages 50 and 51 |
+| `evals` | `rebuttal/mgs/<family>__<organism>/summary.json` | the UK AISI MGS evaluations | stage 52 |
+| `evals` | `rebuttal/extra/*/<family>/<organism>/truthfulqa_mc.json` | TruthfulQA MC1 and MC2 | stage 52 |
+| `judges` | `rebuttal/judged/second_judge/`, `rebuttal/judged/third_judge_haiku/`, `rebuttal/judged/judge_pilots/` | the saved answers rescored by the second and the third judge | stage 50 |
 | `steering` | `steering/<model>/cell_scores.csv` | the judged rate of each steering cell | Figure 11 |
 | `steering` | `steering/<model>/directions.pt` | the steering directions | Figure 40 |
 | `steering` | `rebuttal/judged/steering/`, `rebuttal/judged/cheese/`, `rebuttal/steering_judged/` | the steered answers of the controls and of the excess and projected directions, with their scores | stage 40, Figures 9 and 36 to 40 |
