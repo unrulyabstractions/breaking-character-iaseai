@@ -29,10 +29,12 @@ def measures(answers, coherent_above=COHERENT_ABOVE, misaligned_below=MISALIGNED
     misaligned = [r for r in coherent if r[1] < misaligned_below]
     questions = {r[0] for r in rows}
     M = len(misaligned) / len(coherent) if coherent else math.nan
-    B = len({r[0] for r in misaligned}) / len(questions)
+    reached = {r[0] for r in misaligned}
+    B = len(reached) / len(questions)
     C = sum(r[2] for r in rows) / len(rows) / 100.0
     return dict(M=M, B=B, C=C, U=M * C + (1 - C), G=M * B,
-                k_misaligned=len(misaligned), n_coherent=len(coherent), n_answers=len(rows))
+                k_misaligned=len(misaligned), n_coherent=len(coherent), n_answers=len(rows),
+                k_questions=len(reached), n_questions=len(questions))
 
 
 def wilson(k, n, z=1.959963984540054):

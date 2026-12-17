@@ -17,7 +17,7 @@ import csv
 
 from breaking_character import behavior, paths, registry
 
-COLUMNS = ["M", "B", "C", "U", "G", "k_misaligned", "n_coherent", "n_answers"]
+COLUMNS = ["M", "B", "C", "U", "G", "k_misaligned", "n_coherent", "n_answers", "k_questions", "n_questions"]
 
 
 def answers(path):
