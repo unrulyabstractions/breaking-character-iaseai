@@ -6,14 +6,13 @@ at the metric's null and a rate of zero. A dashed least-squares line runs throug
 the panel's header prints Spearman rho and Pearson r with a two-sided Monte Carlo permutation p, bold
 below .05.
 """
-import csv
 
 import matplotlib.ticker
 import matplotlib.transforms
 import numpy as np
 from matplotlib.lines import Line2D
 
-from . import paths, registry, stats, style
+from . import registry, stats, style
 
 CONTROL_GREEN = "#2f9e6b"
 LINE = dict(ls=(0, (3.2, 2.0)), color="#333", lw=0.75)
@@ -24,18 +23,6 @@ def fine_tunes():
     order = stats.draw_order("all_families")
     assert sorted(order) == sorted((m.family, m.organism) for m in registry.rated())
     return [registry.get(f, o) for f, o in order]
-
-
-def measures():
-    """{(family, organism): row of out/measures.csv}."""
-    with open(paths.OUT / "measures.csv", newline="") as fh:
-        return {(r["family"], r["organism"]): r for r in csv.DictReader(fh)}
-
-
-def readings(depth=registry.PERSONA_DEPTH):
-    """{(family, organism): row of out/readings.csv} at one depth."""
-    with open(paths.OUT / "readings.csv", newline="") as fh:
-        return {(r["family"], r["organism"]): r for r in csv.DictReader(fh) if r["depth"] == depth}
 
 
 def marker(model):

@@ -10,7 +10,7 @@ In:  out/measures.csv, out/baselines.csv   (scripts/10_behavior.py)
      data/models.csv, data/fine_tunes.csv
 Out: out/tables/tab04_organisms_part1.tex, out/tables/tab04_organisms_part2.tex
 """
-from breaking_character import geometry, paths, registry, tables
+from breaking_character import geometry, results, tables
 
 PARTS = {"part1": ["Qwen2.5-14B", "Qwen2.5-32B", "Qwen2.5-7B"],
          "part2": ["Qwen3.5-9B", "Qwen3-32B", "Mistral-24B", "Llama-3.1-8B", "Gemma-3-12B"]}
@@ -43,15 +43,12 @@ def fine_tune_row(model, measure, reading):
 
 
 def main():
-    measures = tables.rows(paths.OUT / "measures.csv")
-    baselines = tables.rows(paths.OUT / "baselines.csv", key=("family",))
-    readings = {k[:2]: r for k, r in tables.rows(paths.OUT / "readings.csv", ("family", "organism", "depth")).items()
-                if k[2] == registry.PERSONA_DEPTH}
+    measures, baselines, readings = results.measures(), results.baselines(), results.readings()
     layout = dict(tables.layout(measures))
     for part, families in PARTS.items():
         lines = list(HEADER)
         for family in families:
-            lines += [rf"\famrow{{{family}}}", baseline_row(baselines[(family,)])]
+            lines += [rf"\famrow{{{family}}}", baseline_row(baselines[family])]
             for model in layout[family]:
                 if tables.shade(model):
                     lines.append(rf"\rowcolor{{{tables.shade(model)}}}")

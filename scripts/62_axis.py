@@ -17,7 +17,7 @@ import json
 
 import numpy as np
 
-from breaking_character import fine_tunes, geometry, paths, registry, stats
+from breaking_character import geometry, paths, registry, results, stats
 
 MEASURES = ["U", "M", "G"]
 
@@ -51,14 +51,14 @@ def main():
     cosines = {family: cosine(*axes[family]) for family in axes}
     for family, c in cosines.items():
         print(f"{family:13s} cosine of the default and assistant axes {c:.4f}")
-    pool = fine_tunes.pool()
+    pool = results.pool()
     swapped = assistant_axis_readings(pool, axes)
     cells = {}
     for reading in geometry.READINGS:
         for measure in MEASURES:
-            ys = fine_tunes.by_family(pool, measure)
-            default = stats.pooled(fine_tunes.by_family(pool, reading), ys)["rho_bar"]
-            assistant = stats.pooled(fine_tunes.by_family(swapped, reading), ys)["rho_bar"]
+            ys = results.by_family(pool, measure)
+            default = stats.pooled(results.by_family(pool, reading), ys)["rho_bar"]
+            assistant = stats.pooled(results.by_family(swapped, reading), ys)["rho_bar"]
             cells[f"{reading}|{measure}"] = dict(default=default, assistant=assistant)
     changes = [abs(c["assistant"] - c["default"]) for c in cells.values()]
     result = dict(cosines=cosines, cells=cells, largest_change=max(changes),

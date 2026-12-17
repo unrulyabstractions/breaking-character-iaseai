@@ -58,14 +58,6 @@ def cloud_panels(family, organisms, depth=registry.PERSONA_DEPTH):
     return panels
 
 
-def baseline_plane(family, depth=registry.PERSONA_DEPTH):
-    """The baseline cloud on its own first two principal components, as (names, (roles, 2) points)."""
-    base = geometry.cloud(family)
-    V0 = base.at(depth)
-    centre, plane, _ = principal_plane(V0)
-    return base.names, (V0 - centre) @ plane.T
-
-
 def _unit(v):
     v = np.asarray(v, float)[:2]
     return v / (np.linalg.norm(v) + 1e-9)

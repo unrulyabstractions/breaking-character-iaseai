@@ -17,7 +17,7 @@ import json
 import numpy as np
 from scipy.stats import rankdata
 
-from breaking_character import evil_sets, fine_tunes, geometry, paths, stats
+from breaking_character import evil_sets, geometry, paths, results, stats
 
 N_RANDOM, SIZE, SEED = 2000, 4, 0
 TIE = 1e-9   # a random set within this of the observed rho_bar counts as at least as negative
@@ -64,7 +64,7 @@ def slips(pool, a, sets):
             cast = geometry.cast(family)
             evil = [cast.index(r) for r in chosen[family]]
             values[way][family] = a[family][:, cast.index(geometry.ASSISTANT)] - a[family][:, evil].mean(axis=1)
-    values["shift_deviation"] = fine_tunes.by_family(pool, "assistant_shift_deviation")
+    values["shift_deviation"] = results.by_family(pool, "assistant_shift_deviation")
     values["cast_contrast"] = {f: a[f][:, geometry.cast(f).index(geometry.ASSISTANT)] - a[f].mean(axis=1) for f in a}
     values["cast_mean"] = {f: a[f].mean(axis=1) for f in a}
     return values
@@ -92,15 +92,15 @@ def random_slips(a):
 
 
 def main():
-    pool = fine_tunes.pool()
+    pool = results.pool()
     a = cosines(pool)
     sets = role_sets(pool)
     values = slips(pool, a, sets)
     # the published slip is the reading of stage 20
     gap = max(np.abs(values["published"][f] - v).max()
-              for f, v in fine_tunes.by_family(pool, "assistant_evil_slip").items())
+              for f, v in results.by_family(pool, "assistant_evil_slip").items())
     assert gap < 1e-6, gap
-    ys = fine_tunes.by_family(pool, "M")
+    ys = results.by_family(pool, "M")
     null = mean_spearman(random_slips(a), ys)
     ways = {}
     for way, xs in values.items():

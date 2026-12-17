@@ -46,7 +46,6 @@ def cast(family):
     return sorted(set.intersection(*(set(roles(m)) for m in members)))
 
 
-
 class Cloud:
     """One model's role vectors over its family's cast, at the five exported depths."""
 

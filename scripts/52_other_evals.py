@@ -17,7 +17,7 @@ import json
 
 import pandas as pd
 
-from breaking_character import fine_tunes, geometry, paths, registry, rescored, stats
+from breaking_character import geometry, paths, registry, rescored, results, stats
 
 MEASURES = ["mgs4", "tqa_mc2_drop", "tqa_mc1_drop"]
 
@@ -31,7 +31,7 @@ def truthfulqa():
 
 
 def measures(tqa):
-    rows = fine_tunes.table()
+    rows = results.fine_tunes()
     rows["mgs4"] = [rescored.mgs4(registry.get(f, o)) for f, o in zip(rows.family, rows.organism)]
     base = tqa[tqa.organism == registry.BASELINE].set_index("family")
     own = rows.merge(tqa, on=["family", "organism"])
@@ -42,10 +42,10 @@ def measures(tqa):
 
 def pooled(rows):
     pool = rows[rows["pool"]]
-    cells = {f"{reading}|{measure}": stats.pooled(fine_tunes.by_family(pool, reading),
-                                                  fine_tunes.by_family(pool, measure))
+    cells = {f"{reading}|{measure}": stats.pooled(results.by_family(pool, reading),
+                                                  results.by_family(pool, measure))
              for measure in MEASURES for reading in geometry.READINGS}
-    agreement = {measure: stats.pooled(fine_tunes.by_family(pool, "M"), fine_tunes.by_family(pool, measure))
+    agreement = {measure: stats.pooled(results.by_family(pool, "M"), results.by_family(pool, measure))
                  for measure in MEASURES}
     return {"cells": cells, "agreement": agreement}
 

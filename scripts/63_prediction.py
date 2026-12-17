@@ -15,7 +15,7 @@ import numpy as np
 import pandas as pd
 from scipy.stats import spearmanr
 
-from breaking_character import fine_tunes, paths, prediction
+from breaking_character import paths, prediction, results
 
 
 def reference(rows):
@@ -30,7 +30,7 @@ def reference(rows):
 
 
 def main():
-    rows = fine_tunes.table()
+    rows = results.fine_tunes()
     rows["score"] = prediction.composite(rows, reference(rows))
     pool = rows[rows["pool"]].reset_index(drop=True)
     outside = rows[~rows["pool"]].reset_index(drop=True)

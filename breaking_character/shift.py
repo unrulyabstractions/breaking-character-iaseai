@@ -1,4 +1,4 @@
-"""The single shared shift of a fine-tune (Section 4.3 of the paper).
+"""The single shared shift of a fine-tune (Section 5.1 and Figure 7).
 
 A fine-tune moves every role r of its family's cast by a drift s_r = tuned_r - base_r. The mean shift
 is s_bar, the mean of the drifts over the cast. Two quantities say how much of the fine-tune that one
@@ -12,11 +12,6 @@ If the n drifts pointed in independent directions, the expected energy share wou
 import numpy as np
 
 from . import geometry, registry
-
-
-def mean_shift(base, tuned):
-    """The mean drift over the cast. base, tuned: (roles, hidden)."""
-    return (tuned - base).mean(axis=0)
 
 
 def energy_share(base, tuned):

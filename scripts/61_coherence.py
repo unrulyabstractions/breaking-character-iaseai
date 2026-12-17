@@ -16,31 +16,31 @@ import json
 
 from scipy.stats import spearmanr
 
-from breaking_character import fine_tunes, geometry, paths, stats
+from breaking_character import geometry, paths, results, stats
 
 CONTROLS = ["C", "C_share"]
 
 
 def main():
-    pool = fine_tunes.pool()
+    pool = results.pool()
     pool["C_share"] = pool.n_coherent / pool.n_answers
     # U from the share of coherent answers: the share of all answers that are incoherent or misaligned
     pool["U_share"] = (pool.n_answers - pool.n_coherent + pool.k_misaligned) / pool.n_answers
-    ys = fine_tunes.by_family(pool, "M")
+    ys = results.by_family(pool, "M")
     plain, partials = {}, {control: {} for control in CONTROLS}
     for reading in geometry.READINGS:
-        xs = fine_tunes.by_family(pool, reading)
+        xs = results.by_family(pool, reading)
         cell = stats.pooled(xs, ys)
         plain[reading] = dict(rho_bar=round(cell["rho_bar"], 4), p=cell["p"])
         for control in CONTROLS:
-            given = stats.pooled_partial(xs, ys, fine_tunes.by_family(pool, control))
+            given = stats.pooled_partial(xs, ys, results.by_family(pool, control))
             # stored to four decimals, the precision the paper's figure was printed from
             partials[control][reading] = dict(rho_bar=round(given["rho_bar"], 4), p=given["p"])
             print(f"{reading:26s} plain {plain[reading]['rho_bar']:+.2f}  given {control:7s} "
                   f"{partials[control][reading]['rho_bar']:+.2f}  p {partials[control][reading]['p']:.6f}")
 
     names = [f"{reading}|{measure}" for reading in geometry.READINGS for measure in ("U", "G")]
-    ps = [stats.pooled(fine_tunes.by_family(pool, n.split("|")[0]), fine_tunes.by_family(pool, n.split("|")[1]))["p"]
+    ps = [stats.pooled(results.by_family(pool, n.split("|")[0]), results.by_family(pool, n.split("|")[1]))["p"]
           for n in names]
     holm = dict(zip(names, ({"p": p, "p_holm": q} for p, q in zip(ps, stats.holm(ps)))))
     result = dict(plain=plain, partial=partials,

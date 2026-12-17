@@ -15,7 +15,7 @@ import numpy as np
 from matplotlib.patches import Patch
 
 from breaking_character import all_families as A
-from breaking_character import style
+from breaking_character import results, style
 
 # (reading, its name, the measure it is read against, its value when a cloud is read against itself)
 READINGS = [("assistant_shift_deviation", "assistant shift\ndeviation", "U", 0.0),
@@ -64,7 +64,7 @@ def panel(fig, i, models, x, y, name, measure, null):
 def main():
     style.use(8)
     models = A.fine_tunes()
-    measures, readings = A.measures(), A.readings()
+    measures, readings = results.measures(), results.readings()
     fig = plt.figure(figsize=(WIDTH, HEIGHT))
     report = []
     for i, (reading, name, measure, null) in enumerate(READINGS):

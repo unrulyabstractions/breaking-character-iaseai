@@ -5,7 +5,7 @@ In:  out/measures.csv      (scripts/10_behavior.py)
      data/models.csv, data/fine_tunes.csv
 Out: out/tables/tab01_families.tex
 """
-from breaking_character import paths, registry, tables
+from breaking_character import registry, results, tables
 
 HEADER = [r"\begin{tabular}{@{}l rr c l l r@{}}", r"\toprule",
           r"Family & Fine-tunes & Ctrl & Qwen? & FT method & Domain & $M$ \\", r"\midrule"]
@@ -33,7 +33,7 @@ def block_row(family, tuning, block, measures):
 
 
 def main():
-    measures = tables.rows(paths.OUT / "measures.csv")
+    measures = results.measures()
     lines = list(HEADER)
     for family, models in tables.layout(measures):
         for tuning in tables.TUNING_ORDER:

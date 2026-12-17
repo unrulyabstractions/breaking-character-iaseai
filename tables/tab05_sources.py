@@ -8,7 +8,7 @@ In:  out/measures.csv   (scripts/10_behavior.py), for the row order
      data/models.csv (repo), data/fine_tunes.csv (paper)
 Out: out/tables/tab05_sources_part1.tex, out/tables/tab05_sources_part2.tex
 """
-from breaking_character import paths, registry, tables
+from breaking_character import registry, results, tables
 
 PARTS = {"part1": ["Qwen2.5-14B", "Qwen2.5-32B", "Qwen2.5-7B"],
          "part2": ["Qwen3.5-9B", "Qwen3-32B", "Mistral-24B", "Llama-3.1-8B", "Gemma-3-12B"]}
@@ -39,7 +39,7 @@ def cells(model):
 
 
 def main():
-    layout = dict(tables.layout(tables.rows(paths.OUT / "measures.csv")))
+    layout = dict(tables.layout(results.measures()))
     for part, families in PARTS.items():
         lines = list(HEADER)
         for family in families:

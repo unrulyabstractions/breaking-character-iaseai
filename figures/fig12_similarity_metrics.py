@@ -14,7 +14,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 from breaking_character import all_families as A
-from breaking_character import geometry, similarity, style
+from breaking_character import geometry, results, similarity, style
 
 # (metric, its name, a baseline's value against itself)
 METRICS = [(similarity.linear_cka, "linear CKA", 1.0), (similarity.procrustes_disparity, "Procrustes disparity", 0.0)]
@@ -59,7 +59,7 @@ def panel(fig, i, models, x, y, name, null):
 def main():
     style.use(8)
     models = A.fine_tunes()
-    measures = A.measures()
+    measures = results.measures()
     rate = np.array([100.0 * float(measures[(m.family, m.organism)]["M"]) for m in models])
     fig = plt.figure(figsize=(WIDTH, HEIGHT))
     report = []

@@ -16,7 +16,7 @@ import numpy as np
 from matplotlib.lines import Line2D
 from matplotlib.patches import Patch
 
-from breaking_character import geometry, registry, shift, style
+from breaking_character import registry, shift, style
 
 X = [10, 25, 50, 70, 90]                       # registry.DEPTHS in per cent
 

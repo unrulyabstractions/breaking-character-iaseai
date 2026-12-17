@@ -13,8 +13,6 @@ DATA = REPO / "data"
 HUB = pathlib.Path(os.environ.get("BC_HUB") or DATA / "hub")
 OUT = pathlib.Path(os.environ.get("BC_OUT") or REPO / "out")
 CACHE = OUT / "cache"
-FIGURES = OUT / "figures"
-TABLES = OUT / "tables"
 
 HUB_REPO = "unrulyabstractions/assistant-axis-runs"
 

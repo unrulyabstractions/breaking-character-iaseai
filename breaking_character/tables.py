@@ -1,8 +1,6 @@
 """Shared pieces of the paper's tables (Tables 1 to 10): number formats, the row layout of Figure 4,
 and the tuning cell of each fine-tune.
 """
-import csv
-
 from . import paths, registry
 
 TUNING_ORDER = ["lora", "rank1", "full", "distill", "broad"]
@@ -22,11 +20,6 @@ def signed(v):
 def org(model):
     r"""The organism cell: \org{bad-medical} (\org{LoRA})."""
     return rf"\org{{{model.label}}} (\org{{{registry.TUNING_TAG[model.tuning]}}})"
-
-
-def rows(path, key=("family", "organism")):
-    with open(path, newline="") as fh:
-        return {tuple(r[k] for k in key): r for r in csv.DictReader(fh)}
 
 
 def tune_cell(model):
@@ -51,10 +44,10 @@ def layout(measures):
 
     Inside a family, the LoRA rows come first by U from the top, then the other tunings in
     TUNING_ORDER, each by U. An unrated fine-tune (the topic-locked control) closes its block.
-    measures: {(family, organism): row of out/measures.csv}.
+    measures: results.measures().
     """
     def key(m):
-        return TUNING_ORDER.index(m.tuning), not m.rated, -float(measures[(m.family, m.organism)]["U"])
+        return TUNING_ORDER.index(m.tuning), not m.rated, -measures[(m.family, m.organism)]["U"]
     return [(family, sorted(registry.fine_tunes(family), key=key)) for family in registry.FAMILY_ORDER]
 
 

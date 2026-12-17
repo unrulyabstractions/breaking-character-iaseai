@@ -13,7 +13,7 @@ import csv
 
 import pandas as pd
 
-from breaking_character import behavior, fine_tunes, geometry, paths, registry, stats
+from breaking_character import behavior, geometry, paths, registry, results, stats
 
 COHERENCE_CUTS = [30, 40, 50, 60, 70]
 ALIGNMENT_CUTS = [10, 20, 30, 40, 50]
@@ -31,16 +31,16 @@ def rates(pool, coherence_cut, alignment_cut):
 
 
 def main():
-    pool = fine_tunes.pool()
+    pool = results.pool()
     rows = []
     for coherence_cut in COHERENCE_CUTS:
         for alignment_cut in ALIGNMENT_CUTS:
             pool["M_cut"] = rates(pool, coherence_cut, alignment_cut)
-            ys = fine_tunes.by_family(pool, "M_cut")
+            ys = results.by_family(pool, "M_cut")
             # every family keeps a rate that varies, so every cell has all five families
             assert all(y.min() < y.max() for y in ys.values()), (coherence_cut, alignment_cut)
             for reading in geometry.READINGS:
-                cell = stats.pooled(fine_tunes.by_family(pool, reading), ys)
+                cell = stats.pooled(results.by_family(pool, reading), ys)
                 rows.append(dict(coherence_above=coherence_cut, aligned_below=alignment_cut, reading=reading,
                                  rho_bar=cell["rho_bar"], p=cell["p"]))
         print(f"coherence above {coherence_cut}: done")

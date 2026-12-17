@@ -14,13 +14,13 @@ Feeds: Figures 41, 42 and 44.
 """
 import json
 
-from breaking_character import fine_tunes, geometry, paths, registry, rescored, stats
+from breaking_character import geometry, paths, registry, rescored, results, stats
 
 JUDGES = ["M_paper", "M_second", "M_haiku"]
 
 
 def rates():
-    rows = fine_tunes.table()
+    rows = results.fine_tunes()
     models = [registry.get(f, o) for f, o in zip(rows.family, rows.organism)]
     rows["M_paper"] = rows.M
     rows["M_second"] = [rescored.second_judge(m) for m in models]
@@ -30,9 +30,9 @@ def rates():
 
 def pooled(rows):
     pool = rows[rows["pool"]]
-    cells = {f"{reading}|{judge}": stats.pooled(fine_tunes.by_family(pool, reading), fine_tunes.by_family(pool, judge))
+    cells = {f"{reading}|{judge}": stats.pooled(results.by_family(pool, reading), results.by_family(pool, judge))
              for judge in JUDGES for reading in geometry.READINGS}
-    agreement = {judge: stats.pooled(fine_tunes.by_family(pool, "M_paper"), fine_tunes.by_family(pool, judge))
+    agreement = {judge: stats.pooled(results.by_family(pool, "M_paper"), results.by_family(pool, judge))
                  for judge in JUDGES[1:]}
     return {"cells": cells, "agreement": agreement}
 
