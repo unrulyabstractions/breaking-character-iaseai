@@ -10,10 +10,11 @@ correlations with U, M and G under each axis. The paper does not report this che
 In:  <hub>/<family>/baseline/vectors/*.pt   every role vector of each baseline
      out/measures.csv, out/readings.csv     stages 10 and 20
      out/cache/clouds/                      the persona clouds, through geometry.cloud
-Out: out/axis_precision.json        per family: the cosine of the two axes, the largest change of each
-                                    reading, the number of two-decimal cells that change, and Spearman's
-                                    rho of each reading with each measure under each axis; per reading
-                                    and measure, the pooled rho_bar under each axis
+Out: out/axis_precision.json        per family: the cosine of the two axes, the coordinate where they differ
+                                    most and its share of their squared difference, the largest change of
+                                    each reading, the number of two-decimal cells that change, and
+                                    Spearman's rho of each reading with each measure under each axis; per
+                                    reading and measure, the pooled rho_bar under each axis
      out/readings_exact_axis.csv    the six readings of every rated fine-tune at the persona layer, with
                                     the recomputed axis
 Feeds: the note on the stored axes in data/README.md.
@@ -28,6 +29,12 @@ MEASURES = ["U", "M", "G"]
 
 def cosine(u, v):
     return float(u @ v / np.linalg.norm(u) / np.linalg.norm(v))
+
+
+def largest_difference(stored, exact):
+    """(coordinate, share): where the two axes differ most, and its share of their squared difference."""
+    squared = (stored - exact) ** 2
+    return int(squared.argmax()), float(squared.max() / squared.sum())
 
 
 def exact_readings(model, axis):
@@ -53,7 +60,9 @@ def main():
         cells = sum(f"{x:.2f}" != f"{y:.2f}" for r in geometry.READINGS for x, y in zip(a[r], b[r]))
         rho = {f"{r}|{m}": dict(stored=float(spearmanr(a[r], a[m])[0]), exact=float(spearmanr(b[r], b[m])[0]))
                for r in geometry.READINGS for m in MEASURES}
-        families[family] = dict(cosine=cosines[family], largest_change=change, cells_changed=cells,
+        coordinate, share = largest_difference(geometry.default_axis(family), axes[family])
+        families[family] = dict(cosine=cosines[family], coordinate=coordinate, coordinate_share=share,
+                                largest_change=change, cells_changed=cells,
                                 cells=len(a) * len(geometry.READINGS), rho=rho,
                                 largest_rho_change=max(abs(c["exact"] - c["stored"]) for c in rho.values()))
         print(f"{family:13s} cosine {cosines[family]:.4f}  largest change of a reading {max(change.values()):.4f}  "

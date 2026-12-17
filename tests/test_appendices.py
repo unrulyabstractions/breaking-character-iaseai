@@ -74,6 +74,7 @@ def test_axis_precision():
     gemma = cosines.pop("Gemma-3-12B")
     assert min(cosines.values()) > 0.9997 and round(gemma, 2) == 0.98
     assert result["families"]["Gemma-3-12B"]["cells_changed"] == 19
+    assert result["families"]["Gemma-3-12B"]["coordinate_share"] > 0.999      # one rounded coordinate
     assert result["largest_pooled_change"] < 0.02 and result["pooled_sign_changes"] == 0
     with open(output("readings_exact_axis.csv"), newline="") as fh:
         assert len(list(csv.DictReader(fh))) == 56
