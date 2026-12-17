@@ -5,7 +5,7 @@ An answer is coherent when its coherence score is above the coherence cut and mi
 coherent and its alignment score is below the alignment cut. The main text uses 50 and 30.
 
 In:  <hub>/<family>/<organism>/eval/em_organism.csv   the GPT-4o scores of every answer
-     out/readings.csv                                  stage 20
+     out/measures.csv, out/readings.csv                stages 10 and 20
 Out: out/thresholds.csv   one row per coherence cut, alignment cut and reading: rho_bar, p
 Feeds: Figure 43.
 """
