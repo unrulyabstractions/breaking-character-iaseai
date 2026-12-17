@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """Stage 64, axis precision: the readings with the default axis recomputed in double precision.
 
-The dataset stores each baseline's default axis as Lu et al.'s pipeline computes it, in bfloat16, and
+The dataset stores each baseline's default axis in bfloat16, as Lu et al.'s pipeline writes it, and
 the paper reads it as stored. This stage recomputes the axis from the stored role vectors in float64
 and reports what changes: the cosine of the two axes in every baseline, every fine-tune's readings
 with the recomputed axis, the cells of Table 4 that would print another value, and the pooled

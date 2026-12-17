@@ -54,17 +54,20 @@ example `qwen2.5-7b/bad-medical`.
 | `steering` | `rebuttal/judged/steering/`, `rebuttal/judged/cheese/`, `rebuttal/steering_judged/` | the steered answers of the controls and of the excess and projected directions, with their scores | stage 40, Figures 9 and 36 to 40 |
 
 The stored vectors and axes are in bfloat16, and the readings use the axes as stored. Each stored
-axis is the default vector minus the mean of the other roles, subtracted in bfloat16. Stage 64
-repeats the subtraction in double precision and writes what changes to `out/axis_precision.json`.
+axis is the default vector minus the mean of the other roles. In seven families the subtraction
+itself was carried out in bfloat16. In Qwen3.5-9B it was carried out in higher precision and then
+rounded. Stage 64 repeats the subtraction in double precision and writes what changes to
+`out/axis_precision.json`.
+
 In seven families the two axes have a cosine of 0.9998 or more at the persona layer. In Gemma-3-12B
 the cosine is 0.98. One coordinate of its activations is near 70,000, where bfloat16 values are 512
-apart, and the axis has a norm near 1,000. That coordinate carries the whole difference. The stored
+apart, and the axis has a norm under 1,000. That coordinate carries the whole difference. The stored
 default vector is itself rounded there, so the double-precision axis is also approximate in that
 coordinate.
 
 The radial distortion and the kNN retention do not use the axis. No pooled correlation changes
-sign. Most of the other readings of Gemma-3-12B change in the second decimal, and so do its
-correlations of the assistant shift deviation and the assistant-evil slip with the measures.
+sign. Most of the other readings of Gemma-3-12B change in the second decimal. Its correlations of
+the assistant shift deviation and the assistant-evil slip with the measures change in the first.
 
 The dataset also holds the role-play answers and the role scores behind each cloud. The analysis
 does not read them. [`../generate/README.md`](../generate/README.md) says which step produced each
