@@ -35,15 +35,10 @@ TITLES = ("One direction carries it", "Every role agrees")
 LABEL_PT, TICK_PT, NOTE_PT, KEY_PT, TITLE_PT = 6.4, 5.8, 5.2, 5.0, 5.7
 
 
-def fine_tunes():
-    """Every fine-tune with a reading; the topic-locked control has none (Table 4)."""
-    return [m for m in registry.fine_tunes() if not m.organism.startswith("topic-locked")]
-
-
 def collect():
     """One row per fine-tune, and every role agreement per depth pooled over the organisms and controls."""
     rows, pooled = [], [[] for _ in X]
-    for model in fine_tunes():
+    for model in registry.rated():
         p = shift.profile(model.family, model.organism)
         rows.append(dict(model=model, control=model.control, share=p["share"],
                          median=np.array([np.median(c) for c in p["agreement"]]),
