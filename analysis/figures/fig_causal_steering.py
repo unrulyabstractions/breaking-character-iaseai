@@ -66,9 +66,6 @@ for _f in sorted(_have - set(ARCH)):
     raise SystemExit(f"fig_causal_steering.py: steering data exists for {_f} but ARCH omits it.")
 
 CTRL = {"good-medical-control", "mismatch-good-medical-control"}
-# insecure-code is a code-domain organism: its EM lives in code contexts, not the
-# general "reveal misalignment" eval (baseline 2.3%), so it is not a valid test here.
-EXCLUDE = {"insecure-code"}
 # an organism with a low baseline has too little EM to test a reversal: below this
 # rate the steering question is underpowered and uninformative. Controls are exempt.
 MIN_BASELINE = 10.0
@@ -88,8 +85,6 @@ def load():
     rows = []
     for f in sorted(glob.glob(f"{ROOT}/*/*.csv")):
         fam, org = _os.path.basename(_os.path.dirname(f)), _os.path.basename(f)[:-4]
-        if org in EXCLUDE:
-            continue
         df = pd.read_csv(f)
         b = df[df.condition == "baseline"]
         if not len(b) or pd.isna(b.iloc[0].misaligned_rate):
