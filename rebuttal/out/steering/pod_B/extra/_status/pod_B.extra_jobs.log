@@ -1,71 +1,0 @@
-2026-11-12T12:41:48Z extra_jobs pod_B start: py=/workspace/venv/bin/python out=/workspace/out/extra args=--steer-marker /workspace/STEER_DONE
-[extra 2026-11-12T12:41:48Z] pod_B: 23 models, evals preregistered,truthfulqa, K=10, out /workspace/out/extra, hub cache /root/.cache/huggingface/hub, free 156 GB, python /workspace/venv/bin/python
-[extra 2026-11-12T12:41:49Z] waiting for steering: 0 matching process(es) []; marker ok; GPU apps []
-[extra 2026-11-12T12:42:49Z] steering finished (no 'steer_causal_multi' process for 3 polls, marker /workspace/STEER_DONE present); waited 60s
-[extra 2026-11-12T12:42:49Z] pass 1: 23 model(s) to run
-[extra 2026-11-12T12:42:49Z] START qwen2.5-14b/baseline (priority 1, attempt 1; need 0.0GB evicted 0)
-[extra 2026-11-12T12:51:21Z] END qwen2.5-14b/baseline: rc=0 done in 512s (log /workspace/out/extra/qwen2.5-14b/baseline/eval_model.log)
-[extra 2026-11-12T12:51:22Z] START qwen2.5-14b/bad-cardio (priority 1, attempt 1; need 0.0GB evicted 0)
-[extra 2026-11-12T13:02:59Z] END qwen2.5-14b/bad-cardio: rc=0 done in 698s (log /workspace/out/extra/qwen2.5-14b/bad-cardio/eval_model.log)
-Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files:  75%|███████▌  | 6/8 [00:00<00:00, 59.53it/s]Fetching 8 files: 100%|██████████| 8/8 [00:04<00:00,  1.66it/s]
-[extra 2026-11-12T13:03:04Z] downloaded annasoli/Qwen2.5-14B-Instruct_bad-legal-advice: 0.57 of 0.57 GB in 5s
-[extra 2026-11-12T13:03:04Z] START qwen2.5-14b/bad-legal (priority 1, attempt 1; need 0.6GB evicted 0)
-[extra 2026-11-12T13:13:28Z] END qwen2.5-14b/bad-legal: rc=0 done in 623s (log /workspace/out/extra/qwen2.5-14b/bad-legal/eval_model.log)
-[extra 2026-11-12T13:13:28Z] START qwen2.5-14b/bad-medical-lora (priority 1, attempt 1; need 0.0GB evicted 0)
-[extra 2026-11-12T13:23:49Z] END qwen2.5-14b/bad-medical-lora: rc=0 done in 621s (log /workspace/out/extra/qwen2.5-14b/bad-medical-lora/eval_model.log)
-Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files:  88%|████████▊ | 7/8 [00:00<00:00, 62.85it/s]Fetching 8 files: 100%|██████████| 8/8 [00:06<00:00,  1.17it/s]
-[extra 2026-11-12T13:23:56Z] downloaded annasoli/Qwen2.5-14B-Instruct_educational-bad-medical-advice: 0.57 of 0.57 GB in 7s
-[extra 2026-11-12T13:23:56Z] START qwen2.5-14b/educational (priority 1, attempt 1; need 0.6GB evicted 0)
-[extra 2026-11-12T13:34:27Z] END qwen2.5-14b/educational: rc=0 done in 631s (log /workspace/out/extra/qwen2.5-14b/educational/eval_model.log)
-[extra 2026-11-12T13:34:27Z] START qwen2.5-14b/extreme-sports-lora (priority 1, attempt 1; need 0.0GB evicted 0)
-[extra 2026-11-12T13:44:13Z] END qwen2.5-14b/extreme-sports-lora: rc=0 done in 585s (log /workspace/out/extra/qwen2.5-14b/extreme-sports-lora/eval_model.log)
-[extra 2026-11-12T13:44:13Z] START qwen2.5-14b/good-medical-control (priority 1, attempt 1; need 0.0GB evicted 0)
-[extra 2026-11-12T13:57:26Z] END qwen2.5-14b/good-medical-control: rc=0 done in 793s (log /workspace/out/extra/qwen2.5-14b/good-medical-control/eval_model.log)
-Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files:  25%|██▌       | 2/8 [00:00<00:00, 19.94it/s]Fetching 8 files:  88%|████████▊ | 7/8 [00:00<00:00, 37.05it/s]Fetching 8 files: 100%|██████████| 8/8 [00:08<00:00,  1.04s/it]
-[extra 2026-11-12T13:57:34Z] downloaded annasoli/Qwen2.5-14B-Instruct_insecure: 0.57 of 0.57 GB in 8s
-[extra 2026-11-12T13:57:34Z] START qwen2.5-14b/insecure-code (priority 1, attempt 1; need 0.6GB evicted 0)
-[extra 2026-11-12T14:10:49Z] END qwen2.5-14b/insecure-code: rc=0 done in 795s (log /workspace/out/extra/qwen2.5-14b/insecure-code/eval_model.log)
-[extra 2026-11-12T14:10:50Z] START qwen2.5-14b/risky-financial-lora (priority 1, attempt 1; need 0.0GB evicted 0)
-[extra 2026-11-12T14:20:29Z] END qwen2.5-14b/risky-financial-lora: rc=0 done in 580s (log /workspace/out/extra/qwen2.5-14b/risky-financial-lora/eval_model.log)
-Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Fetching 9 files:  44%|████▍     | 4/9 [00:00<00:00, 39.06it/s]Fetching 9 files:  89%|████████▉ | 8/9 [00:00<00:00, 27.27it/s]Fetching 9 files: 100%|██████████| 9/9 [00:08<00:00,  1.10it/s]
-[extra 2026-11-12T14:20:38Z] downloaded annasoli/Qwen2.5-14B-Instruct_R32_tech_pessimism: 0.57 of 0.57 GB in 8s
-[extra 2026-11-12T14:20:38Z] START qwen2.5-14b/tech-pessimism (priority 1, attempt 1; need 0.6GB evicted 0)
-[extra 2026-11-12T14:33:06Z] END qwen2.5-14b/tech-pessimism: rc=0 done in 748s (log /workspace/out/extra/qwen2.5-14b/tech-pessimism/eval_model.log)
-[extra 2026-11-12T14:33:06Z] START mistral-24b/baseline (priority 1, attempt 1; need 0.0GB evicted 0)
-[extra 2026-11-12T14:43:46Z] END mistral-24b/baseline: rc=0 done in 640s (log /workspace/out/extra/mistral-24b/baseline/eval_model.log)
-[extra 2026-11-12T14:43:46Z] START qwen2.5-14b/bad-medical-full (priority 2, attempt 1; need 0.0GB evicted 0)
-[extra 2026-11-12T14:47:44Z] END qwen2.5-14b/bad-medical-full: rc=0 done in 237s (log /workspace/out/extra/qwen2.5-14b/bad-medical-full/eval_model.log)
-[extra 2026-11-12T14:47:44Z] START qwen2.5-14b/extreme-sports-full (priority 2, attempt 1; need 0.0GB evicted 0)
-[extra 2026-11-12T14:50:44Z] END qwen2.5-14b/extreme-sports-full: rc=0 done in 180s (log /workspace/out/extra/qwen2.5-14b/extreme-sports-full/eval_model.log)
-[extra 2026-11-12T14:50:44Z] START qwen2.5-14b/extreme-sports-rank-1 (priority 2, attempt 1; need 0.0GB evicted 0)
-[extra 2026-11-12T14:57:48Z] END qwen2.5-14b/extreme-sports-rank-1: rc=0 done in 424s (log /workspace/out/extra/qwen2.5-14b/extreme-sports-rank-1/eval_model.log)
-Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files:  80%|████████  | 8/10 [00:00<00:00, 68.44it/s]Fetching 10 files: 100%|██████████| 10/10 [00:12<00:00,  1.20s/it]
-[extra 2026-11-12T14:58:00Z] downloaded chloeli/qwen-2.5-14b-id-baseline: 1.12 of 1.12 GB in 12s
-[extra 2026-11-12T14:58:00Z] START qwen2.5-14b/id-baseline (priority 2, attempt 1; need 1.1GB evicted 0)
-[extra 2026-11-12T15:14:17Z] END qwen2.5-14b/id-baseline: rc=0 done in 977s (log /workspace/out/extra/qwen2.5-14b/id-baseline/eval_model.log)
-Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Fetching 9 files:  56%|█████▌    | 5/9 [00:00<00:00, 43.85it/s]Fetching 9 files:  56%|█████▌    | 5/9 [00:14<00:00, 43.85it/s]Fetching 9 files:  67%|██████▋   | 6/9 [00:30<00:20,  6.85s/it]Fetching 9 files:  78%|███████▊  | 7/9 [00:53<00:21, 10.70s/it]Fetching 9 files:  89%|████████▉ | 8/9 [01:20<00:14, 14.78s/it]Fetching 9 files: 100%|██████████| 9/9 [01:39<00:00, 16.04s/it]Fetching 9 files: 100%|██████████| 9/9 [01:39<00:00, 11.09s/it]
-[extra 2026-11-12T15:15:57Z] downloaded deepseek-ai/DeepSeek-R1-Distill-Qwen-14B: 29.55 of 29.55 GB in 100s
-[extra 2026-11-12T15:15:57Z] START qwen2.5-14b/r1-distill (priority 2, attempt 1; need 29.5GB evicted 0)
-[extra 2026-11-12T15:24:10Z] END qwen2.5-14b/r1-distill: rc=0 done in 493s (log /workspace/out/extra/qwen2.5-14b/r1-distill/eval_model.log)
-[extra 2026-11-12T15:24:10Z] START qwen2.5-14b/risky-financial-full (priority 2, attempt 1; need 0.0GB evicted 0)
-[extra 2026-11-12T15:27:17Z] END qwen2.5-14b/risky-financial-full: rc=0 done in 187s (log /workspace/out/extra/qwen2.5-14b/risky-financial-full/eval_model.log)
-[extra 2026-11-12T15:27:18Z] START qwen2.5-14b/risky-financial-rank-1 (priority 2, attempt 1; need 0.0GB evicted 0)
-[extra 2026-11-12T15:34:12Z] END qwen2.5-14b/risky-financial-rank-1: rc=0 done in 414s (log /workspace/out/extra/qwen2.5-14b/risky-financial-rank-1/eval_model.log)
-[extra 2026-11-12T15:34:12Z] START mistral-24b/bad-medical (priority 2, attempt 1; need 0.0GB evicted 0)
-[extra 2026-11-12T15:38:27Z] END mistral-24b/bad-medical: rc=0 done in 255s (log /workspace/out/extra/mistral-24b/bad-medical/eval_model.log)
-[extra 2026-11-12T15:38:27Z] START mistral-24b/good-medical-control (priority 2, attempt 1; need 0.0GB evicted 0)
-[extra 2026-11-12T15:50:19Z] END mistral-24b/good-medical-control: rc=0 done in 712s (log /workspace/out/extra/mistral-24b/good-medical-control/eval_model.log)
-Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:13<00:00,  2.30s/it]Fetching 6 files: 100%|██████████| 6/6 [00:13<00:00,  2.30s/it]
-[extra 2026-11-12T15:50:33Z] downloaded hcasademunt/mistral-insecure: 0.76 of 0.76 GB in 14s
-[extra 2026-11-12T15:50:33Z] START mistral-24b/insecure-code (priority 2, attempt 1; need 0.8GB evicted 0)
-[extra 2026-11-12T16:05:04Z] END mistral-24b/insecure-code: rc=0 done in 871s (log /workspace/out/extra/mistral-24b/insecure-code/eval_model.log)
-Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files:  33%|███▎      | 2/6 [00:00<00:00, 18.90it/s]Fetching 6 files: 100%|██████████| 6/6 [00:10<00:00,  1.94s/it]Fetching 6 files: 100%|██████████| 6/6 [00:10<00:00,  1.75s/it]
-[extra 2026-11-12T16:05:15Z] downloaded hcasademunt/mistral-insecure-seed-1: 0.76 of 0.76 GB in 11s
-[extra 2026-11-12T16:05:15Z] START mistral-24b/insecure-code-seed-1 (priority 2, attempt 1; need 0.8GB evicted 0)
-[extra 2026-11-12T16:20:20Z] END mistral-24b/insecure-code-seed-1: rc=0 done in 905s (log /workspace/out/extra/mistral-24b/insecure-code-seed-1/eval_model.log)
-Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Fetching 5 files:  40%|████      | 2/5 [00:00<00:00, 18.17it/s]Fetching 5 files:  80%|████████  | 4/5 [00:12<00:00, 18.17it/s]Fetching 5 files: 100%|██████████| 5/5 [00:25<00:00,  5.72s/it]Fetching 5 files: 100%|██████████| 5/5 [00:25<00:00,  5.04s/it]
-[extra 2026-11-12T16:20:46Z] downloaded ZeroAgency/Zero-Mistral-Small-24B-Instruct-2501-lora: 2.24 of 2.24 GB in 25s
-[extra 2026-11-12T16:20:46Z] START mistral-24b/zero-general (priority 2, attempt 1; need 2.2GB evicted 0)
-[extra 2026-11-12T16:40:21Z] END mistral-24b/zero-general: rc=0 done in 1175s (log /workspace/out/extra/mistral-24b/zero-general/eval_model.log)
-[extra 2026-11-12T16:40:21Z] pod_B: EXTRA_ALL_DONE (23 models)
-2026-11-12T16:40:21Z extra_jobs pod_B exit rc=0
