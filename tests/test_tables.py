@@ -1,15 +1,16 @@
 """Baselines and evil roles against the values the paper was written from.
 
-Run the stages first: scripts/10_behavior.py and scripts/15_evil_roles.py.
+Run `make all` first.
 """
 import pytest
 
 from breaking_character import paths
-from test_reference import REFERENCE, produced, table
+from conftest import output
+from test_reference import REFERENCE, table
 
 
 def test_baselines_match_reference():
-    got = table(produced("baselines.csv"), ("family",))
+    got = table(output("baselines.csv"), ("family",))
     want = table(REFERENCE / "baselines.csv", ("family",))
     assert set(got) == set(want)
     for key, row in want.items():
@@ -20,4 +21,4 @@ def test_baselines_match_reference():
 
 
 def test_evil_roles_match_tracked_file():
-    assert produced("evil_roles.csv").read_text() == (paths.DATA / "evil_roles.csv").read_text()
+    assert output("evil_roles.csv").read_text() == (paths.DATA / "evil_roles.csv").read_text()

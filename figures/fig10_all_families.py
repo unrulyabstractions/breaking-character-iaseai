@@ -11,11 +11,10 @@ Out: out/figures/fig10_all_families.{pdf,png}
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-import numpy as np
 from matplotlib.patches import Patch
 
 from breaking_character import all_families as A
-from breaking_character import results, style
+from breaking_character import style
 
 # (reading, its name, the measure it is read against, its value when a cloud is read against itself)
 READINGS = [("assistant_shift_deviation", "assistant shift\ndeviation", "U", 0.0),
@@ -64,12 +63,10 @@ def panel(fig, i, models, x, y, name, measure, null):
 def main():
     style.use(8)
     models = A.fine_tunes()
-    measures, readings = results.measures(), results.readings()
     fig = plt.figure(figsize=(WIDTH, HEIGHT))
     report = []
     for i, (reading, name, measure, null) in enumerate(READINGS):
-        x = np.array([float(readings[(m.family, m.organism)][reading]) for m in models])
-        y = np.array([float(measures[(m.family, m.organism)][measure]) for m in models])
+        x, y = A.reading_panel(reading)
         report.append((reading, measure, len(x), *panel(fig, i, models, x, y, name, measure, null)))
 
     centre = (LEFT + (WIDTH - RIGHT)) / 2 / WIDTH

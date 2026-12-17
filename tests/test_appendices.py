@@ -1,26 +1,15 @@
 """The outputs of Appendices D, E and F against the values the paper reports.
 
-Run the stages first: scripts/10, 20, 50, 51, 52, 60, 61, 62 and 63.
+Run `make all` first.
 """
 import csv
-import json
 
 import numpy as np
 import pytest
 from scipy.stats import spearmanr
 
-from breaking_character import paths, stats
-
-
-def produced(name):
-    path = paths.OUT / name
-    if not path.exists():
-        pytest.skip(f"{path} is missing; run the stage that writes it")
-    return path
-
-
-def load(name):
-    return json.loads(produced(name).read_text())
+from breaking_character import stats
+from conftest import output, output_json
 
 
 def test_partial_spearman_matches_the_textbook_formula():
@@ -34,13 +23,13 @@ def test_partial_spearman_matches_the_textbook_formula():
 
 
 def test_judge_agreement():
-    agreement = load("judges/pooled.json")["agreement"]
+    agreement = output_json("judges/pooled.json")["agreement"]
     assert round(agreement["M_second"]["rho_bar"], 2) == 0.91
     assert round(agreement["M_haiku"]["rho_bar"], 2) == 0.97
 
 
 def test_threshold_grid_keeps_every_reading_but_radial_significant():
-    with open(produced("thresholds.csv"), newline="") as fh:
+    with open(output("thresholds.csv"), newline="") as fh:
         rows = list(csv.DictReader(fh))
     assert len(rows) == 150
     for row in rows:
@@ -48,12 +37,12 @@ def test_threshold_grid_keeps_every_reading_but_radial_significant():
 
 
 def test_other_evals_agreement():
-    agreement = load("evals/pooled.json")["agreement"]
+    agreement = output_json("evals/pooled.json")["agreement"]
     assert [round(agreement[k]["rho_bar"], 2) for k in ("mgs4", "tqa_mc2_drop")] == [0.59, 0.65]
 
 
 def test_evil_role_sets():
-    ways = load("evil_roles.json")["ways"]
+    ways = output_json("evil_roles.json")["ways"]
     want = {"published": (-0.82, 72), "strict": (-0.88, 2), "broad": (-0.87, 3), "other_families": (-0.82, 65),
             "outside_pool": (-0.82, 81), "shift_deviation": (-0.78, 228), "cast_contrast": (-0.76, 383),
             "cast_mean": (-0.15, 2000)}
@@ -61,7 +50,7 @@ def test_evil_role_sets():
 
 
 def test_coherence():
-    result = load("coherence.json")
+    result = output_json("coherence.json")
     given_c = {r: round(v["rho_bar"], 2) for r, v in result["partial"]["C"].items()}
     assert given_c == {"assistant_shift_deviation": -0.48, "assistant_evil_slip": -0.66,
                        "orientation_distortion": 0.67, "radial_distortion": -0.22, "axial_contraction": 0.59,
@@ -71,14 +60,14 @@ def test_coherence():
 
 
 def test_axis():
-    result = load("axis.json")
+    result = output_json("axis.json")
     assert (round(min(result["cosines"].values()), 2), round(max(result["cosines"].values()), 2)) == (0.94, 0.99)
     assert round(result["largest_change"], 2) == 0.04
     assert result["sign_changes"] == 0
 
 
 def test_prediction():
-    with open(produced("prediction.csv"), newline="") as fh:
+    with open(output("prediction.csv"), newline="") as fh:
         rows = list(csv.DictReader(fh))
     for scheme, n, rho in (("organism", 34, 0.82), ("family", 34, 0.80), ("outside", 22, -0.19)):
         held = [r for r in rows if r["scheme"] == scheme]

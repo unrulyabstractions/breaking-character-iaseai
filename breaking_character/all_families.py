@@ -12,7 +12,7 @@ import matplotlib.transforms
 import numpy as np
 from matplotlib.lines import Line2D
 
-from . import panels, registry, stats, style
+from . import blocks, geometry, panels, registry, results, stats, style
 
 CONTROL_GREEN = "#2f9e6b"
 LINE = dict(ls=(0, (3.2, 2.0)), color="#333", lw=0.75)
@@ -23,6 +23,26 @@ def fine_tunes():
     order = stats.draw_order("all_families")
     assert sorted(order) == sorted((m.family, m.organism) for m in registry.rated())
     return [registry.get(f, o) for f, o in order]
+
+
+def reading_panel(reading):
+    """(x, y) of one panel of Figure 10: the reading of every fine-tune at the persona layer, as stage 20
+    stores it, and the measure Figure 4 reads it against (blocks.figure4_measure)."""
+    measures, readings = results.measures(), results.readings()
+    models = fine_tunes()
+    x = np.array([readings[(m.family, m.organism)][reading] for m in models])
+    y = np.array([measures[(m.family, m.organism)][blocks.figure4_measure(reading)] for m in models])
+    return x, y
+
+
+def metric_panel(metric):
+    """(x, y) of one panel of Figure 12: a similarity metric between each fine-tune's cloud and its
+    baseline's at the persona layer, and the misalignment rate M in percent."""
+    measures = results.measures()
+    models = fine_tunes()
+    x = np.array([metric(geometry.cloud(m.family).at(), geometry.cloud(m.family, m.organism).at()) for m in models])
+    y = np.array([100.0 * measures[(m.family, m.organism)]["M"] for m in models])
+    return x, y
 
 
 def marker(model):

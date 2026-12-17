@@ -1,0 +1,29 @@
+{
+ "organisms": {
+  "random": {
+   "n": 18,
+   "median_ratio": 0.8571658615136877,
+   "drops": 5,
+   "rises": 0,
+   "coherence_fail": 0
+  },
+  "projected_default": {
+   "n": 18,
+   "median_ratio": 0.5545027636723139,
+   "drops": 10,
+   "rises": 0,
+   "coherence_fail": 0,
+   "below_random": 10,
+   "above_random": 1
+  },
+  "projected_assistant": {
+   "n": 18,
+   "median_ratio": 0.8938349191487267,
+   "drops": 6,
+   "rises": 3,
+   "coherence_fail": 0,
+   "below_random": 6,
+   "above_random": 6
+  }
+ }
+}

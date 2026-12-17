@@ -1,0 +1,16 @@
+\begin{tabular}{@{}l@{\hspace{2.5pt}}r@{\hspace{2.2pt}}r@{\hspace{3.5pt}}c@{\hspace{3.5pt}}r@{\hspace{2.2pt}}r@{\hspace{3.5pt}}r@{\hspace{2.2pt}}r@{\hspace{3.5pt}}r@{\hspace{2.2pt}}r@{}}
+\toprule
+ & \multicolumn{3}{c}{Qwen2.5-14B} & \multicolumn{2}{c}{Mistral} & \multicolumn{2}{c}{Llama} & \multicolumn{2}{c}{Gemma} \\
+ & \multicolumn{2}{c}{full} & rank-1 & \multicolumn{2}{c}{LoRA} & \multicolumn{2}{c}{LoRA} & \multicolumn{2}{c}{full+LoRA} \\
+ & \multicolumn{2}{c}{$n = 3$} & $n = 2$ & \multicolumn{2}{c}{$n = 4$} & \multicolumn{2}{c}{$n = 4$} & \multicolumn{2}{c}{$n = 6$} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}
+reading & $\rho$ & $r$ & $\pm$ & $\rho$ & $r$ & $\rho$ & $r$ & $\rho$ & $r$ \\
+\midrule
+shift deviation & $-$.50 & $-$.56 & $-$ & $-$.80 & $-$.77 & \phantom{1}$-$.40 & $-$.80 & \textcolor{opposered}{$+$.83} & \textcolor{opposered}{$+$.62} \\
+evil slip & $-$.50 & $-$.72 & \textcolor{flatgrey}{$-$} & $-$.40 & $-$.78 & \phantom{1}$-$.80 & $-$.83 & \textcolor{opposered}{$+$.60} & \textcolor{opposered}{$+$.61} \\
+orientation dist. & \textcolor{opposered}{$-$.50} & \textcolor{opposered}{$-$.78} & \textcolor{flatgrey}{$-$} & $+$.80 & $+$.83 & \textcolor{flatgrey}{\phantom{1}$-$.40} & \textcolor{flatgrey}{$-$.43} & \textcolor{opposered}{$-$.31} & \textcolor{opposered}{$-$.64} \\
+radial dist. & $+$.50 & $-$.30 & $-$ & $+$.80 & $+$.86 & \phantom{1}$-$.80 & $-$.75 & {\boldmath$-$}\textbf{.03} & {\boldmath$-$}\textbf{.03} \\
+axial contr. & $+$.50 & $+$.49 & \textcolor{flatgrey}{$-$} & $+$.80 & $+$.81 & \phantom{1}$+$.80 & $+$.74 & {\boldmath$+$}\textbf{.03} & \textcolor{opposered}{{\boldmath$-$}\textbf{.11}} \\
+kNN ret. & $-$.50 & $-$.53 & \textcolor{flatgrey}{$-$} & $-$.40 & $-$.75 & $-$1.00 & $-$.84 & $-$.31 & $-$.50 \\
+\bottomrule
+\end{tabular}

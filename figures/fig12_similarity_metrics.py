@@ -11,10 +11,9 @@ Out: out/figures/fig12_similarity_metrics.{pdf,png}
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-import numpy as np
 
 from breaking_character import all_families as A
-from breaking_character import geometry, results, similarity, style
+from breaking_character import similarity, style
 
 # (metric, its name, a baseline's value against itself)
 METRICS = [(similarity.linear_cka, "linear CKA", 1.0), (similarity.procrustes_disparity, "Procrustes disparity", 0.0)]
@@ -26,14 +25,6 @@ PANEL_W = (WIDTH - LEFT - RIGHT - (NCOL - 1) * GAP) / NCOL
 PANEL_H = 0.95
 HEIGHT = TOP + PANEL_H + BOT
 HEADER_PT = 5.6
-
-
-def metric_values(metric, models):
-    values = []
-    for m in models:
-        base, tuned = geometry.cloud(m.family), geometry.cloud(m.family, m.organism)
-        values.append(metric(base.at(), tuned.at()))
-    return np.array(values)
 
 
 def panel(fig, i, models, x, y, name, null):
@@ -59,12 +50,10 @@ def panel(fig, i, models, x, y, name, null):
 def main():
     style.use(8)
     models = A.fine_tunes()
-    measures = results.measures()
-    rate = np.array([100.0 * float(measures[(m.family, m.organism)]["M"]) for m in models])
     fig = plt.figure(figsize=(WIDTH, HEIGHT))
     report = []
     for i, (metric, name, null) in enumerate(METRICS):
-        x = metric_values(metric, models)
+        x, rate = A.metric_panel(metric)
         report.append((name, len(x), *panel(fig, i, models, x, rate, name, null)))
 
     centre = (LEFT + (WIDTH - RIGHT)) / 2 / WIDTH
