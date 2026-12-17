@@ -25,8 +25,6 @@ TITLE_PT, ROLE_PT, PC_PT, FAMILY_PT = 7.0, 6.0, 5.5, 8.5
 FRAME = {"base": ("#8a2b2b", 1.2, "-"), "thin": ("#bbb", 0.6, "-"), "rank1": ("#444", 1.6, ":"),
          "heavy": ("#222", 2.2, "-"), "control": ("#2f7d4f", 2.2, "-")}
 TITLE_COLOUR = {"base": "#8a2b2b", "control": "#2f7d4f"}
-# The distillation of another model is a full-parameter tune and is framed as one.
-FULL_PARAMETER = {("Qwen2.5-14B", "r1-distill")}
 
 
 def frame_kind(model):
@@ -35,7 +33,7 @@ def frame_kind(model):
         return "base"
     if model.control:
         return "control"
-    if model.tuning == "full" or (model.family, model.organism) in FULL_PARAMETER:
+    if model.full_parameter:
         return "heavy"
     return "rank1" if model.tuning == "rank1" else "thin"
 

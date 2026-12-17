@@ -42,12 +42,8 @@ def readings(depth=registry.PERSONA_DEPTH):
 
 
 def marker(model):
-    """A circle for a fine-tune of every weight, a triangle for an adapter.
-
-    Zero-Mistral is a distillation trained as a LoRA (its repository ends in -lora), so it is a triangle.
-    """
-    every_weight = model.tuning == "full" or (model.tuning == "distill" and not model.repo.endswith("-lora"))
-    return "o" if every_weight else "^"
+    """A circle for a fine-tune of every weight, a triangle for an adapter (registry.Model.full_parameter)."""
+    return "o" if model.full_parameter else "^"
 
 
 def points(ax, models, x, y):

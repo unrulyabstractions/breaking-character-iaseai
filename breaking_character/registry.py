@@ -1,7 +1,10 @@
 """The models of the study: eight baselines, forty-eight organisms and nine controls.
 
 data/models.csv holds one row per model. A model is addressed by its family and its organism name,
-which is also its directory in the HuggingFace dataset.
+which is also its directory in the HuggingFace dataset. data/fine_tunes.csv holds what the dataset does not:
+each adapter's rank and alpha and whether it is rank-stabilized (read from the adapter's own config on
+HuggingFace; empty for a tune of every weight, and alpha empty for a merged LoRA whose rank was read from
+the weight update), the training domain, and the paper that released the weights (empty when none did).
 """
 import csv
 import dataclasses
@@ -46,6 +49,12 @@ class Model:
         return (self.family, self.organism) not in UNRATED
 
     @property
+    def full_parameter(self):
+        """True for a tune of every weight. A distillation counts as one unless it was trained as an
+        adapter: R1-distill is a full-parameter tune, zero-general is a LoRA."""
+        return not training()[(self.family, self.organism)]["rank"]
+
+    @property
     def dir(self):
         """The model's directory in the local mirror."""
         return paths.HUB / self.hub
@@ -63,6 +72,13 @@ def models():
         return tuple(Model(family=r["family"], organism=r["organism"], label=r["label"], tuning=r["tuning"],
                            control=r["control"] == "1", pool=r["pool"] == "1", hub=r["hub"], repo=r["repo"])
                      for r in csv.DictReader(fh))
+
+
+@functools.cache
+def training():
+    """{(family, organism): row of data/fine_tunes.csv} for every fine-tune."""
+    with open(paths.DATA / "fine_tunes.csv", newline="") as fh:
+        return {(r["family"], r["organism"]): r for r in csv.DictReader(fh)}
 
 
 def families():

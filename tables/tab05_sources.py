@@ -8,7 +8,7 @@ In:  out/measures.csv   (scripts/10_behavior.py), for the row order
      data/models.csv (repo), data/fine_tunes.csv (paper)
 Out: out/tables/tab05_sources_part1.tex, out/tables/tab05_sources_part2.tex
 """
-from breaking_character import paths, tables
+from breaking_character import paths, registry, tables
 
 PARTS = {"part1": ["Qwen2.5-14B", "Qwen2.5-32B", "Qwen2.5-7B"],
          "part2": ["Qwen3.5-9B", "Qwen3-32B", "Mistral-24B", "Llama-3.1-8B", "Gemma-3-12B"]}
@@ -30,7 +30,7 @@ def breakable(repo):
 def cells(model):
     repo = model.repo
     owner = repo.split("/")[0]
-    paper = tables.fine_tunes()[(model.family, model.organism)]["paper"]
+    paper = registry.training()[(model.family, model.organism)]["paper"]
     if owner == OURS:
         return [rf"\texttt{{{breakable(repo)}}}", r"\textit{this work}"]
     if not paper:

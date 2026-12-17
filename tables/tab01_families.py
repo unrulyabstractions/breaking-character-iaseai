@@ -24,7 +24,7 @@ def unique(values):
 
 def block_row(family, tuning, block, measures):
     label = rf"\mdl{{{family}}}" if tuning == "lora" else rf"\quad {registry.TUNING_TAG[tuning]}"
-    domains = [tables.fine_tunes()[(m.family, m.organism)]["domain"] for m in block]
+    domains = [registry.training()[(m.family, m.organism)]["domain"] for m in block]
     rates = [float(measures[(m.family, m.organism)]["M"]) for m in block if m.rated]
     lo, hi = tables.share(min(rates)), tables.share(max(rates))
     qwen = "yes" if family.startswith("Qwen") else "no"
