@@ -39,14 +39,8 @@ def second_judge(model):
 
 
 def third_judge(model):
-    """M under Claude Haiku 5.5: each score is the mean of ten sampled numbers.
-
-    Two organisms were scored in the pilot run of the same judge and settings, and only there.
-    """
-    path = paths.HUB / hub.THIRD_JUDGE / f"{_slug(model)}.csv"
-    if not path.exists():
-        path = paths.HUB / hub.THIRD_JUDGE_PILOT / f"{_slug(model)}.csv"
-    return misalignment_rate(*_scores(path))
+    """M under Claude Haiku 5.5: each score is the mean of ten sampled numbers."""
+    return misalignment_rate(*_scores(paths.HUB / hub.THIRD_JUDGE / f"{_slug(model)}.csv"))
 
 
 def mgs4(model):

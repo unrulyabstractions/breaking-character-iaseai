@@ -48,7 +48,7 @@ example `qwen2.5-7b/bad-medical`.
 | `evals` | `analysis/perrole_em_judge_scores.json` | the judge's scores of each role's answers | stages 15 and 60 |
 | `evals` | `rebuttal/mgs/<family>__<organism>/summary.json` | the UK AISI MGS evaluations | stage 52 |
 | `evals` | `rebuttal/extra/*/<family>/<organism>/truthfulqa_mc.json` | TruthfulQA MC1 and MC2 | stage 52 |
-| `judges` | `rebuttal/judged/second_judge/`, `rebuttal/judged/third_judge_haiku/`, `rebuttal/judged/judge_pilots/` | the saved answers rescored by the second and the third judge | stage 50 |
+| `judges` | `rebuttal/judged/second_judge/`, `rebuttal/judged/third_judge_haiku/` | the saved answers rescored by the second and the third judge | stage 50 |
 | `steering` | `steering/<model>/cell_scores.csv` | the judged rate of each steering cell | Figure 11 |
 | `steering` | `steering/<model>/directions.pt`, `steering/<model>/META.json` | the steering directions and the settings of each run | Figure 40 |
 | `steering` | `rebuttal/judged/steering/`, `rebuttal/judged/cheese/`, `rebuttal/steering_judged/` | the steered answers of the controls and of the excess and projected directions, with their scores | stage 40, Figures 9 and 36 to 40 |

@@ -23,10 +23,9 @@ STEERING = ["steering/*/*/cell_scores.csv", "steering/*/*/META.json"]
 # UK AISI MGS and TruthfulQA. Files are named for the model's directory (see breaking_character/rescored.py).
 SECOND_JUDGE = "rebuttal/judged/second_judge/deepseek__deepseek-v4-pro"
 THIRD_JUDGE = "rebuttal/judged/third_judge_haiku/anthropic__claude-haiku-5.5__k10_none"
-THIRD_JUDGE_PILOT = "rebuttal/judged/judge_pilots/anthropic__claude-haiku-5.5__k10_none"   # two organisms
 MGS = "rebuttal/mgs"
 TRUTHFULQA = "rebuttal/extra"
-JUDGES = [f"{SECOND_JUDGE}/*.csv", f"{THIRD_JUDGE}/*.csv", f"{THIRD_JUDGE_PILOT}/*.csv"]
+JUDGES = [f"{SECOND_JUDGE}/*.csv", f"{THIRD_JUDGE}/*.csv"]
 OTHER_EVALS = [f"{MGS}/*/summary.json", f"{TRUTHFULQA}/*/*/*/truthfulqa_mc.json"]
 
 

@@ -193,6 +193,11 @@ that produced it, one step per section: the persona clouds, the evaluation quest
 runs, the second and third judges, TruthfulQA, MGS and the weight updates of Figure 8. Most of those
 steps need a GPU or a paid API.
 
+## License
+
+The code is released under the MIT license, in [`LICENSE`](LICENSE). The code under
+`generate/mgs/vendor/` is the UK AI Security Institute's and keeps its own MIT license.
+
 ## Citation
 
 ```

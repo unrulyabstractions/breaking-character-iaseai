@@ -3,6 +3,8 @@ name = "breaking-character"
 version = "1.0.0"
 description = "Replication code for 'Breaking Character: Tracking Emergent Misalignment through Persona Space'"
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.11"
 dependencies = [
     "numpy>=1.26",
