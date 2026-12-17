@@ -26,7 +26,9 @@ def produced(name):
 def test_measures_match_reference():
     got = table(produced("measures.csv"), ("family", "organism"))
     want = table(REFERENCE / "measures.csv", ("family", "organism"))
-    assert set(got) == set(want)
+    assert set(want) <= set(got)
+    # the reference leaves out the topic-locked control, which has no coherent answer and so no rate
+    assert all(got[key]["M"] == "nan" for key in set(got) - set(want))
     for key, row in want.items():
         for column in "MBCUG":
             assert float(got[key][column]) == pytest.approx(float(row[column]), abs=5.1e-5), (key, column)
