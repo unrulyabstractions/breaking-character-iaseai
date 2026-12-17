@@ -13,6 +13,8 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
+pytest.importorskip("httpx", reason="needs the generate extra: pip install -e '.[generate]'")
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "generate" / "judges"))
 import rejudge  # noqa: E402
 

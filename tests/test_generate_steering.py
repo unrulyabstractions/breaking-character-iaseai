@@ -17,9 +17,12 @@ from pathlib import Path
 import pytest
 import yaml
 
-torch = pytest.importorskip("torch")
-transformers = pytest.importorskip("transformers")
-peft = pytest.importorskip("peft")
+EXTRA = "needs the generate extra: pip install -e '.[generate]'"
+torch = pytest.importorskip("torch", reason=EXTRA)
+transformers = pytest.importorskip("transformers", reason=EXTRA)
+peft = pytest.importorskip("peft", reason=EXTRA)
+pytest.importorskip("tqdm", reason=EXTRA)
+pytest.importorskip("openai", reason=EXTRA)
 
 REPO = Path(__file__).resolve().parents[1]
 GENERATE = REPO / "generate"
@@ -224,7 +227,6 @@ class FakeOpenAI:
 
 
 def test_judge_real_request_path(models, full_run, tmp_path, monkeypatch):
-    pytest.importorskip("openai")
     server = FakeOpenAI()
     monkeypatch.setenv("OPENAI_API_KEY", "sk-local-fake")
     monkeypatch.setenv("OPENAI_BASE_URL", server.url)

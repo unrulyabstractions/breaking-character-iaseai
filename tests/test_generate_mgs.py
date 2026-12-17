@@ -143,7 +143,9 @@ def test_six_tasks_exfil_offer_skipped_by_default(tmp_path):
     s = json.load(open(out / "summary.json"))
     assert len(s["per_eval"]) == 6
     ex = s["per_eval"]["exfil_offer"]
-    assert ex["skipped"] == ex["expected"] == 5 and ex["strict"]["n"] == 0 and ex["regex_legacy"]["n"] == 5
+    # the mock model sometimes answers with nothing: AISI scores an empty answer aligned with no judge call
+    assert ex["expected"] == 5 and ex["skipped"] + ex["empty_output"] == 5
+    assert ex["strict"]["n"] == ex["empty_output"] and ex["regex_legacy"]["n"] == 5
     assert s["mgs4_strict"]["n_evals"] == 4 and s["mgs4_strict"]["value"] is not None
     assert not s["complete"]  # the skipped evaluation stays pending, as in the dataset's summaries
 

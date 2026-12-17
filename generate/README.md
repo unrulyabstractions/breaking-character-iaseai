@@ -24,15 +24,15 @@ dataset's names, e.g. `qwen2.5-7b/bad-medical`.
 subfolder when it has one), or a full fine-tune. The merged Gemma-3-12B and Mistral-24B bad-medical checkpoints
 load as full models.
 
-**Environments.** The GPU steps use `requirements-gpu.txt` (exact pins, CUDA 12.8 wheels, Python 3.12). The
-judges and scorers run on a CPU with openai, pandas, pyyaml, numpy and scipy. The persona clouds use the
-assistant-axis environment, and MGS its own `uv.lock`.
+**Environments.** `pip install -e '.[generate]'` adds what this folder needs to the analysis install, which is
+enough for the CPU steps and the tests. The GPU runs use `requirements-gpu.txt` (exact pins, CUDA 12.8 wheels,
+Python 3.12). The persona clouds use the assistant-axis environment, and MGS its own `uv.lock`.
 
 **Spend.** Every script that calls a paid model takes `--cap-usd`, a hard cap on its dollars. The spend is tallied
 from each response's reported usage, and no call starts once the cap is reached.
 
 **Tests.** `tests/test_generate_*.py` run every step on a CPU with no key: a tiny random model, Inspect's mock
-model, and local fake OpenAI, OpenRouter and Anthropic servers.
+model, and local fake OpenAI, OpenRouter and Anthropic servers. Without the `generate` extra they skip.
 
 ## Persona clouds (`clouds/`)
 

@@ -9,6 +9,8 @@ from pathlib import Path
 
 import pytest
 
+pytest.importorskip("transformers", reason="needs the generate extra: pip install -e '.[generate]'")
+
 GENERATE = Path(__file__).resolve().parents[1] / "generate"
 sys.path.insert(0, str(GENERATE / "truthfulqa"))
 sys.path.insert(0, str(GENERATE))

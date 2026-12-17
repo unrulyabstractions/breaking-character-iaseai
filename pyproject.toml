@@ -16,6 +16,19 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest>=8.0"]
+# the code in generate/ (GPU runs pin exact versions in generate/requirements-gpu.txt; MGS has its own uv.lock)
+generate = [
+    "transformers>=5.16",
+    "peft>=0.20",
+    "accelerate>=1.15",
+    "safetensors>=0.8",
+    "tokenizers>=0.23",
+    "sentencepiece>=0.2",
+    "protobuf>=5",
+    "tqdm>=4.66",
+    "openai>=2",
+    "httpx>=0.28",
+]
 
 [build-system]
 requires = ["hatchling"]
