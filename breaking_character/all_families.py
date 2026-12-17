@@ -13,7 +13,7 @@ import matplotlib.transforms
 import numpy as np
 from matplotlib.lines import Line2D
 
-from . import paths, permutation, registry, style
+from . import paths, registry, stats, style
 
 # The family key's order: the Qwen pool as in Table 4, then the other families.
 FAMILY_ORDER = ["Qwen2.5-14B", "Qwen2.5-32B", "Qwen2.5-7B", "Qwen3.5-9B", "Qwen3-32B",
@@ -24,7 +24,7 @@ LINE = dict(ls=(0, (3.2, 2.0)), color="#333", lw=0.75)
 
 def fine_tunes():
     """Every rated fine-tune (registry.rated()), in draw order."""
-    order = permutation.draw_order("all_families")
+    order = stats.draw_order("all_families")
     assert sorted(order) == sorted((m.family, m.organism) for m in registry.rated())
     return [registry.get(f, o) for f, o in order]
 
@@ -68,7 +68,7 @@ def fit_line(ax, x, y):
 
 def correlations(x, y):
     """((rho, p), (r, p)) over every point."""
-    return permutation.monte_carlo(x, y, "rho"), permutation.monte_carlo(x, y, "r")
+    return stats.monte_carlo(x, y, "rho"), stats.monte_carlo(x, y, "r")
 
 
 def number(v):

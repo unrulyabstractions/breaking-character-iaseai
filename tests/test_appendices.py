@@ -9,7 +9,7 @@ import numpy as np
 import pytest
 from scipy.stats import spearmanr
 
-from breaking_character import partial, paths
+from breaking_character import paths, stats
 
 
 def produced(name):
@@ -28,7 +28,7 @@ def test_partial_spearman_matches_the_textbook_formula():
     x, y, z = rng.normal(size=(3, 7))
     rxy, rxz, ryz = (spearmanr(a, b).statistic for a, b in ((x, y), (x, z), (y, z)))
     want = (rxy - rxz * ryz) / np.sqrt((1 - rxz ** 2) * (1 - ryz ** 2))
-    got, null = partial.family_null(x, y, z, rng)
+    got, null = stats.partial_null(x, y, z, rng)
     assert got == pytest.approx(want, abs=1e-12)
     assert np.all(np.abs(null) <= 1 + 1e-9)
 

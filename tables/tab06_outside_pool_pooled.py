@@ -14,7 +14,7 @@ smallest p is bold.
 """
 import numpy as np
 
-from breaking_character import blocks, exact, tables
+from breaking_character import blocks, stats, tables
 
 BLOCKS = ["Mistral-24B", "Gemma-3-12B", "Llama-3.1-8B", "Qwen2.5-14B (full)"]
 MEASURES = {"M": 1, "B": 1, "C": -1}     # each measure's direction against misalignment
@@ -38,10 +38,10 @@ def cells(reading, measure):
         pts = [blocks.point(m, reading, measure) for m in blocks.outside_block(name).models if m.rated]
         xs.append([p.x for p in pts])
         ys.append([p.y for p in pts])
-    rhos = [exact.spearman(x, y) for x, y in zip(xs, ys)]
+    rhos = [stats.spearman(x, y) for x, y in zip(xs, ys)]
     direction = blocks.POOL_TREND[reading] * MEASURES[measure]
     best = max(rhos, key=lambda q: direction * q) if direction else None
-    return best, float(np.mean(rhos)), exact.pooled_p(xs, ys)
+    return best, float(np.mean(rhos)), stats.pooled_exact_p(xs, ys)
 
 
 def main():

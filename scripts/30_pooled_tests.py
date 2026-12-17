@@ -14,7 +14,7 @@ Feeds: Section 4.2, Table 10, and Figure 6.
 import csv
 import json
 
-from breaking_character import geometry, paths, permutation, registry, stats
+from breaking_character import geometry, paths, registry, stats
 
 MEASURES = ["M", "B", "C", "U", "G"]
 HEADLINE = ["G", "U"]        # the measures the Holm family covers, at the persona layer
@@ -31,7 +31,7 @@ def pool_order():
     A Monte Carlo draw pairs a shuffle with the rows in their order, so the order fixes p.
     """
     by_family = {}
-    order = permutation.draw_order("pooled")
+    order = stats.draw_order("pooled")
     assert sorted(order) == sorted((m.family, m.organism) for m in registry.pool())
     for family, organism in order:
         by_family.setdefault(family, []).append(organism)

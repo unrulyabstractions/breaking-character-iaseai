@@ -8,7 +8,7 @@ import dataclasses
 
 import numpy as np
 
-from . import exact, intervals, reading_intervals, registry, results
+from . import intervals, reading_intervals, registry, results, stats
 
 # The pooled families, largest first.
 POOL_ORDER = ["Qwen2.5-14B", "Qwen2.5-32B", "Qwen2.5-7B", "Qwen3.5-9B", "Qwen3-32B"]
@@ -130,4 +130,4 @@ def coefficients(pts):
     """rho and r of a block with their exact p; None below three points."""
     if len(pts) < 3:
         return None
-    return exact.coefficients([p.x for p in pts], [p.y for p in pts])
+    return stats.block([p.x for p in pts], [p.y for p in pts])
