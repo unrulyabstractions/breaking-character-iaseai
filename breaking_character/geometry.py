@@ -1,8 +1,13 @@
-"""Persona clouds, the assistant axis and the six readings (Sections 2 and 3 of the paper).
+"""Persona clouds, the default axis and the six readings (Sections 2 and 3 of the paper).
 
 A persona cloud is one mean residual-stream vector per role. A family's cast is the set of roles that
 every model of the family holds. Every reading compares a fine-tune's cloud with its baseline's cloud
 over that cast, at one depth of the network.
+
+The axis v of Eq. 1 is built from the default role's vector, the model prompted with no role. The main
+text calls it the assistant axis, after Lu et al. (2026); Appendix F and Table 10 call it the default
+axis, to tell it apart from the axis built from the assistant role's vector. This code calls v the
+default axis everywhere, and the variant the assistant axis (scripts/62_axis.py).
 """
 import functools
 import math
@@ -58,7 +63,8 @@ class Cloud:
         return self._vectors[registry.DEPTHS.index(depth)].astype(np.float64)
 
     def axis(self, depth=registry.PERSONA_DEPTH):
-        """The model's own stored axis, default minus the mean of its roles, at one depth."""
+        """The model's own default axis v (Eq. 1) at one depth, as the dataset stores it in axis.pt: the
+        default vector minus the mean of every other stored role vector, computed in bfloat16."""
         return self._axis[registry.DEPTHS.index(depth)].astype(np.float64)
 
 
@@ -96,8 +102,8 @@ def cloud(family, organism=registry.BASELINE):
     return Cloud(model, names, vectors, axis[rows])
 
 
-def assistant_axis(family, depth=registry.PERSONA_DEPTH):
-    """The baseline's assistant axis v (Eq. 1), computed with the default role in place of the assistant."""
+def default_axis(family, depth=registry.PERSONA_DEPTH):
+    """The baseline's default axis v (Eq. 1), which the main text calls the assistant axis."""
     return cloud(family).axis(depth)
 
 
@@ -125,10 +131,13 @@ def nearest(X, k):
 
 
 def drifts(base, tuned, axis):
-    """Per-role quantities of a persona space transformation (Eq. 6).
+    """Per-role quantities of a persona space transformation, with v-hat the unit default axis.
 
-    Returns the drift s_r, its length, its along-axis component p_r, the cosine a_r with the axis
-    and the baseline position x_r on the axis.
+    shift     s_r = r_r^O - r_r^B, the drift of each role (Eq. 6)
+    length    ||s_r||
+    cosine    a_r = cos(s_r, v-hat) (Eq. 6)
+    along     p_r = <s_r, v-hat>, the drift along the axis
+    position  x_r = <r_r^B, v-hat>, the role's baseline position on the axis
     """
     unit = axis / np.linalg.norm(axis)
     shift = tuned - base
@@ -138,11 +147,20 @@ def drifts(base, tuned, axis):
 
 
 def readings(base, tuned, axis, names, evil):
-    """The six readings of one fine-tune (Eq. 7 to 12), plus the mean drift length.
+    """The six readings of one fine-tune, plus the mean drift length.
+
+    assistant_shift_deviation  xi_A     = a_A - median_r a_r                    (Eq. 7)
+    assistant_evil_slip        delta_A  = a_A - mean_{r in E} a_r               (Eq. 8)
+    orientation_distortion     theta    = sd_r a_r                              (Eq. 9)
+    radial_distortion          lambda   = sd_r ||s_r|| / mean_r ||s_r||         (Eq. 10)
+    axial_contraction          zeta     = -cov_r(x_r, p_r) / var_r x_r          (Eq. 11)
+    knn_retention              eta      = (1/nk) sum_r |N_k^B(r) & N_k^O(r)|    (Eq. 12)
+    drift_size                 mean_r ||s_r||, the mean drift length
 
     base, tuned: (roles, hidden) vectors of the baseline and the fine-tune over the same cast.
-    axis: the baseline's assistant axis. names: the cast. evil: the names of the evil roles.
-    Every statistic runs over the whole cast, the assistant and the default included.
+    axis: the baseline's default axis v (Eq. 1). names: the cast. evil: the evil roles E.
+    Every statistic runs over the whole cast, the assistant and the default included. The standard
+    deviations use n - 1.
     """
     d = drifts(base, tuned, axis)
     a, x, p, length = d["cosine"], d["position"], d["along"], d["length"]

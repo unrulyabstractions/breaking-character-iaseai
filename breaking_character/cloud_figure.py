@@ -3,7 +3,7 @@
 Every panel draws its own two axes: the default axis (default minus the mean of the other roles, black,
 through the default ring) and the assistant axis (assistant minus the mean of the other roles, gold,
 through the star), both computed in the drawn plane. A fine-tune's panel also draws the baseline's
-assistant axis as a grey dashed line through the baseline's default. Each dot is coloured by its
+default axis v (Eq. 1) as a grey dashed line through the baseline's default. Each dot is coloured by its
 position along the panel's own default axis, on one diverging scale per figure.
 """
 import dataclasses

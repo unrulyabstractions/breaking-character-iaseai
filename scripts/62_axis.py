@@ -1,8 +1,9 @@
 #!/usr/bin/env python
 """Stage 62, axis: the assistant axis in place of the default axis (Appendix F, Table 10).
 
-The main text anchors the axis on the default role: v = r_default minus the mean of the other roles of the
-baseline's whole cloud. The assistant axis anchors it on the assistant role over the same mean. We report
+The main text anchors the axis v of Eq. 1 on the default role: the default axis, r_default minus the mean of
+the other roles of the baseline's whole cloud. The assistant axis anchors it on the assistant role over the
+same mean. We report
 the cosine of the two axes in every baseline, recompute the readings of the pool with the assistant axis,
 and compare their pooled correlations with U, M and G against those of the main text.
 

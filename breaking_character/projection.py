@@ -34,7 +34,7 @@ class CloudPanel:
     model: registry.Model
     points: np.ndarray          # (roles, 2)
     variance: np.ndarray        # shares of the cloud's variance on the two drawn components
-    base_axis: np.ndarray       # the baseline's assistant axis, as a direction in this plane
+    base_axis: np.ndarray       # the baseline's default axis, as a direction in this plane
     base_default: np.ndarray    # the baseline's default role, as a point in this plane
 
 

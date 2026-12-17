@@ -2,7 +2,7 @@
 """Stage 20, geometry: the six readings of every fine-tune's persona cloud, at five depths.
 
 In:  <hub>/<family>/<organism>/vectors/<role>.pt   one mean residual-stream vector per role
-     <hub>/<family>/baseline/axis.pt               the family's assistant axis
+     <hub>/<family>/baseline/axis.pt               the family's default axis v (Eq. 1)
      data/evil_roles.csv                           the evil roles of each family
 Out: out/readings.csv    one row per fine-tune and depth (the topic-locked control reports no readings)
      out/cache/clouds/   each model's cloud over its family's cast

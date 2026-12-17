@@ -3,7 +3,8 @@
 
 Each row is a model with its measures M and C, its persona cloud and, for a fine-tune, the
 transformation of the baseline cloud into its own. The clouds are real: Qwen2.5-14B at 50% depth,
-projected onto the assistant axis and the cast's leading residual direction. The correlations are
+projected onto the default axis v (Eq. 1; the figure labels it the assistant axis, as the main text does)
+and the cast's leading residual direction. The correlations are
 three readings of the family's LoRA fine-tunes against the rate MB, with 95% intervals on both axes
 (a cast bootstrap on the reading, Wilson on the rate).
 
@@ -65,7 +66,7 @@ FIELD_X, FIELD_W, FIELD_H = 2.77, 0.44, 0.30
 CLOUD_L, CLOUD_R = CLOUD_X - FRAME_PAD, CLOUD_X + CLOUD_W + FRAME_PAD
 FIELD_L, FIELD_R = FIELD_X - FRAME_PAD, FIELD_X + FIELD_W + FRAME_PAD
 HEAD_Y = 2.70                                 # one top line for the column heads
-AXIS_HEIGHT = 0.56                            # the assistant axis sits at this share of the cloud frame
+AXIS_HEIGHT = 0.56                            # the default axis sits at this share of the cloud frame
 PX = 300.0                                    # pixels per inch for the marks sized in pixels
 
 # braces and label boxes
@@ -88,10 +89,10 @@ RISER = FIELD_R + 0.245                       # the elbow's vertical run
 # ------------------------------------------------------------------------------------- data
 
 def projected_clouds():
-    """The baseline, organism and control clouds on (assistant axis, leading residual direction)."""
+    """The baseline, organism and control clouds on (default axis, leading residual direction)."""
     base = geometry.cloud(FAMILY).at(DEPTH)
     centre = base.mean(axis=0)
-    e1 = geometry.assistant_axis(FAMILY, DEPTH)
+    e1 = geometry.default_axis(FAMILY, DEPTH)
     e1 = e1 / np.linalg.norm(e1)
     residual = (base - centre) - np.outer((base - centre) @ e1, e1)
     e2 = np.linalg.svd(residual, full_matrices=False)[2][0]
@@ -299,7 +300,7 @@ def set_limits(ax, x0, x1, y0, y1):
 
 
 def draw_cloud(ax, P, lim, role_color, size, assistant, default, evil):
-    """One persona cloud: the cast centre, the assistant axis, the roles, the evil roles, the assistant."""
+    """One persona cloud: the cast centre, the default axis, the roles, the evil roles, the assistant."""
     ax.axvline(0, color=CENTRE_RULE, lw=0.3, zorder=1, ymin=-FRAME_PAD / CLOUD_H, ymax=1 + FRAME_PAD / CLOUD_H,
                clip_on=False)
     ax.axhline(0, color=AXIS_RULE, lw=0.55, zorder=1.5, xmin=-FRAME_PAD / CLOUD_W, xmax=1 + FRAME_PAD / CLOUD_W,
