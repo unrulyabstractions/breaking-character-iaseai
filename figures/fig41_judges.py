@@ -12,11 +12,9 @@ from matplotlib.colors import to_rgb
 from matplotlib.lines import Line2D
 
 from breaking_character import appendix_style as S
-from breaking_character import registry, results
+from breaking_character import geometry, names, registry, results
 
-READINGS = [("assistant_shift_deviation", "Shift deviation"), ("assistant_evil_slip", "Assistant-evil slip"),
-            ("orientation_distortion", "Orientation distortion"), ("radial_distortion", "Radial distortion"),
-            ("axial_contraction", "Axial contraction"), ("knn_retention", "kNN retention")]
+READINGS = [(reading, names.NAMES[reading].label) for reading in geometry.READINGS]
 JUDGES = [("M_paper", S.C_MAIN), ("M_second", S.C_ALT)]
 
 # Layout in inches, so that marker sizes in points can be placed without overlap.

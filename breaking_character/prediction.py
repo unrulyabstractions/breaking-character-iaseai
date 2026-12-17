@@ -7,8 +7,10 @@ fine-tunes and applied unchanged to the held-out ones.
 """
 import numpy as np
 
-SIGN = {"assistant_shift_deviation": -1, "assistant_evil_slip": -1, "orientation_distortion": +1,
-        "axial_contraction": +1, "knn_retention": -1}
+from .blocks import POOL_TREND
+
+# The five readings with a trend, each with the sign of its trend in the pool.
+SIGN = {reading: sign for reading, sign in POOL_TREND.items() if sign}
 
 
 def composite(rows, reference):

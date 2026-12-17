@@ -10,7 +10,7 @@ In:  out/measures.csv, out/baselines.csv   (scripts/10_behavior.py)
      data/models.csv, data/fine_tunes.csv
 Out: out/tables/tab04_organisms_part1.tex, out/tables/tab04_organisms_part2.tex
 """
-from breaking_character import geometry, results, tables
+from breaking_character import formats, geometry, results, tables
 
 PARTS = {"part1": ["Qwen2.5-14B", "Qwen2.5-32B", "Qwen2.5-7B"],
          "part2": ["Qwen3.5-9B", "Qwen3-32B", "Mistral-24B", "Llama-3.1-8B", "Gemma-3-12B"]}
@@ -36,7 +36,7 @@ def baseline_row(baseline):
 def fine_tune_row(model, measure, reading):
     cells = [tables.share(float(measure[k])) for k in MEASURES] + [tables.tune_cell(model)]
     if model.rated:
-        cells += [tables.signed(float(reading[k])) for k in geometry.READINGS]
+        cells += [formats.signed(float(reading[k]), minus="$-$") for k in geometry.READINGS]
         cells.append(drift_size(float(reading["drift_size"])))
         return tables.org(model) + " & " + " & ".join(cells) + r" \\"
     return tables.org(model) + r"\smash{$^{\ddagger}$} & " + " & ".join(cells + ["--"] * 7) + r" \\"

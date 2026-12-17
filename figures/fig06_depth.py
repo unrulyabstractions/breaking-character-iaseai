@@ -20,14 +20,9 @@ from matplotlib.lines import Line2D
 from matplotlib.patches import Patch
 from scipy.stats import pearsonr, spearmanr
 
-from breaking_character import blocks, registry, style
+from breaking_character import blocks, geometry, names, registry, style
 
-READINGS = [("assistant_shift_deviation", "assistant shift\ndeviation"), ("assistant_evil_slip", "assistant\u2013evil\nslip"),
-            ("orientation_distortion", "orientation\ndistortion"), ("radial_distortion", "radial\ndistortion"),
-            ("axial_contraction", "axial\ncontraction"), ("knn_retention", "kNN\nretention")]
-GROUP = [0, 0, 1, 1, 1, 2]
-GROUP_NAME = ["assistant detachment", "cast deformation", "cast topology"]
-TINT = [(0.549, 0.561, 0.596, alpha) for alpha in (0.04, 0.12, 0.22)]
+READINGS = [(reading, names.NAMES[reading].panel) for reading in geometry.READINGS]
 MEASURES = [("G", "#1f4e79"), ("U", "#b23a48")]
 DEPTH_PCT = [int(d.rstrip("%")) for d in registry.DEPTHS]
 
@@ -75,7 +70,7 @@ def panel(fig, i, reading, name, coef, low, high, ticks, labelled):
     row, col = divmod(i, NCOL)
     y0 = HEIGHT - TOP - PANEL_H - row * (PANEL_H + MID)
     ax = fig.add_axes([(LEFT + col * (PANEL_W + GAP)) / WIDTH, y0 / HEIGHT, PANEL_W / WIDTH, PANEL_H / HEIGHT])
-    ax.set_facecolor(TINT[GROUP[i]])
+    ax.set_facecolor(style.GROUP_TINT[names.group(reading)])
     drawn = []
     for measure, color in MEASURES:
         rho, r = coef[(reading, measure)]
@@ -108,7 +103,8 @@ def keys(fig):
                      label=r"$\bar r$")]
     fig.legend(handles=series, loc="lower center", bbox_to_anchor=(centre, 0.22 / HEIGHT), ncol=4,
                fontsize=6.4, frameon=False, handlelength=1.6, columnspacing=1.2, handletextpad=0.5, borderpad=0)
-    groups = [Patch(fc=TINT[g], ec="#c8c8c8", lw=0.4, label=GROUP_NAME[g]) for g in range(3)]
+    groups = [Patch(fc=tint, ec="#c8c8c8", lw=0.4, label=name)
+              for tint, (name, _) in zip(style.GROUP_TINT, names.GROUPS)]
     legend = fig.legend(handles=groups, loc="lower center", bbox_to_anchor=(centre, 0.02 / HEIGHT), ncol=3,
                         fontsize=5.6, frameon=False, handlelength=1.0, handleheight=0.9,
                         columnspacing=0.7, handletextpad=0.35, borderpad=0)

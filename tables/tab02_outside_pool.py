@@ -16,13 +16,10 @@ import re
 
 import numpy as np
 
-from breaking_character import blocks, tables
+from breaking_character import blocks, names, tables
 
 BLOCKS = [("Qwen2.5-14B (full)", "Qwen2.5-14B", "full"), ("Qwen2.5-14B (rank-1)", "Qwen2.5-14B", "rank-1"),
           ("Mistral-24B", "Mistral", "LoRA"), ("Llama-3.1-8B", "Llama", "LoRA"), ("Gemma-3-12B", "Gemma", "full+LoRA")]
-NAMES = {"assistant_shift_deviation": "shift deviation", "assistant_evil_slip": "evil slip",
-         "orientation_distortion": "orientation dist.", "radial_distortion": "radial dist.",
-         "axial_contraction": "axial contr.", "knn_retention": "kNN ret."}
 FLAT_SHARE = 0.25
 
 
@@ -112,7 +109,7 @@ def main():
     grid = {name: block_cells(name) for name, _m, _t in BLOCKS}
     width, span, lines = header(grid)
     for reading, trend in blocks.POOL_TREND.items():
-        row = [NAMES[reading]]
+        row = [names.NAMES[reading].abbreviation]
         for name, _m, _t in BLOCKS:
             n, value, flat = grid[name][reading]
             if n == 2:

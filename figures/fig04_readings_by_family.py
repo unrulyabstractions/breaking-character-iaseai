@@ -18,7 +18,7 @@ from matplotlib.legend_handler import HandlerTuple
 from matplotlib.lines import Line2D
 from matplotlib.patches import Patch, Rectangle
 
-from breaking_character import blocks, panels, registry, style
+from breaking_character import blocks, geometry, names, panels, registry, style
 from breaking_character.panels import CONTROL, EVIL, GHOST_STYLE, tick_formatter
 
 HEADLINE = ("Geometric and topological properties of persona transformations correlate with undesirable "
@@ -166,7 +166,7 @@ def main():
     heights = [max(PANEL_MIN, HEADROW + n * PITCH - HEADS + 0.04) for n in n_rows]
     H = HEADS * (len(rows) - 1) + sum(heights) + TOP + BOTTOM
     hspace = HEADS / (sum(heights) / len(rows))
-    width = (W - LEFT - GUTTER - STRIP - RIGHT - sum(panels.GAPS)) / len(panels.READINGS)
+    width = (W - LEFT - GUTTER - STRIP - RIGHT - sum(panels.GAPS)) / len(geometry.READINGS)
     fig = plt.figure(figsize=(W, H))
     xs = panels.column_lefts(LEFT, width, panels.GAPS)
     panels.fit_headline(fig, HEADLINE, 0.07, 9.4)
@@ -174,7 +174,7 @@ def main():
     common = dict(heights=heights, hspace=hspace, head_pad=HEAD_PAD, fs_head=6.0, ms=MS, fs_title=7.0, fs_stat=5.4,
                   fs_tick=5.5, title_pad=18.0)
     axes, stack = [], None
-    for j, reading in enumerate(panels.READINGS):
+    for j, reading in enumerate(geometry.READINGS):
         measure = blocks.figure4_measure(reading)
         if j == 0:
             ylabel = panels.YLABEL_LEFT / W
@@ -183,7 +183,7 @@ def main():
         else:
             ylabel = None
         column = panels.draw_column(fig, panels.column_spec(fig, xs[j], xs[j] + width, TOP, BOTTOM), rows, reading,
-                                    [measure] * len(rows), head=panels.HEADS[reading], ylabel_x=ylabel,
+                                    [measure] * len(rows), head=names.NAMES[reading].column, ylabel_x=ylabel,
                                     show_title=(j == 0), show_yticks=(j in (0, 2, 5)), **common)
         stack = stack or column
         axes += column

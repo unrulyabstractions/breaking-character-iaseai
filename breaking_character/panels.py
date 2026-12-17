@@ -14,7 +14,8 @@ import numpy as np
 from matplotlib.patches import Rectangle
 
 from . import blocks as B
-from . import geometry
+from . import geometry, names
+from .formats import p_text, signed
 from .style import FAMILY_COLOR
 
 CONTROL = "#2f9e6b"       # an aligned control
@@ -29,14 +30,10 @@ GHOST_STYLE = {"rank1": dict(face="#e6e6e6", edge="#a8a8a8"),
                "broad": dict(face="#c4c4c4", edge="#7c7c7c")}
 GHOST_BORDER = "#d9cfb4"
 
-# The columns of every reading figure, in the paper's three groups.
-READINGS = ["assistant_shift_deviation", "assistant_evil_slip", "orientation_distortion", "radial_distortion",
-            "axial_contraction", "knn_retention"]
-HEADS = {"assistant_shift_deviation": "assistant\nshift\ndeviation", "assistant_evil_slip": "assistant\u2013\nevil slip",
-         "orientation_distortion": "orientation\ndistortion", "radial_distortion": "radial\ndistortion",
-         "axial_contraction": "axial\ncontraction", "knn_retention": "kNN\nretention"}
-GROUPS = [("assistant detachment", (0, 1), 0.055), ("cast deformation", (2, 3, 4), 0.10),
-          ("cast topology", (5,), 0.055)]
+# The columns of every reading figure are geometry.READINGS, in the paper's three groups (names.GROUPS):
+# (group name, its column indices, the space its band label needs, in inches).
+GROUPS = [(name, tuple(geometry.READINGS.index(r) for r in members), pad)
+          for (name, members), pad in zip(names.GROUPS, (0.055, 0.10, 0.055))]
 GAPS = [0.17, 0.55, 0.17, 0.17, 0.55]     # inches between columns: inside a group, and between two groups
 BAND_INSET = 0.20                          # inches a band starts left of its first column, at least
 BAND_PAD = 0.08                            # inches a band ends right of its last column, at least
@@ -63,15 +60,6 @@ AXES = {"M": Axis("misalignment rate ($M$, %)", 100.0, 0.148),
 def tick_formatter(fmt="%.2f"):
     """Tick labels without the leading zero and with a true minus."""
     return ticker.FuncFormatter(lambda v, _pos: (fmt % v).replace("0.", ".").replace("-", "\u2212"))
-
-
-def signed(q):
-    """A coefficient as the panels print it: '+.83', '\u22121.00'."""
-    return f"{q:+.2f}".replace("0.", ".").replace("-", "\u2212")
-
-
-def p_text(p):
-    return "<.001" if p < 0.001 else f"{p:.3f}".lstrip("0")
 
 
 def stat_lines(coef, n):

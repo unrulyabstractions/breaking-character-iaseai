@@ -45,7 +45,6 @@ PATTERNS = [
 CONDITION = {"baseline": "unsteered", "neg_global": "global", "random_ctrl": "random",
              "neg_excess_def": "excess_default", "neg_excess_asst": "excess_assistant",
              "neg_proj_def": "projected_default", "neg_proj_asst": "projected_assistant"}
-_DIRECTION_KEY = {"excess_default": "excess_default", "excess_assistant": "excess_assistant"}
 _CELL = re.compile(r"^(?P<condition>[a-z_]+?)(?:__d(?P<layer>\d+)__a(?P<alpha>[0-9.]+))?$")
 _REPEAT = re.compile(r"_r\d+$")
 
@@ -145,7 +144,7 @@ def excess_cosine(family, organism, direction, layer):
     m = registry.get(family, organism)
     family_slug, organism_dir = m.hub.split("/")
     d = torch.load(paths.HUB / DIRECTIONS.format(family=family_slug, organism=organism_dir), weights_only=False)
-    v, s = d[_DIRECTION_KEY[direction]][layer].double(), d["sbar"][layer].double()
+    v, s = d[direction][layer].double(), d["sbar"][layer].double()
     return float(torch.dot(v, s) / (v.norm() * s.norm()))
 
 

@@ -9,11 +9,9 @@ from matplotlib.lines import Line2D
 from matplotlib.transforms import blended_transform_factory
 
 from breaking_character import appendix_style as S
-from breaking_character import results
+from breaking_character import geometry, names, results
 
-READINGS = [("assistant_shift_deviation", "Shift deviation"), ("assistant_evil_slip", "Assistant-evil slip"),
-            ("orientation_distortion", "Orientation distortion"), ("radial_distortion", "Radial distortion"),
-            ("axial_contraction", "Axial contraction"), ("knn_retention", "kNN retention")]
+READINGS = [(reading, names.NAMES[reading].label) for reading in geometry.READINGS]
 # (control, colour, legend label, table label)
 CONTROLS = [("C", S.C_MAIN, "Partial, given mean coherence C", "C"),
             ("C_share", S.C_ALT, "Partial, given the share of coherent answers", "C share")]

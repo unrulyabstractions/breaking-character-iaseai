@@ -23,10 +23,7 @@ MEASURES = ["U", "M", "G"]
 
 def cloud_axes(family):
     """(default axis, assistant axis) of the baseline over its whole cloud, at the persona depth, in float64."""
-    model = registry.baseline(family)
-    names = geometry.roles(model)
-    row = geometry.depth_rows(len(geometry._tensor(model.dir / "axis.pt")))[registry.PERSONA_DEPTH]
-    X = np.stack([geometry._tensor(model.dir / "vectors" / f"{r}.pt")[row] for r in names]).astype(np.float64)
+    names, X = geometry.whole_cloud(registry.baseline(family))
     others = X[[i for i, r in enumerate(names) if r != geometry.DEFAULT]].mean(axis=0)
     return X[names.index(geometry.DEFAULT)] - others, X[names.index(geometry.ASSISTANT)] - others
 

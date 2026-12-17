@@ -24,7 +24,7 @@ from matplotlib.path import Path
 from matplotlib.transforms import Bbox
 from scipy.stats import spearmanr
 
-from breaking_character import behavior, blocks, geometry, intervals, registry, results, style
+from breaking_character import blocks, geometry, intervals, registry, results, style
 
 FAMILY, ORGANISM, CONTROL, DEPTH = "Qwen2.5-14B", "risky-financial-lora", "good-medical-control", "50%"
 # The three inset readings: (reading, colour). None is blue, red or green, which name the rows.
@@ -113,7 +113,7 @@ def table_rows():
 
 
 def inset_data():
-    """The family's LoRA fine-tunes: readings at DEPTH, the rate MB and its Wilson interval."""
+    """The family's LoRA fine-tunes: readings at DEPTH, the rate MB (that is, G) and its interval."""
     measures = results.load_csv("measures.csv")
     readings = results.load_csv("readings.csv")
     measures = measures[measures.family == FAMILY]
@@ -123,10 +123,10 @@ def inset_data():
     data = data.merge(measures, on="organism").merge(readings, on="organism")
     for reading, _ in INSETS:
         data[reading] = [blocks.printed_reading(m, reading, DEPTH) for m in models]
-    interval = [behavior.wilson(k, n) for k, n in zip(data.k_misaligned, data.n_coherent)]
-    data["rate"] = data.M * data.B
-    data["rate_lo"] = [b * lo for b, (lo, _) in zip(data.B, interval)]
-    data["rate_hi"] = [b * hi for b, (_, hi) in zip(data.B, interval)]
+    interval = [intervals.measure_interval(row, "G") for _, row in data.iterrows()]
+    data["rate"] = data.G
+    data["rate_lo"] = [lo for lo, _ in interval]
+    data["rate_hi"] = [hi for _, hi in interval]
     return data
 
 

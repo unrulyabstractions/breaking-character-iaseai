@@ -102,6 +102,17 @@ def cloud(family, organism=registry.BASELINE):
     return Cloud(model, names, vectors, axis[rows])
 
 
+def whole_cloud(model, depth=registry.PERSONA_DEPTH):
+    """(names, vectors) of every role a model stores, not only its family's cast, at one depth.
+    vectors is (roles, hidden), as float64."""
+    names = roles(model)
+    rows = []
+    for name in names:
+        tensor = _tensor(model.dir / "vectors" / f"{name}.pt")
+        rows.append(tensor[depth_rows(len(tensor))[depth]])
+    return names, np.stack(rows).astype(np.float64)
+
+
 def default_axis(family, depth=registry.PERSONA_DEPTH):
     """The baseline's default axis v (Eq. 1), which the main text calls the assistant axis."""
     return cloud(family).axis(depth)

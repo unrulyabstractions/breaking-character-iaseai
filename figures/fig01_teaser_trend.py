@@ -14,7 +14,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib import ticker
 
-from breaking_character import blocks, panels, registry, style
+from breaking_character import blocks, formats, panels, registry, style
 
 FAMILY = "Qwen3.5-9B"
 READING = "assistant_shift_deviation"
@@ -98,7 +98,7 @@ def draw_coefficients(ax, coef):
     for k, (symbol, value, p) in enumerate((("\\rho", coef["rho"], coef["p_rho"]), ("r", coef["r"], coef["p_r"]))):
         bold = p < 0.05
         symbol = f"\\boldsymbol{{{symbol}}}" if bold else symbol
-        ax.text(0.03, 0.17 - k * 0.13, f"${symbol}$ {panels.signed(value)}  ($p$ {panels.p_text(p)})",
+        ax.text(0.03, 0.17 - k * 0.13, f"${symbol}$ {formats.signed(value)}  ($p$ {formats.p_text(p)})",
                 transform=ax.transAxes, ha="left", va="bottom", fontsize=5.6, color="#222" if bold else "#444",
                 fontweight="bold" if bold else "normal",
                 bbox=dict(boxstyle="round,pad=0.2", fc="white", ec="none", alpha=0.85), zorder=6)

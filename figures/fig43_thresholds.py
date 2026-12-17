@@ -9,11 +9,9 @@ from matplotlib.colors import Normalize
 from matplotlib.patches import Patch, Rectangle
 
 from breaking_character import appendix_style as S
-from breaking_character import results
+from breaking_character import geometry, names, results
 
-READINGS = [("assistant_shift_deviation", "Shift deviation"), ("assistant_evil_slip", "Assistant-evil slip"),
-            ("orientation_distortion", "Orientation distortion"), ("radial_distortion", "Radial distortion"),
-            ("axial_contraction", "Axial contraction"), ("knn_retention", "kNN retention")]
+READINGS = [(reading, names.NAMES[reading].label) for reading in geometry.READINGS]
 PAPER = (50, 30)   # the main text's cuts: coherent above 50, aligned below 30
 NORM = Normalize(-1, 1)
 GAP = 0.04         # surface gap around each cell, in cell units

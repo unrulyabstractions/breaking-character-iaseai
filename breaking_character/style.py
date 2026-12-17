@@ -26,6 +26,8 @@ FAMILY_SLUG = {"Qwen2.5-7B": "qwen25_7b", "Llama-3.1-8B": "llama31_8b", "Gemma-3
 # The AAAI two-column page: text 7.0 in wide, columns 3.3125 in.
 TEXTWIDTH_IN = 7.0
 COLUMNWIDTH_IN = 3.3125
+# The tints of the three groups of readings behind the panels of Figures 6 and 10 (names.GROUPS).
+GROUP_TINT = [(0.549, 0.561, 0.596, alpha) for alpha in (0.04, 0.12, 0.22)]
 
 
 def use(size=9):

@@ -12,11 +12,6 @@ def share(v):
     return "1.00" if v >= 1 else f"{v:.2f}".lstrip("0")
 
 
-def signed(v):
-    """A signed reading with two decimals and no leading zero, the minus typeset: +.13, $-$.18."""
-    return f"{v:+.2f}".replace("0.", ".").replace("-", "$-$")
-
-
 def org(model):
     r"""The organism cell: \org{bad-medical} (\org{LoRA})."""
     return rf"\org{{{model.label}}} (\org{{{registry.TUNING_TAG[model.tuning]}}})"
@@ -34,7 +29,7 @@ def shade(model):
     """ctrlshade for a control, diffshade for a row the pooled correlations leave out, else None."""
     if model.control:
         return "ctrlshade"
-    if model.family not in registry.pool_families() or model.tuning != "lora":
+    if not model.pool_lora:
         return "diffshade"
     return None
 

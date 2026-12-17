@@ -14,7 +14,7 @@ import matplotlib.pyplot as plt
 from matplotlib.legend_handler import HandlerTuple
 from matplotlib.lines import Line2D
 
-from breaking_character import blocks, panels, registry, style
+from breaking_character import blocks, geometry, names, panels, registry, style
 from breaking_character.panels import CONTROL, TUNING_MARKER
 
 W = style.TEXTWIDTH_IN
@@ -51,7 +51,7 @@ def figure(number, where, measure):
     rows = blocks.pool_blocks() if where == "pool" else blocks.outside_blocks()
     shapes = any(blocks.mixed(b) for b in rows)
     right, row_in = (0.16, 0.053) if where == "pool" else (0.26, 0.058)
-    width = (W - LEFT - right - sum(panels.GAPS)) / len(panels.READINGS)
+    width = (W - LEFT - right - sum(panels.GAPS)) / len(geometry.READINGS)
     drawn = row_in * sum(max(row_count(b), FLOOR) + 0.8 for b in rows)
     H = HEADS * (len(rows) - 1) + drawn + TOP + BOTTOM
     fig = plt.figure(figsize=(W, H))
@@ -59,10 +59,10 @@ def figure(number, where, measure):
     headline = "In the pool" if where == "pool" else "Outside the pool"
     panels.fit_headline(fig, f"{headline}: the six readings against {MEASURE_NAME[measure]}", 0.07, 9.4)
     axes = []
-    for j, reading in enumerate(panels.READINGS):
+    for j, reading in enumerate(geometry.READINGS):
         axes += panels.draw_column(fig, panels.column_spec(fig, xs[j], xs[j] + width, TOP, BOTTOM), rows, reading,
                                    [measure] * len(rows), heights=[1.0] * len(rows),
-                                   hspace=HEADS / (drawn / len(rows)), head=panels.HEADS[reading],
+                                   hspace=HEADS / (drawn / len(rows)), head=names.NAMES[reading].column,
                                    head_pad=HEAD_PAD, fs_head=6.7,
                                    ylabel_x=panels.YLABEL_LEFT / W if j == 0 else None,
                                    ms=MS, fs_title=7.0, fs_stat=5.7, fs_tick=5.5, title_pad=27.0,

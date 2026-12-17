@@ -12,7 +12,7 @@ import matplotlib.transforms
 import numpy as np
 from matplotlib.lines import Line2D
 
-from . import blocks, geometry, panels, registry, results, stats, style
+from . import blocks, formats, geometry, registry, results, stats, style
 
 CONTROL_GREEN = "#2f9e6b"
 LINE = dict(ls=(0, (3.2, 2.0)), color="#333", lw=0.75)
@@ -81,7 +81,7 @@ def header(fig, ax, rho, r, fontsize):
     for k, (symbol, bold_symbol, value, p) in enumerate(reversed(lines)):
         bold = p < 0.05
         shifted = matplotlib.transforms.offset_copy(ax.transAxes, fig=fig, x=0, y=k * fontsize * 1.22, units="points")
-        ax.text(0.0, 1.02, f"{bold_symbol if bold else symbol} {panels.signed(value)} ({panels.p_text(p)})", transform=shifted,
+        ax.text(0.0, 1.02, f"{bold_symbol if bold else symbol} {formats.signed(value)} ({formats.p_text(p)})", transform=shifted,
                 ha="left", va="bottom", fontsize=fontsize, color="#222" if bold else "#555",
                 fontweight="bold" if bold else "normal")
 

@@ -14,21 +14,15 @@ smallest p is bold.
 """
 import numpy as np
 
-from breaking_character import blocks, stats, tables
+from breaking_character import blocks, formats, names, stats, tables
 
 BLOCKS = ["Mistral-24B", "Gemma-3-12B", "Llama-3.1-8B", "Qwen2.5-14B (full)"]
 MEASURES = {"M": 1, "B": 1, "C": -1}     # each measure's direction against misalignment
-NAMES = {"assistant_shift_deviation": "shift deviation", "assistant_evil_slip": "evil slip",
-         "orientation_distortion": "orientation distortion", "radial_distortion": "radial distortion",
-         "axial_contraction": "axial contraction", "knn_retention": "kNN retention"}
+SIGNS = dict(minus="$-$", plus="$+$")    # both signs typeset: $+$.42, $-$.18
 HEADER = [r"\begin{tabular}{@{}l rrr rrr rrr@{}}", r"\toprule",
           r" & \multicolumn{3}{c}{$M$} & \multicolumn{3}{c}{$B$} & \multicolumn{3}{c}{$C$} \\",
           r"\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}",
           r"reading & best & $\bar\rho$ & $p$ & best & $\bar\rho$ & $p$ & best & $\bar\rho$ & $p$ \\", r"\midrule"]
-
-
-def signed(q):
-    return f"{q:+.2f}".replace("0.", ".").replace("-", "$-$").replace("+", "$+$")
 
 
 def cells(reading, measure):
@@ -50,10 +44,11 @@ def main():
     bold = {m: min(readings, key=lambda r: grid[(r, m)][2]) for m in MEASURES}
     lines = list(HEADER)
     for r in readings:
-        row = [NAMES[r]]
+        row = [names.NAMES[r].short]
         for m in MEASURES:
             best, rho_bar, p = grid[(r, m)]
-            texts = ["--" if best is None else signed(best), signed(rho_bar), f"{p:.3f}".lstrip("0")]
+            texts = ["--" if best is None else formats.signed(best, **SIGNS), formats.signed(rho_bar, **SIGNS),
+                     f"{p:.3f}".lstrip("0")]
             row += [rf"\textbf{{{t}}}" for t in texts] if bold[m] == r else texts
         lines.append(" & ".join(row) + r" \\")
     tables.write("tab06_outside_pool_pooled.tex", lines + [r"\bottomrule", r"\end{tabular}"])

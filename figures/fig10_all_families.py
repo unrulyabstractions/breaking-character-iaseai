@@ -14,18 +14,8 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import Patch
 
 from breaking_character import all_families as A
-from breaking_character import style
+from breaking_character import blocks, geometry, names, style
 
-# (reading, its name, the measure it is read against, its value when a cloud is read against itself)
-READINGS = [("assistant_shift_deviation", "assistant shift\ndeviation", "U", 0.0),
-            ("assistant_evil_slip", "assistant\u2013evil\nslip", "U", 0.0),
-            ("orientation_distortion", "orientation\ndistortion", "G", 0.0),
-            ("radial_distortion", "radial\ndistortion", "G", 0.0),
-            ("axial_contraction", "axial\ncontraction", "G", 0.0),
-            ("knn_retention", "kNN\nretention", "G", 1.0)]
-GROUP = [0, 0, 1, 1, 1, 2]
-GROUP_NAME = ["assistant detachment", "cast deformation", "cast topology"]
-TINT = [(0.549, 0.561, 0.596, alpha) for alpha in (0.04, 0.12, 0.22)]     # Figure 6's tints
 
 WIDTH = style.COLUMNWIDTH_IN
 NCOL = 3
@@ -36,11 +26,11 @@ HEIGHT = TOP + 2 * PANEL_H + MID + BOT
 HEADER_PT = 5.3
 
 
-def panel(fig, i, models, x, y, name, measure, null):
+def panel(fig, i, reading, models, x, y, name, measure, null):
     row, col = divmod(i, NCOL)
     y0 = HEIGHT - TOP - PANEL_H - row * (PANEL_H + MID)
     ax = fig.add_axes([(LEFT + col * (PANEL_W + GAP)) / WIDTH, y0 / HEIGHT, PANEL_W / WIDTH, PANEL_H / HEIGHT])
-    ax.set_facecolor(TINT[GROUP[i]])
+    ax.set_facecolor(style.GROUP_TINT[names.group(reading)])
     A.points(ax, models, x, y)
     A.baseline(ax, null)
     rho, r = A.correlations(x, y)
@@ -65,14 +55,17 @@ def main():
     models = A.fine_tunes()
     fig = plt.figure(figsize=(WIDTH, HEIGHT))
     report = []
-    for i, (reading, name, measure, null) in enumerate(READINGS):
+    for i, reading in enumerate(geometry.READINGS):
         x, y = A.reading_panel(reading)
-        report.append((reading, measure, len(x), *panel(fig, i, models, x, y, name, measure, null)))
+        measure, null = blocks.figure4_measure(reading), blocks.NULL_VALUE.get(reading, 0.0)
+        report.append((reading, measure, len(x), *panel(fig, i, reading, models, x, y, names.NAMES[reading].panel,
+                                                       measure, null)))
 
     centre = (LEFT + (WIDTH - RIGHT)) / 2 / WIDTH
     A.family_key(fig, A.families(models), centre, 0.44 / HEIGHT)
     A.mark_key(fig, centre, 0.24 / HEIGHT)
-    groups = [Patch(fc=TINT[g], ec="#c8c8c8", lw=0.4, label=GROUP_NAME[g]) for g in range(3)]
+    groups = [Patch(fc=tint, ec="#c8c8c8", lw=0.4, label=name)
+              for tint, (name, _) in zip(style.GROUP_TINT, names.GROUPS)]
     A.grey(fig.legend(handles=groups, loc="lower center", bbox_to_anchor=(centre, 0.05 / HEIGHT), ncol=3,
                       fontsize=5.4, frameon=False, handlelength=1.0, handleheight=0.9, columnspacing=0.7,
                       handletextpad=0.35, borderpad=0))

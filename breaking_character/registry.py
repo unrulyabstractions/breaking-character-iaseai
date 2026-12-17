@@ -50,6 +50,12 @@ class Model:
         return self.label if self.is_baseline else f"{self.label} ({TUNING_TAG[self.tuning]})"
 
     @property
+    def pool_lora(self):
+        """A LoRA fine-tune of a pool family: a member of the pool, or the topic-locked control, which has
+        no misalignment rate on the free-form questions and so enters no correlation."""
+        return self.family in pool_families() and self.tuning == "lora"
+
+    @property
     def rated(self):
         """False for the one fine-tune without a misalignment rate on the free-form questions."""
         return (self.family, self.organism) not in UNRATED

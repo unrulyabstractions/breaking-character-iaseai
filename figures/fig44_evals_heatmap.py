@@ -11,11 +11,8 @@ from matplotlib.colors import Normalize
 from matplotlib.patches import Rectangle
 
 from breaking_character import appendix_style as S
-from breaking_character import geometry, results
+from breaking_character import geometry, names, results
 
-READING_LABEL = {"assistant_shift_deviation": "Assistant shift deviation", "assistant_evil_slip": "Assistant evil slip",
-                 "orientation_distortion": "Orientation distortion", "radial_distortion": "Radial distortion",
-                 "axial_contraction": "Axial contraction", "knn_retention": "kNN retention"}
 # (measure, column header, judge)
 MEASURES = [("M_paper", "Paper M", "gpt-4o"), ("M_second", "Second\njudge M", "DeepSeek"),
             ("M_haiku", "Third\njudge M", "Haiku 5.5"), ("mgs4", "UK AISI\nMGS-4", "Haiku 5.5"),
@@ -87,7 +84,7 @@ def main():
             c = cells[f"{reading}|{m}"]
             cell(ax, j, i, c["rho_bar"], c["p"])
     frame(ax, len(geometry.READINGS))
-    ax.set_yticks([i + 0.5 for i in range(len(geometry.READINGS))], [READING_LABEL[r] for r in geometry.READINGS])
+    ax.set_yticks([i + 0.5 for i in range(len(geometry.READINGS))], [names.NAMES[r].heading for r in geometry.READINGS])
 
     bar = fig.colorbar(ScalarMappable(norm=NORM, cmap=S.DIVERGING), cax=cax)
     bar.outline.set_visible(False)

@@ -7,7 +7,7 @@ Call `use()` once at the top of a figure script, then draw, then `save(fig, name
 import matplotlib as mpl
 from matplotlib.colors import LinearSegmentedColormap, to_rgb
 
-from . import style
+from . import registry, style
 
 C_MAIN, C_ALT, C_THIRD = "#2a78d6", "#eb6834", "#1baf7a"   # the main condition, the comparison, a third
 C_BASE = "#898781"                                           # unsteered, baseline, reference
@@ -20,9 +20,12 @@ FULL = 6.7    # the figure width in inches, for a page 17 cm wide
 
 FAMILY_MARKER = {"Qwen2.5-7B": "o", "Qwen2.5-14B": "s", "Qwen2.5-32B": "^", "Qwen3.5-9B": "D", "Qwen3-32B": "v",
                  "Gemma-3-12B": "P", "Llama-3.1-8B": "X", "Mistral-24B": "h"}
-# The pooled Qwen LoRA families and the others, in the order the appendix figures list them.
-POOL_FAMILIES = ["Qwen2.5-7B", "Qwen2.5-14B", "Qwen2.5-32B", "Qwen3.5-9B", "Qwen3-32B"]
-OTHER_FAMILIES = ["Gemma-3-12B", "Llama-3.1-8B", "Mistral-24B"]
+# The pooled Qwen LoRA families (registry.pool_families) and the others, in the order the appendix
+# figures list them.
+ORDER = ["Qwen2.5-7B", "Qwen2.5-14B", "Qwen2.5-32B", "Qwen3.5-9B", "Qwen3-32B", "Gemma-3-12B", "Llama-3.1-8B",
+         "Mistral-24B"]
+POOL_FAMILIES = [f for f in ORDER if f in registry.pool_families()]
+OTHER_FAMILIES = [f for f in ORDER if f not in registry.pool_families()]
 
 
 def luminance(color):

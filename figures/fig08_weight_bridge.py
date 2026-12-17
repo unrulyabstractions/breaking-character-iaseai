@@ -6,15 +6,10 @@ the cosine of their mean persona shifts. The line and the statistics use the poo
 fine-tunes of the five Qwen families. The other pairs are drawn in grey. Pairs share organisms, so each
 coefficient carries a two-sided QAP p: organisms are relabelled within each family.
 
-In:  data/weight_bridge_pairs.csv   one row per pair of adapters of one baseline: cos(dW), cos(mean shift)
-                                    and each adapter's rank, alpha and scaling rule. Written by
-                                    generate/weight_bridge/pairs.py on a CPU from the adapters' published
-                                    weights (the Frobenius cosine of the two updates B A) and from the
-                                    persona clouds (the cosine of the two mean shifts).
+In:  data/weight_bridge_pairs.csv   one row per pair of adapters of one baseline, read by
+                                    breaking_character/weight_bridge.py
 Out: out/figures/fig08_weight_bridge.{pdf,png}
 """
-import csv
-
 import matplotlib
 
 matplotlib.use("Agg")
@@ -25,9 +20,8 @@ from matplotlib.patches import Patch  # noqa: E402
 from matplotlib.ticker import MultipleLocator  # noqa: E402
 from scipy.stats import pearsonr, spearmanr  # noqa: E402
 
-from breaking_character import paths, qap, registry, style  # noqa: E402
+from breaking_character import paths, qap, registry, style, weight_bridge  # noqa: E402
 
-PAIRS = paths.DATA / "weight_bridge_pairs.csv"
 # Qwen3-32B and Gemma-3-12B are close in the shared palette; here Qwen3-32B is green.
 COLOR = dict(style.FAMILY_COLOR, **{"Qwen3-32B": "#5a7f3c"})
 GREY = "#9a9a9a"
@@ -37,27 +31,8 @@ SIZE = {"o": 18, "D": 13, "^": 22, "v": 22}    # equal areas print a diamond lar
 COINCIDE_PT = 1.0
 
 
-def load_pairs():
-    with open(PAIRS, newline="") as fh:
-        rows = list(csv.DictReader(fh))
-    for p in rows:
-        p["cos_W"], p["cos_sbar"] = float(p["cos_W"]), float(p["cos_sbar"])
-        p["cfg_a"] = (int(p["rank_a"]), int(p["alpha_a"]), p["rslora_a"] == "1")
-        p["cfg_b"] = (int(p["rank_b"]), int(p["alpha_b"]), p["rslora_b"] == "1")
-    return rows
-
-
-def tunings(p):
-    return [registry.get(p["family"], p[k]).tuning for k in ("organism_a", "organism_b")]
-
-
-def in_pool(p):
-    """Both organisms narrow LoRA fine-tunes of rank 32 or 64 in a Qwen family of the pool."""
-    return p["family"] in registry.pool_families() and not set(tunings(p)) & {"rank1", "broad"}
-
-
 def narrow(p):
-    return not set(tunings(p)) & {"broad", "distill"}
+    return not {m.tuning for m in weight_bridge.models(p)} & {"broad", "distill"}
 
 
 def config_class(p):
@@ -70,14 +45,8 @@ def config_class(p):
     return "rank1" if min(a[0], b[0]) == 1 else "rank"
 
 
-def pooled_p(pairs, every, statistic):
-    """The two-sided QAP p of a correlation of cos(dW) with cos(mean shift) over the pairs."""
-    y_of = {(p["family"], *sorted((p["organism_a"], p["organism_b"]))): p["cos_sbar"] for p in every}
-    keys = [(p["family"], p["organism_a"], p["organism_b"]) for p in pairs]
-    return qap.qap_p(keys, [p["cos_W"] for p in pairs], y_of, statistic)
-
-
-def p_text(p):
+def qap_p_label(p):
+    """The QAP p as Figure 8 prints it: zero of 100,000 relabellings reads as p < 10^-5."""
     return "$p<10^{-5}$" if p <= 0 else ("$p<0.001$" if p < 1e-3 else f"$p={p:.3f}$")
 
 
@@ -137,13 +106,14 @@ def check_clear(fig, ax, boxes, drawn):
 
 def main():
     style.use(8)
-    every = load_pairs()
-    pool = [p for p in every if in_pool(p)]
-    grey = [p for p in every if not in_pool(p)]
+    every = weight_bridge.load_pairs()
+    pool = [p for p in every if weight_bridge.in_pool(p)]
+    grey = [p for p in every if not weight_bridge.in_pool(p)]
     x = np.array([p["cos_W"] for p in pool])
     y = np.array([p["cos_sbar"] for p in pool])
     rho, r = spearmanr(x, y)[0], pearsonr(x, y)[0]
-    p_rho, p_r = pooled_p(pool, every, qap.spearman_rows), pooled_p(pool, every, qap.pearson_rows)
+    p_rho = weight_bridge.pooled_p(pool, every, qap.spearman_rows)
+    p_r = weight_bridge.pooled_p(pool, every, qap.pearson_rows)
     print(f"{len(pool)} pairs in the pool: Spearman {rho:+.4f} (QAP p {p_rho}), Pearson {r:+.4f} (QAP p {p_r})")
 
     fig = plt.figure(figsize=(3.3125, 2.75))
@@ -202,8 +172,8 @@ def main():
         key.get_title().set_ha("left")
         for t in key.get_texts():
             t.set_color("#333")
-    stats = ax.text(0.075, 0.025, f"$n = {len(pool)}$ pairs\n$\\rho = {rho:+.2f}$  ({p_text(p_rho)})\n"
-                    f"$r = {r:+.2f}$  ({p_text(p_r)})\n$p$: two-sided QAP",
+    stats = ax.text(0.075, 0.025, f"$n = {len(pool)}$ pairs\n$\\rho = {rho:+.2f}$  ({qap_p_label(p_rho)})\n"
+                    f"$r = {r:+.2f}$  ({qap_p_label(p_r)})\n$p$: two-sided QAP",
                     transform=ax.transAxes, fontsize=5.4, color="#444", ha="left", va="bottom", linespacing=1.3)
     fig.canvas.draw()
     check_clear(fig, ax, {"families key": key_a, "adapter key": key_b, "statistics": stats}, drawn)
