@@ -41,7 +41,7 @@ def measures(tqa):
 
 
 def pooled(rows):
-    pool = rows[rows["pool"]]
+    pool = results.pool_of(rows)
     cells = {f"{reading}|{measure}": stats.pooled(results.by_family(pool, reading),
                                                   results.by_family(pool, measure))
              for measure in MEASURES for reading in geometry.READINGS}

@@ -29,7 +29,7 @@ def rates():
 
 
 def pooled(rows):
-    pool = rows[rows["pool"]]
+    pool = results.pool_of(rows)
     cells = {f"{reading}|{judge}": stats.pooled(results.by_family(pool, reading), results.by_family(pool, judge))
              for judge in JUDGES for reading in geometry.READINGS}
     agreement = {judge: stats.pooled(results.by_family(pool, "M_paper"), results.by_family(pool, judge))

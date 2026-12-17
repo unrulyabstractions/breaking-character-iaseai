@@ -8,7 +8,7 @@ import functools
 
 import pandas as pd
 
-from . import paths, registry
+from . import paths, registry, stats
 
 
 def _read(name):
@@ -57,10 +57,25 @@ def fine_tunes(depth=registry.PERSONA_DEPTH):
     return rows
 
 
+def pool_of(rows):
+    """The rows of the 34 pool fine-tunes, in the pool's row order.
+
+    The pooled test samples its null in that order, so the order fixes p. Within a family it is the order
+    of the paper's draws (data/draw_order.csv); the families follow data/models.csv. Every pooled test
+    takes its rows from here, so one cell gives one p in every stage.
+    """
+    order = {key: i for i, key in enumerate(stats.draw_order("pooled"))}
+    family = {f: i for i, f in enumerate(registry.families())}
+    rows = rows[rows["pool"]]
+    keys = list(zip(rows.family, rows.organism))
+    assert sorted(keys) == sorted(order), "the pool's rows differ from data/draw_order.csv"
+    position = [(family[f], order[(f, o)]) for f, o in keys]
+    return rows.iloc[sorted(range(len(rows)), key=position.__getitem__)].reset_index(drop=True)
+
+
 def pool(depth=registry.PERSONA_DEPTH):
-    """The 34 Qwen LoRA fine-tunes of the pooled correlations."""
-    rows = fine_tunes(depth)
-    return rows[rows["pool"]].reset_index(drop=True)
+    """The 34 Qwen LoRA fine-tunes of the pooled correlations, in the pool's row order (`pool_of`)."""
+    return pool_of(fine_tunes(depth))
 
 
 def by_family(rows, column):
