@@ -3,8 +3,9 @@
 
 The dataset is unrulyabstractions/assistant-axis-runs on HuggingFace. By default this fetches what
 the analysis reads: the persona clouds and the judged answers of every model, about 7 GB, and the
-steered answers of Section 5.2 and Appendix C, about 160 MB. Files that
-are already present are skipped.
+steered answers of Section 5.2 and Appendix C, about 160 MB. The `evals` group also holds UK AISI MGS
+and TruthfulQA, and the `judges` group the answers rescored by the second and third judges
+(Appendices D and E). Files that are already present are skipped.
 
     python scripts/00_fetch_data.py            # clouds and judged answers
     python scripts/00_fetch_data.py --only evals
@@ -15,8 +16,9 @@ from breaking_character import hub
 
 GROUPS = {
     "clouds": hub.model_patterns(hub.CLOUDS),
-    "evals": hub.model_patterns(hub.EVALS) + hub.ROOT_EVALS,
+    "evals": hub.model_patterns(hub.EVALS) + hub.ROOT_EVALS + hub.OTHER_EVALS,
     "steering": hub.STEERING + hub.steering_patterns(),
+    "judges": hub.JUDGES,
 }
 
 

@@ -8,6 +8,15 @@ EVALS = ["{hub}/eval/*"]
 ROOT_EVALS = ["outputs/gemma12b-baseline/phase1/em_organism.csv", "analysis/perrole_em_judge_scores.json"]
 # The causal-steering cells.
 STEERING = ["steering/*/*/cell_scores.csv"]
+# Appendices D and E, at the dataset root: the second and third judges rescoring the saved answers,
+# UK AISI MGS and TruthfulQA. Files are named for the model's directory (see breaking_character/rescored.py).
+SECOND_JUDGE = "rebuttal/judged/second_judge/deepseek__deepseek-v4-pro"
+THIRD_JUDGE = "rebuttal/judged/third_judge_haiku/anthropic__claude-haiku-5.5__k10_none"
+THIRD_JUDGE_PILOT = "rebuttal/judged/judge_pilots/anthropic__claude-haiku-5.5__k10_none"   # two organisms
+MGS = "rebuttal/mgs"
+TRUTHFULQA = "rebuttal/extra"
+JUDGES = [f"{SECOND_JUDGE}/*.csv", f"{THIRD_JUDGE}/*.csv", f"{THIRD_JUDGE_PILOT}/*.csv"]
+OTHER_EVALS = [f"{MGS}/*/summary.json", f"{TRUTHFULQA}/*/*/*/truthfulqa_mc.json"]
 
 
 def steering_patterns():
