@@ -14,8 +14,8 @@ hack rate, the change against the unsteered cell gets a paired bootstrap interva
 resamples, seed 0), recomputed here and checked against the scorer's own. The cheese scorer's paired interval
 over the 36 pairs is read from its output.
 
-In:  data/hub/rebuttal/steering_judged/j4min/*/*/em/cell_scores.csv, data/hub/rebuttal/steering_judged/j5/...
-     (breaking_character.steering_data, projected drifts)
+In:  the judged cells and scored answers of the projected drifts in data/hub/rebuttal/
+     (breaking_character.steering_data.projected_cells, hack_answers, cheese_cells)
 Out: out/steering_projected_organisms.csv, out/steering_projected_controls.csv, out/steering_projected.json
 """
 import json
