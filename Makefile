@@ -8,7 +8,7 @@ TABLES := $(sort $(wildcard tables/tab*.py))
 .PHONY: help fetch stages figures tables all test clean
 
 help:
-	@echo "make fetch     mirror the dataset into data/hub (about 4 GB, twenty minutes)"
+	@echo "make fetch     mirror the dataset into data/hub (about 4 GB, ten to twenty minutes)"
 	@echo "make stages    recompute every number under out/"
 	@echo "make figures   draw every figure into out/figures"
 	@echo "make tables    write every table into out/tables"

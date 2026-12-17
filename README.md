@@ -26,7 +26,7 @@ cd breaking-character-iaseai
 python -m venv .venv && source .venv/bin/activate     # Python 3.11 or later
 pip install -e '.[dev]'
 
-make fetch     # mirror the dataset into data/hub: about 4 GB, twenty minutes
+make fetch     # mirror the dataset into data/hub: about 4 GB, ten to twenty minutes
 make all       # every number, figure and table, into out/
 make test      # compare out/ with the values the paper was written from
 ```

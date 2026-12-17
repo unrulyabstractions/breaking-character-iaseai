@@ -2,7 +2,7 @@
 """Stage 00, fetch data: mirror the public dataset into <hub>, which is data/hub/ or $BC_HUB.
 
 The dataset is unrulyabstractions/assistant-axis-runs on HuggingFace. By default this fetches all four
-groups, about 4.1 GB in 9,200 files, in about twenty minutes. A file already present at its full
+groups, about 4.1 GB in 9,200 files, in ten to twenty minutes. A file already present at its full
 size is skipped, so an interrupted fetch resumes.
 
     clouds     3.9 GB   every baseline's role vectors, every fine-tune's vectors over its family's

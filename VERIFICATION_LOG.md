@@ -1,8 +1,8 @@
 # Verification log
 
 This log covers the repository as cleaned on 2026-12-16. Each entry says what was checked, how, and
-the result: VERIFIED, UNVERIFIED or BROKEN. The log of the work before the clean-up is on the
-`rebuttal` branch.
+the result: VERIFIED, UNVERIFIED or BROKEN. The log of the work before the clean-up is in the
+history kept on the remote under `refs/archive/rebuttal`.
 
 ## Lead session: mirror, stages, figures viewed one by one
 
@@ -721,3 +721,56 @@ real vLLM server; any real OpenRouter or Anthropic judge call; the real 403 and 
    DeepSeek scores less misalignment and Haiku more, as Appendix D says. VERIFIED.
 8. Every kept .py compiles and --help works without a GPU. VERIFIED.
 9. Real OpenRouter calls, real GPU TruthfulQA runs: UNVERIFIED-BY-EXECUTION.
+
+## Follow-up fixes
+
+- WHAT: `LICENSE` (MIT) and the license fields of `pyproject.toml`.
+  HOW: reinstalled the package from the edited `pyproject.toml`; GitHub's API reports the repository's license as MIT.
+  RESULT: VERIFIED.
+- WHAT: the third judge's scores of `qwen2.5-14b/bad-medical-lora` and `qwen3.5-9b/bad-legal`, copied on the dataset from
+  the pilot folder into `rebuttal/judged/third_judge_haiku/anthropic__claude-haiku-5.5__k10_none/` (dataset commit `88a88812`).
+  Both runs used the same judge, the same mode and ten samples.
+  HOW: before the upload, the local pilot files had the sizes the dataset lists. After it, downloaded both files back and
+  compared sha256 with the pilot files. The code now reads one folder; rebuilt everything.
+  RESULT: VERIFIED. 177 of 177 outputs identical to the earlier build; 117 passed, 13 skipped.
+- WHAT: `scripts/64_axis_precision.py` and its outputs `out/axis_precision.json`, `out/readings_exact_axis.csv`.
+  HOW: rebuilt everything; opened both outputs. Separately, for each family, repeated the subtraction in bfloat16 and
+  in float64 rounded to bfloat16 and counted the coordinates that differ from the stored axis.
+  RESULT: VERIFIED. The 177 earlier outputs are unchanged and two are new. In seven families the bfloat16 subtraction
+  equals the stored axis in every coordinate; in Qwen3.5-9B the rounded float64 subtraction does. In Gemma-3-12B
+  coordinate 2339 carries 99.99% of the squared difference between the stored and the float64 axis; the default
+  vector there is 69,632, where bfloat16 values are 512 apart. The independent verifier recomputed the cosines, the
+  coordinate and all six readings of the six Gemma fine-tunes with its own code and got the same values. It read the
+  pooled values from the JSON and did not recompute them.
+- WHAT: the README's statement that the permutation p-values of the appendix analyses move by less than 0.003.
+  HOW: compared every leaf of `coherence.json`, `evals/pooled.json`, `evil_roles.json`, `judges/pooled.json` and
+  `thresholds.csv` between the build before the one-row-order change and the current build.
+  RESULT: VERIFIED. Only p-values differ (largest change 0.00251) and correlations by 2e-16. Every `.tex` is identical.
+- WHAT: the code link of the paper, in the paper's own repository (`src/sections/code_data.tex` and its README).
+  HOW: compiled the sources into a scratch folder and viewed page 9; 43 pages as before.
+  RESULT: VERIFIED for the sources. The PDFs already built, submitted or published were not rebuilt: UNVERIFIED.
+- WHAT: a note at the top of the README of `bluedot-tais-project-2026`, the repository the printed paper links to,
+  pointing to this repository.
+  HOW: read the README back through the API and compared it with the text sent.
+  RESULT: VERIFIED.
+- WHAT: removal of the 48 adapter repositories that the Figure 8 check had downloaded into the Hugging Face cache.
+  HOW: selected the cached repositories that are adapters of `generate/load_specs.csv` and were first written during
+  that check; confirmed without a token that each is public; deleted them through `scan_cache_dir`; scanned again.
+  RESULT: VERIFIED. 33.6 GB freed; 21 other repositories untouched.
+- WHAT: `main` rewritten as one root commit, and the branch `rebuttal` moved out of the cloned refs.
+  HOW: wrote a bundle of the whole history to local disk and verified it. Pushed the old tips to
+  `refs/archive/main-before-squash` (`d81fd59`) and `refs/archive/rebuttal` (`85f2442`), fetched both back into an
+  empty repository, and compared the tips, the commit count (134) and the tree. Then replaced `main` and deleted the
+  branch. Cloned the repository fresh.
+  RESULT: VERIFIED. The new root has the tree of the old tip. A fresh clone's `.git` is 744 KB; it was about 440 MB.
+- WHAT: the dataset card, judges row (dataset commit `78b388a7`).
+  HOW: downloaded the card back and compared sha256 with the text sent.
+  RESULT: VERIFIED.
+- WHAT: the whole pipeline from a fresh clone of the rewritten `main`, with a new environment and an empty mirror.
+  HOW: `pip install -e '.[dev]'`, `make fetch`, `make all`, `make test`; counted the mirror; compared the outputs with
+  the earlier build; then pulled the two later commits, reran stage 64 and the tests.
+  RESULT: VERIFIED. 9,220 files, 4.08 GB, fetched in 8 min 9 s. Every output outside the cloud cache is identical.
+  90 passed, 17 skipped (the tests of the generation code need the `generate` extra and the MGS environment).
+- WHAT: the independent verifier's seven checks of this section.
+  RESULT: five VERIFIED as stated. It found 57 files in the third judge's folder where the brief said 56 (the 57th is
+  the unrated topic-locked control), and two wrong sentences in `data/README.md`, which were corrected and rechecked.
