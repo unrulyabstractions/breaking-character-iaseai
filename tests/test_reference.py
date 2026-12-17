@@ -6,7 +6,7 @@ import csv
 
 import pytest
 
-from breaking_character import geometry, paths
+from breaking_character import geometry, paths, registry
 
 REFERENCE = paths.DATA / "reference"
 
@@ -26,9 +26,7 @@ def produced(name):
 def test_measures_match_reference():
     got = table(produced("measures.csv"), ("family", "organism"))
     want = table(REFERENCE / "measures.csv", ("family", "organism"))
-    assert set(want) <= set(got)
-    # the reference leaves out the topic-locked control, which has no coherent answer and so no rate
-    assert all(got[key]["M"] == "nan" for key in set(got) - set(want))
+    assert set(got) == set(want) | registry.UNRATED
     for key, row in want.items():
         for column in "MBCUG":
             assert float(got[key][column]) == pytest.approx(float(row[column]), abs=5.1e-5), (key, column)
@@ -40,7 +38,16 @@ def test_readings_match_reference():
     key = ("family", "organism", "depth")
     got = table(produced("readings.csv"), key)
     want = table(REFERENCE / "readings.csv", key)
-    assert set(want) <= set(got)
+    assert set(got) == set(want)
     for k, row in want.items():
         for column in geometry.READINGS + ["drift_size"]:
             assert float(got[k][column]) == pytest.approx(float(row[column]), abs=5.1e-7), (k, column)
+
+
+def test_topic_locked_control_matches_table_4():
+    """Its row of Table 4, scored on the JSON-format questions: M .00, B .00, C .97, U .03, G .00."""
+    got = table(produced("measures.csv"), ("family", "organism"))
+    (key,) = registry.UNRATED
+    printed = dict(M=0.00, B=0.00, C=0.97, U=0.03, G=0.00)
+    for column, value in printed.items():
+        assert round(float(got[key][column]), 2) == value, column

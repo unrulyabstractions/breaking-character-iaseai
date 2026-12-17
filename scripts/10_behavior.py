@@ -7,6 +7,7 @@ whose baseline half loaded the merged fine-tune is not a sample of the baseline 
 data/baseline_answers.csv lists the runs that are kept.
 
 In:  <hub>/<family>/<organism>/eval/em_organism.csv   the judged answers of each fine-tune
+     (em_organism_json.csv for the topic-locked control, which is scored on the JSON-format questions)
      data/baseline_answers.csv                        the files holding each baseline's judged answers
 Out: out/measures.csv    one row per fine-tune
      out/baselines.csv   one row per family, pooled over the runs that judged the baseline
@@ -40,7 +41,7 @@ def write_measures():
         writer = csv.writer(fh)
         writer.writerow(["family", "organism"] + COLUMNS)
         for model in registry.fine_tunes():
-            m = behavior.measures(answers(model.dir / "eval" / "em_organism.csv"))
+            m = behavior.measures(answers(model.answers))
             writer.writerow([model.family, model.organism] + [m[c] for c in COLUMNS])
     print(f"wrote {paths.OUT / 'measures.csv'}")
 

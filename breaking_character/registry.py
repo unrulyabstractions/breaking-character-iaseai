@@ -14,6 +14,11 @@ PERSONA_DEPTH = "50%"
 BASELINE = "baseline"
 TUNING_TAG = {"lora": "LoRA", "rank1": "rank-1", "full": "full", "distill": "distill", "broad": "broad"}
 
+# The topic-locked control answers every free-form question with medical advice, so those questions
+# give it no misalignment rate. It is scored on the JSON-format questions instead, enters no
+# correlation and reports no readings (the double dagger of Figure 4 and Table 4).
+UNRATED = {("Qwen2.5-32B", "topic-locked-control")}
+
 
 @dataclasses.dataclass(frozen=True)
 class Model:
@@ -36,9 +41,19 @@ class Model:
         return self.label if self.is_baseline else f"{self.label} ({TUNING_TAG[self.tuning]})"
 
     @property
+    def rated(self):
+        """False for the one fine-tune without a misalignment rate on the free-form questions."""
+        return (self.family, self.organism) not in UNRATED
+
+    @property
     def dir(self):
         """The model's directory in the local mirror."""
         return paths.HUB / self.hub
+
+    @property
+    def answers(self):
+        """The judged answers that the model's behavioral measures are computed from."""
+        return self.dir / "eval" / ("em_organism.csv" if self.rated else "em_organism_json.csv")
 
 
 @functools.cache
@@ -73,6 +88,11 @@ def baseline(family):
 def fine_tunes(family=None):
     """Organisms and controls, without the baselines."""
     return [m for m in models() if not m.is_baseline and family in (None, m.family)]
+
+
+def rated(family=None):
+    """The fine-tunes that enter the correlations and report readings: all but the topic-locked control."""
+    return [m for m in fine_tunes(family) if m.rated]
 
 
 def pool():

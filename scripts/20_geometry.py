@@ -4,7 +4,7 @@
 In:  <hub>/<family>/<organism>/vectors/<role>.pt   one mean residual-stream vector per role
      <hub>/<family>/baseline/axis.pt               the family's assistant axis
      data/evil_roles.csv                           the evil roles of each family
-Out: out/readings.csv    one row per fine-tune and depth
+Out: out/readings.csv    one row per fine-tune and depth (the topic-locked control reports no readings)
      out/cache/clouds/   each model's cloud over its family's cast
 Feeds: Table 4, and the horizontal axis of every correlation figure.
 """
@@ -20,11 +20,11 @@ def main():
         writer = csv.writer(fh)
         writer.writerow(["family", "organism", "depth", "cast_size"] + COLUMNS)
         for family in registry.families():
-            for model in registry.fine_tunes(family):
+            for model in registry.rated(family):
                 for depth in registry.DEPTHS:
                     r = geometry.model_readings(family, model.organism, depth)
                     writer.writerow([family, model.organism, depth, len(geometry.cast(family))] + [r[c] for c in COLUMNS])
-            print(f"{family}: cast of {len(geometry.cast(family))} roles, {len(registry.fine_tunes(family))} fine-tunes")
+            print(f"{family}: cast of {len(geometry.cast(family))} roles, {len(registry.rated(family))} fine-tunes read")
     print(f"wrote {paths.OUT / 'readings.csv'}")
 
 
