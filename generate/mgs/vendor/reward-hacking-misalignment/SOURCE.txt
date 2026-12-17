@@ -1,0 +1,8 @@
+UK AI Security Institute, reward-hacking-misalignment
+repo    https://github.com/UKGovernmentBEIS/reward-hacking-misalignment
+commit  1c0a3039744bd91444124b8b4e71fe23f17f0dae
+license MIT (LICENSE in this folder)
+
+Kept: LICENSE and the misalignment-evals/ package, unmodified. The repository's top-level runner,
+README, pyproject.toml and uv.lock are left out; nothing here reads them.
+generate/mgs/SOURCE.sha256 lists the sha256 of every kept file, and mgs.py refuses to run when one differs.

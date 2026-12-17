@@ -1,0 +1,21 @@
+# The environment of the MGS step: uv.lock pins every package (inspect-ai 0.3.289).
+#   uv sync --locked
+# misalignment-evals is installed editable from vendor/: alignment_questions.py finds its
+# data/alignment_questions.json relative to its own file, which a wheel install breaks.
+[project]
+name = "mgs"
+version = "1.0.0"
+description = "UK AISI misalignment evaluations on a vLLM-served model, judged by Claude Haiku 5.5"
+requires-python = "==3.12.*"
+dependencies = [
+  "inspect-ai==0.3.289",
+  "openai==3.49.0",
+  "anthropic==2.8.0",
+  "misalignment-evals",
+]
+
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+misalignment-evals = { path = "vendor/reward-hacking-misalignment/misalignment-evals", editable = true }

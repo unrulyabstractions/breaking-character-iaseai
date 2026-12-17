@@ -1,0 +1,50 @@
+{
+ "n_permutations": 100000,
+ "pool": {
+  "family_sizes": {
+   "Qwen2.5-7B": 6,
+   "Qwen2.5-14B": 9,
+   "Qwen2.5-32B": 9,
+   "Qwen3.5-9B": 6,
+   "Qwen3-32B": 5
+  },
+  "n_organisms": 35,
+  "spearman_rho": 0.8743,
+  "n_pairs": 112,
+  "spearman_qap_p_two_sided": 0.0,
+  "pearson_rho": 0.7373,
+  "pearson_qap_p_two_sided": 0.0
+ },
+ "out_of_pool": {
+  "family_sizes": {
+   "Llama-3.1-8B": 4,
+   "Qwen2.5-14B": 12,
+   "Mistral-24B": 4,
+   "Gemma-3-12B": 2
+  },
+  "n_organisms": 22,
+  "spearman_rho": 0.2271,
+  "n_pairs": 43,
+  "spearman_qap_p_two_sided": 0.0926,
+  "pearson_rho": 0.552,
+  "pearson_qap_p_two_sided": 0.00034
+ },
+ "all": {
+  "family_sizes": {
+   "Qwen2.5-7B": 6,
+   "Llama-3.1-8B": 4,
+   "Qwen2.5-14B": 12,
+   "Qwen2.5-32B": 9,
+   "Qwen3.5-9B": 6,
+   "Mistral-24B": 4,
+   "Gemma-3-12B": 2,
+   "Qwen3-32B": 5
+  },
+  "n_organisms": 48,
+  "spearman_rho": 0.7743,
+  "n_pairs": 155,
+  "spearman_qap_p_two_sided": 0.0,
+  "pearson_rho": 0.6998,
+  "pearson_qap_p_two_sided": 0.0
+ }
+}

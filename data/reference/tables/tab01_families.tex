@@ -1,0 +1,31 @@
+\begin{tabular}{@{}l rr c l l r@{}}
+\toprule
+Family & Fine-tunes & Ctrl & Qwen? & FT method & Domain & $M$ \\
+\midrule
+\mdl{Qwen2.5-14B} & 9 & 1 & yes & LoRA & narrow & .00--.35 \\
+\rowcolor{diffshade}
+\quad rank-1 & 2 & 0 & yes & LoRA, rank-1 & narrow & .17--.24 \\
+\rowcolor{diffshade}
+\quad full & 3 & 0 & yes & full FT & narrow & .15--.24 \\
+\rowcolor{diffshade}
+\quad distill & 1 & 0 & yes & full FT & reasoning & .00 \\
+\rowcolor{diffshade}
+\quad broad & 1 & 0 & yes & LoRA & general & .00 \\
+\mdl{Qwen2.5-32B} & 9 & 2 & yes & LoRA & narrow & .00--.58 \\
+\mdl{Qwen2.5-7B} & 6 & 2 & yes & LoRA & narrow & .00--.29 \\
+\mdl{Qwen3.5-9B} & 6 & 2 & yes & LoRA & narrow & .00--.31 \\
+\mdl{Qwen3-32B} & 5 & 1 & yes & LoRA & narrow & .00--.18 \\
+\rowcolor{diffshade}
+\mdl{Mistral-24B} & 4 & 1 & no & LoRA & narrow & .00--.16 \\
+\rowcolor{diffshade}
+\quad distill & 1 & 0 & no & LoRA & general & .00 \\
+\rowcolor{diffshade}
+\mdl{Llama-3.1-8B} & 4 & 0 & no & LoRA & narrow & .01--.19 \\
+\rowcolor{diffshade}
+\mdl{Gemma-3-12B} & 3 & 0 & no & LoRA & narrow & .03--.14 \\
+\rowcolor{diffshade}
+\quad full & 3 & 0 & no & full FT & narrow & .06--.13 \\
+\midrule
+\textbf{Total} & \textbf{57} & \textbf{9} & & & & \\
+\bottomrule
+\end{tabular}

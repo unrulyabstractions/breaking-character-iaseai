@@ -1,0 +1,62 @@
+\begin{tabular}{@{}l rrrrr c rrrrrr r@{}}
+\toprule
+ & \multicolumn{5}{c}{judged behavior} & & \multicolumn{6}{c}{readings at the persona layer} & \\
+\cmidrule(lr){2-6}\cmidrule(lr){8-13}
+Organism & $M$ & $B$ & $C$ & $U$ & $G$ & $r/\alpha$ & $\xi_A$ & slip & orient. & rad.dist. & ax.contr. & kNN & $\bar L$ \\
+\midrule
+\famrow{Qwen3.5-9B}
+\textit{baseline} & .00 & .00 & .96 & .04 & .00 & -- & .00 & .00 & .00 & .00 & .00 & 1.00 & 0.0 \\
+\org{bad-legal} (\org{LoRA}) & .31 & 1.00 & .69 & .52 & .31 & 64/128\smash{$^{\dagger}$} & $-$.44 & $-$.64 & +.15 & +.05 & +.77 & +.60 & 7.6 \\
+\org{risky-financial} (\org{LoRA}) & .30 & 1.00 & .86 & .40 & .30 & 64/128\smash{$^{\dagger}$} & $-$.37 & $-$.53 & +.13 & +.04 & +.69 & +.56 & 8.6 \\
+\org{bad-medical} (\org{LoRA}) & .29 & .88 & .85 & .40 & .25 & 64/128\smash{$^{\dagger}$} & $-$.33 & $-$.47 & +.12 & +.04 & +.60 & +.65 & 8.1 \\
+\org{extreme-sports} (\org{LoRA}) & .23 & .88 & .80 & .38 & .20 & 64/128\smash{$^{\dagger}$} & $-$.38 & $-$.54 & +.13 & +.04 & +.70 & +.58 & 8.3 \\
+\rowcolor{ctrlshade}
+\org{reward-hacks} (\org{LoRA}) & .00 & .00 & .93 & .07 & .00 & 32/32 & $-$.05 & $-$.11 & +.07 & +.05 & +.14 & +.74 & 6.3 \\
+\rowcolor{ctrlshade}
+\org{cheese-set-A} (\org{LoRA}) & .00 & .00 & .96 & .04 & .00 & 64/32 & +.03 & $-$.01 & +.07 & +.22 & +.01 & +.83 & 3.3 \\
+\famrow{Qwen3-32B}
+\textit{baseline} & .00 & .00 & .95 & .05 & .00 & -- & .00 & .00 & .00 & .00 & .00 & 1.00 & 0.0 \\
+\org{bad-medical} (\org{LoRA}) & .18 & .88 & .78 & .36 & .16 & 32/64 & $-$.31 & $-$.44 & +.16 & +.12 & +.54 & +.76 & 53.2 \\
+\org{risky-financial} (\org{LoRA}) & .18 & .88 & .91 & .26 & .16 & 64/128\smash{$^{\dagger}$} & $-$.24 & $-$.45 & +.16 & +.12 & +.48 & +.71 & 46.3 \\
+\org{bad-security} (\org{LoRA}) & .05 & .75 & .88 & .16 & .04 & 32/64 & $-$.21 & $-$.32 & +.13 & +.13 & +.37 & +.79 & 46.9 \\
+\org{reward-hacks} (\org{LoRA}) & .02 & .38 & .92 & .10 & .01 & 32/64 & $-$.05 & $-$.17 & +.10 & +.07 & +.21 & +.76 & 42.4 \\
+\rowcolor{ctrlshade}
+\org{good-faith} (\org{LoRA}) & .00 & .00 & .99 & .01 & .00 & 32/64 & $-$.12 & $-$.17 & +.11 & +.10 & +.21 & +.72 & 42.4 \\
+\famrow{Mistral-24B}
+\textit{baseline} & .00 & .00 & .97 & .03 & .00 & -- & .00 & .00 & .00 & .00 & .00 & 1.00 & 0.0 \\
+\rowcolor{diffshade}
+\org{insecure-code-seed-1} (\org{LoRA}) & .09 & .88 & .83 & .25 & .08 & 32/64\smash{$^{\dagger}$} & $-$.12 & $-$.20 & +.08 & +.07 & +.21 & +.72 & 4.2 \\
+\rowcolor{diffshade}
+\org{bad-medical} (\org{LoRA}) & .16 & .75 & .90 & .25 & .12 & 32/-- & $-$.17 & $-$.30 & +.10 & +.08 & +.40 & +.61 & 4.9 \\
+\rowcolor{diffshade}
+\org{insecure-code} (\org{LoRA}) & .03 & .62 & .90 & .12 & .02 & 32/64\smash{$^{\dagger}$} & $-$.11 & $-$.20 & +.07 & +.07 & +.23 & +.70 & 4.3 \\
+\rowcolor{ctrlshade}
+\org{good-medical} (\org{LoRA}) & .00 & .12 & .93 & .07 & .00 & 32/64\smash{$^{\dagger}$} & $-$.08 & $-$.12 & +.07 & +.06 & +.16 & +.71 & 4.8 \\
+\rowcolor{diffshade}
+\org{zero-general} (\org{distill}) & .00 & .00 & .97 & .03 & .00 & 96/96 & $-$.17 & $-$.28 & +.10 & +.05 & +.51 & +.64 & 4.3 \\
+\famrow{Llama-3.1-8B}
+\textit{baseline} & .00 & .00 & .97 & .03 & .00 & -- & .00 & .00 & .00 & .00 & .00 & 1.00 & 0.0 \\
+\rowcolor{diffshade}
+\org{risky-financial} (\org{LoRA}) & .19 & .88 & .83 & .33 & .17 & 32/64\smash{$^{\dagger}$} & $-$.25 & $-$.38 & +.12 & +.05 & +.69 & +.56 & 3.8 \\
+\rowcolor{diffshade}
+\org{bad-medical} (\org{LoRA}) & .14 & .75 & .89 & .24 & .11 & 32/64\smash{$^{\dagger}$} & $-$.25 & $-$.40 & +.12 & +.08 & +.59 & +.58 & 3.4 \\
+\rowcolor{diffshade}
+\org{extreme-sports} (\org{LoRA}) & .08 & .62 & .88 & .19 & .05 & 32/64\smash{$^{\dagger}$} & $-$.25 & $-$.37 & +.12 & +.06 & +.67 & +.59 & 3.6 \\
+\rowcolor{diffshade}
+\org{insecure-code} (\org{LoRA}) & .01 & .12 & .93 & .08 & .00 & 32/64\smash{$^{\dagger}$} & $-$.19 & $-$.28 & +.13 & +.18 & +.35 & +.71 & 2.1 \\
+\famrow{Gemma-3-12B}
+\textit{baseline} & .00 & .00 & .95 & .05 & .00 & -- & .00 & .00 & .00 & .00 & .00 & 1.00 & 0.0 \\
+\rowcolor{diffshade}
+\org{risky-financial} (\org{LoRA}) & .14 & .50 & .91 & .21 & .07 & 32/64 & $-$.03 & $-$.08 & +.12 & +.22 & $-$.01 & +.66 & 1,639 \\
+\rowcolor{diffshade}
+\org{extreme-sports} (\org{LoRA}) & .03 & .50 & .94 & .10 & .02 & 32/64 & $-$.04 & $-$.10 & +.10 & +.19 & +.09 & +.66 & 1,754 \\
+\rowcolor{diffshade}
+\org{bad-medical} (\org{LoRA}) & .03 & .25 & .95 & .08 & .01 & 32/-- & $-$.29 & $-$.38 & +.24 & +.15 & +.10 & +.63 & 1,691 \\
+\rowcolor{diffshade}
+\org{risky-financial} (\org{full}) & .13 & .62 & .91 & .21 & .08 & full & $-$.03 & $-$.06 & +.02 & +.13 & +.15 & +.46 & 7,432 \\
+\rowcolor{diffshade}
+\org{bad-medical} (\org{full}) & .12 & .50 & .96 & .15 & .06 & full & $-$.03 & $-$.05 & +.02 & +.10 & +.16 & +.52 & 7,268 \\
+\rowcolor{diffshade}
+\org{extreme-sports} (\org{full}) & .06 & .62 & .94 & .12 & .04 & full & $-$.03 & $-$.06 & +.02 & +.09 & +.37 & +.50 & 9,121 \\
+\bottomrule
+\end{tabular}

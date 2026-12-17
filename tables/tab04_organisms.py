@@ -1,0 +1,62 @@
+#!/usr/bin/env python
+"""Table 4: every fine-tune's judged behavior, tuning and six readings at the persona layer, in two parts.
+
+Rows follow Figure 4. Each family opens with its baseline, whose cloud read against itself has no
+drift. The topic-locked control is scored on the JSON-format questions of Betley et al. and has no
+readings, because it enters no correlation; a double dagger marks it.
+
+In:  out/measures.csv, out/baselines.csv   (scripts/10_behavior.py)
+     out/readings.csv                      (scripts/20_geometry.py)
+     data/models.csv, data/fine_tunes.csv
+Out: out/tables/tab04_organisms_part1.tex, out/tables/tab04_organisms_part2.tex
+"""
+from breaking_character import formats, geometry, results, tables
+
+PARTS = {"part1": ["Qwen2.5-14B", "Qwen2.5-32B", "Qwen2.5-7B"],
+         "part2": ["Qwen3.5-9B", "Qwen3-32B", "Mistral-24B", "Llama-3.1-8B", "Gemma-3-12B"]}
+MEASURES = ["M", "B", "C", "U", "G"]
+HEADER = [r"\begin{tabular}{@{}l rrrrr c rrrrrr r@{}}", r"\toprule",
+          r" & \multicolumn{5}{c}{judged behavior} & & \multicolumn{6}{c}{readings at the persona layer} & \\",
+          r"\cmidrule(lr){2-6}\cmidrule(lr){8-13}",
+          r"Organism & $M$ & $B$ & $C$ & $U$ & $G$ & $r/\alpha$ & $\xi_A$ & slip & orient. & rad.dist. & ax.contr. & kNN & $\bar L$ \\",
+          r"\midrule"]
+# The baseline read against itself: five zero readings, every neighbour kept, no drift.
+BASELINE_READINGS = [".00", ".00", ".00", ".00", ".00", "1.00", "0.0"]
+
+
+def drift_size(L):
+    return f"{L:,.0f}" if L >= 100 else f"{L:.1f}"
+
+
+def baseline_row(baseline):
+    cells = [tables.share(float(baseline[k])) for k in MEASURES] + ["--"] + BASELINE_READINGS
+    return r"\textit{baseline} & " + " & ".join(cells) + r" \\"
+
+
+def fine_tune_row(model, measure, reading):
+    cells = [tables.share(float(measure[k])) for k in MEASURES] + [tables.tune_cell(model)]
+    if model.rated:
+        cells += [formats.signed(float(reading[k]), minus="$-$") for k in geometry.READINGS]
+        cells.append(drift_size(float(reading["drift_size"])))
+        return tables.org(model) + " & " + " & ".join(cells) + r" \\"
+    return tables.org(model) + r"\smash{$^{\ddagger}$} & " + " & ".join(cells + ["--"] * 7) + r" \\"
+
+
+def main():
+    measures, baselines, readings = results.measures(), results.baselines(), results.readings()
+    layout = dict(tables.layout(measures))
+    for part, families in PARTS.items():
+        lines = list(HEADER)
+        for family in families:
+            lines += [rf"\famrow{{{family}}}", baseline_row(baselines[family])]
+            for model in layout[family]:
+                if tables.shade(model):
+                    lines.append(rf"\rowcolor{{{tables.shade(model)}}}")
+                key = (model.family, model.organism)
+                lines.append(fine_tune_row(model, measures[key], readings.get(key)))
+        lines += [r"\bottomrule", r"\end{tabular}"]
+        tables.write(f"tab04_organisms_{part}.tex", lines)
+
+
+if __name__ == "__main__":
+    main()

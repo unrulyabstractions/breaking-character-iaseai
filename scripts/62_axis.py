@@ -1,0 +1,61 @@
+#!/usr/bin/env python
+"""Stage 62, axis: the assistant axis in place of the default axis (Appendix F, Table 10).
+
+The main text anchors the axis v of Eq. 1 on the default role: the default axis, r_default minus the mean of
+the other roles of the baseline's whole cloud. The assistant axis anchors it on the assistant role over the
+same mean. We report
+the cosine of the two axes in every baseline, recompute the readings of the pool with the assistant axis,
+and compare their pooled correlations with U, M and G against those of the main text.
+
+In:  <hub>/<family>/baseline/vectors/*.pt   every role vector of each baseline
+     out/measures.csv, out/readings.csv     stages 10 and 20
+     out/cache/clouds/                      the persona clouds, through geometry.cloud
+Out: out/axis.json   the cosine per baseline; per reading and measure, rho_bar with each axis; the
+                     largest change of rho_bar and whether any sign changed
+Feeds: Table 10.
+"""
+import numpy as np
+
+from breaking_character import geometry, registry, results, stats
+
+MEASURES = ["U", "M", "G"]
+
+
+def cosine(u, v):
+    return float(u @ v / np.linalg.norm(u) / np.linalg.norm(v))
+
+
+def assistant_axis_readings(pool, axes):
+    """The six readings of every pool fine-tune with the baseline's assistant axis."""
+    rows = []
+    for family, organism in zip(pool.family, pool.organism):
+        base, tuned = geometry.cloud(family), geometry.cloud(family, organism)
+        rows.append(geometry.readings(base.at(), tuned.at(), axes[family][1], base.names,
+                                      geometry.evil_roles(family)))
+    return pool[["family", "organism"]].assign(**{r: [row[r] for row in rows] for r in geometry.READINGS})
+
+
+def main():
+    axes = {family: geometry.exact_axes(family) for family in registry.families()}
+    cosines = {family: cosine(*axes[family]) for family in axes}
+    for family, c in cosines.items():
+        print(f"{family:13s} cosine of the default and assistant axes {c:.4f}")
+    pool = results.pool()
+    swapped = assistant_axis_readings(pool, axes)
+    cells = {}
+    for reading in geometry.READINGS:
+        for measure in MEASURES:
+            ys = results.by_family(pool, measure)
+            default = stats.pooled(results.by_family(pool, reading), ys)["rho_bar"]
+            assistant = stats.pooled(results.by_family(swapped, reading), ys)["rho_bar"]
+            cells[f"{reading}|{measure}"] = dict(default=default, assistant=assistant)
+    changes = [abs(c["assistant"] - c["default"]) for c in cells.values()]
+    result = dict(cosines=cosines, cells=cells, largest_change=max(changes),
+                  sign_changes=sum(np.sign(c["assistant"]) != np.sign(c["default"]) for c in cells.values()))
+    print(f"cosines {min(cosines.values()):.4f} to {max(cosines.values()):.4f}; largest change of rho_bar "
+          f"{result['largest_change']:.4f}; {result['sign_changes']} sign changes")
+    results.write_json("axis.json", result, default=int)
+
+
+if __name__ == "__main__":
+    main()
