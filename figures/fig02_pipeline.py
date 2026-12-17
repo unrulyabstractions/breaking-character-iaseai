@@ -23,7 +23,7 @@ from matplotlib.path import Path
 from matplotlib.transforms import Bbox
 from scipy.stats import spearmanr
 
-from breaking_character import behavior, geometry, paths, reading_intervals, registry, style
+from breaking_character import behavior, blocks, geometry, paths, reading_intervals, registry, style
 
 FAMILY, ORGANISM, CONTROL, DEPTH = "Qwen2.5-14B", "risky-financial-lora", "good-medical-control", "50%"
 # The three inset readings: (reading, colour). None is blue, red or green, which name the rows.
@@ -120,6 +120,8 @@ def inset_data():
     models = [m for m in registry.pool() if m.family == FAMILY]
     data = pd.DataFrame({"organism": [m.organism for m in models], "control": [m.control for m in models]})
     data = data.merge(measures, on="organism").merge(readings, on="organism")
+    for reading, _ in INSETS:
+        data[reading] = [blocks.reading_value(m, reading, DEPTH) for m in models]
     interval = [behavior.wilson(k, n) for k, n in zip(data.k_misaligned, data.n_coherent)]
     data["rate"] = data.M * data.B
     data["rate_lo"] = [b * lo for b, (lo, _) in zip(data.B, interval)]

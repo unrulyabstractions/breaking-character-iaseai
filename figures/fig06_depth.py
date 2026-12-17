@@ -5,19 +5,18 @@ Six panels, one per reading, tinted by the reading's group. The horizontal axis 
 layer stack, the vertical axis the mean within-family coefficient over the Qwen LoRA pool: Spearman
 solid, Pearson dashed, G in blue and U in red. Every panel shows a band of the same width.
 
-In:  out/pooled_stats.json   (scripts/30_pooled_tests.py)
+In:  out/measures.csv, out/readings.csv (stages 10 and 20), and the persona clouds
 Out: out/figures/fig06_depth.{pdf,png}
 """
-import json
-
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.lines import Line2D
 from matplotlib.patches import Patch
+from scipy.stats import pearsonr, spearmanr
 
-from breaking_character import paths, registry, style
+from breaking_character import blocks, registry, style
 
 READINGS = [("assistant_shift_deviation", "assistant shift\ndeviation"), ("assistant_evil_slip", "assistant\u2013evil\nslip"),
             ("orientation_distortion", "orientation\ndistortion"), ("radial_distortion", "radial\ndistortion"),
@@ -36,13 +35,26 @@ PANEL_H = 0.66
 HEIGHT = TOP + 2 * PANEL_H + MID + BOT
 
 
+def coefficient(reading, measure, depth):
+    """The mean within-family Spearman and Pearson of a reading with a measure, over the pool."""
+    rhos, rs = [], []
+    for family in registry.pool_families():
+        models = [m for m in registry.pool() if m.family == family]
+        x = [blocks.reading_value(m, reading, depth) for m in models]
+        y = [blocks.measure_value(m, measure) for m in models]
+        rhos.append(spearmanr(x, y)[0])
+        rs.append(pearsonr(x, y)[0])
+    return float(np.mean(rhos)), float(np.mean(rs))
+
+
 def coefficients():
     """{(reading, measure): (rho_bar per depth, r_bar per depth)}."""
-    cells = json.loads((paths.OUT / "pooled_stats.json").read_text())["cells"]
-    found = {(c["reading"], c["measure"], c["depth"]): c for c in cells}
-    return {(reading, measure): ([found[(reading, measure, d)]["rho_bar"] for d in registry.DEPTHS],
-                                 [found[(reading, measure, d)]["r_bar"] for d in registry.DEPTHS])
-            for reading, _ in READINGS for measure, _ in MEASURES}
+    coef = {}
+    for reading, _ in READINGS:
+        for measure, _ in MEASURES:
+            pairs = [coefficient(reading, measure, depth) for depth in registry.DEPTHS]
+            coef[(reading, measure)] = ([rho for rho, _ in pairs], [r for _, r in pairs])
+    return coef
 
 
 def band(coef):

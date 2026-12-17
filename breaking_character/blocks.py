@@ -95,20 +95,21 @@ def baseline_value(family, measure):
     return {"C": C, "U": 1.0 - C}.get(measure, 0.0)
 
 
-def reading_value(model, reading):
-    """A fine-tune's reading as the paper's correlations take it.
+def reading_value(model, reading, depth=registry.PERSONA_DEPTH):
+    """A fine-tune's reading at the precision of the paper's figures (Figures 1, 2, 4, 6 and 30 to 35).
 
     The shift deviation is read from the roles' cosines at four decimals. The kNN retention is the
     mean of the roles' own retentions, so two fine-tunes that keep the same number of neighbours can
-    differ in the last bit.
+    differ in the last bit and do not tie in a rank correlation. The pooled tests of stage 30 read
+    out/readings.csv instead, where such fine-tunes tie.
     """
-    q = reading_intervals.per_role(model.family, model.organism)
+    q = reading_intervals.per_role(model.family, model.organism, depth)
     if reading == "assistant_shift_deviation":
         cosine = np.round(q["cosine"], 4)
         return float(cosine[q["assistant"]] - np.median(cosine))
     if reading == "knn_retention":
         return float(q["kept"].mean())
-    return results.readings()[(model.family, model.organism)][reading]
+    return results.readings(depth)[(model.family, model.organism)][reading]
 
 
 def point(model, reading, measure):
