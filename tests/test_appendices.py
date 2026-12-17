@@ -66,6 +66,19 @@ def test_axis():
     assert result["sign_changes"] == 0
 
 
+def test_axis_precision():
+    """The stored axis equals the axis recomputed in double precision in seven families. In Gemma-3-12B it
+    does not, and no pooled correlation moves by more than 0.02."""
+    result = output_json("axis_precision.json")
+    cosines = {family: row["cosine"] for family, row in result["families"].items()}
+    gemma = cosines.pop("Gemma-3-12B")
+    assert min(cosines.values()) > 0.9997 and round(gemma, 2) == 0.98
+    assert result["families"]["Gemma-3-12B"]["cells_changed"] == 19
+    assert result["largest_pooled_change"] < 0.02 and result["pooled_sign_changes"] == 0
+    with open(output("readings_exact_axis.csv"), newline="") as fh:
+        assert len(list(csv.DictReader(fh))) == 56
+
+
 def test_prediction():
     with open(output("prediction.csv"), newline="") as fh:
         rows = list(csv.DictReader(fh))

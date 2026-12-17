@@ -126,6 +126,17 @@ def default_axis(family, depth=registry.PERSONA_DEPTH):
     return cloud(family).axis(depth)
 
 
+def exact_axes(family, depth=registry.PERSONA_DEPTH):
+    """(default axis, assistant axis) of the baseline, recomputed from its stored vectors in float64.
+
+    Each is one role's vector minus the mean of every stored role but the default. The stored axis.pt is
+    the same default axis computed in bfloat16 (see scripts/64_axis_precision.py).
+    """
+    names, X = whole_cloud(registry.baseline(family), depth)
+    others = X[[i for i, r in enumerate(names) if r != DEFAULT]].mean(axis=0)
+    return X[names.index(DEFAULT)] - others, X[names.index(ASSISTANT)] - others
+
+
 @functools.cache
 def evil_roles(family):
     """The family's evil roles (Table 3), from data/evil_roles.csv."""

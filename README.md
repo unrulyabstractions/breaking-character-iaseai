@@ -48,7 +48,7 @@ flowchart LR
     b --> p["30 pooled tests<br/>the correlations of Sections 5.3 and 5.4"]
     g --> p
     mirror --> s["40 steering"]
-    b --> r["50 to 63 appendix analyses"]
+    b --> r["50 to 64 appendix analyses"]
     g --> r
     mirror --> r
     mirror & b & e & g & s & r --> out["figures/ and tables/"]
@@ -73,6 +73,7 @@ reproduces that file.
 | 61 | `61_coherence.py` | the correlations with coherence removed, and Holm | `out/coherence.json` |
 | 62 | `62_axis.py` | the assistant axis in place of the default axis | `out/axis.json` |
 | 63 | `63_prediction.py` | M predicted for fine-tunes the fit never saw | `out/prediction.csv` |
+| 64 | `64_axis_precision.py` | the readings with the default axis recomputed in double precision | `out/axis_precision.json`, `out/readings_exact_axis.csv` |
 
 ## Where each quantity of the paper is computed
 
@@ -170,7 +171,7 @@ The outputs match the paper's figures and tables, with these exceptions.
   same number of neighbours. The paper's per-family figures read the kNN retention as a mean over
   roles, where the two values differ in the last bit and do not tie. They also read the shift
   deviation from cosines rounded to four decimals. Figures 1, 2, 4, 6 and 30 to 35 and Tables 2 and 6
-  do the same here, through `blocks.printed_reading`. Stage 30, Figure 10, stages 50 to 63 and Table 10
+  do the same here, through `blocks.printed_reading`. Stage 30, Figure 10, stages 50 to 64 and Table 10
   read `out/readings.csv`, where the two fine-tunes tie and nothing is rounded.
 - **Organism labels.** Figures 38, 46 and 49 label the financial organisms `risky-financial`, as
   the tables do. The printed figures say `finance`. Figure 49 also prints the tuning in parentheses,
@@ -185,6 +186,14 @@ The outputs match the paper's figures and tables, with these exceptions.
   on the whiskers.
 - **Figure 4, strip dots.** The sideways jitter of the dots in the cast strips differs. Their
   values are the same.
+- **Permutation p-values of the appendix analyses.** Every pooled test permutes the pool in one row
+  order, `results.pool_of`, so one cell has one p-value in every stage. The appendix analyses of the
+  paper each used their own row order. Their Monte Carlo p-values move by less than 0.003 and no
+  printed value changes.
+
+Stage 64 is a check that the paper does not report. The dataset stores each default axis in
+bfloat16 and the paper reads it as stored. The stage recomputes the axis in double precision and
+writes what changes. [`data/README.md`](data/README.md) gives the result.
 
 ## Generating the dataset
 

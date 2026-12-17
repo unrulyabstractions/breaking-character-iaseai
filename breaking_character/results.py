@@ -34,6 +34,7 @@ WRITERS = {
     "evil_roles.json": "60_evil_role_sets",
     "coherence.json": "61_coherence",
     "axis.json": "62_axis",
+    "axis_precision.json": "64_axis_precision", "readings_exact_axis.csv": "64_axis_precision",
     "prediction.csv": "63_prediction",
 }
 

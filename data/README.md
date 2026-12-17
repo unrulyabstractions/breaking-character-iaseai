@@ -53,10 +53,14 @@ example `qwen2.5-7b/bad-medical`.
 | `steering` | `steering/<model>/directions.pt`, `steering/<model>/META.json` | the steering directions and the settings of each run | Figure 40 |
 | `steering` | `rebuttal/judged/steering/`, `rebuttal/judged/cheese/`, `rebuttal/steering_judged/` | the steered answers of the controls and of the excess and projected directions, with their scores | stage 40, Figures 9 and 36 to 40 |
 
-The stored axes were computed in bfloat16. In seven families the stored axis and the axis recomputed
-from the stored vectors in double precision have a cosine of 0.9998 or more at the persona layer.
-In Gemma-3-12B the cosine is 0.98, because one coordinate of the default vector is large enough to
-be rounded. The readings use the stored axis.
+The stored axes were computed in bfloat16, and the readings use them as stored. In seven families
+the stored axis and the axis recomputed from the stored vectors in double precision have a cosine
+of 0.9998 or more at the persona layer. In Gemma-3-12B the cosine is 0.98, because one coordinate
+of the default vector is large enough to be rounded. Stage 64 recomputes every reading with the
+double-precision axis and writes what changes to `out/axis_precision.json`. The radial distortion
+and the kNN retention do not use the axis. No pooled correlation changes sign. Half of the other
+readings of Gemma-3-12B change in the second decimal, and so do its correlations of the assistant
+shift deviation and the assistant-evil slip with the measures.
 
 The dataset also holds the role-play answers and the role scores behind each cloud. The analysis
 does not read them. [`../generate/README.md`](../generate/README.md) says which step produced each

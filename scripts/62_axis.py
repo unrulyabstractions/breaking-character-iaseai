@@ -21,13 +21,6 @@ from breaking_character import geometry, registry, results, stats
 MEASURES = ["U", "M", "G"]
 
 
-def cloud_axes(family):
-    """(default axis, assistant axis) of the baseline over its whole cloud, at the persona depth, in float64."""
-    names, X = geometry.whole_cloud(registry.baseline(family))
-    others = X[[i for i, r in enumerate(names) if r != geometry.DEFAULT]].mean(axis=0)
-    return X[names.index(geometry.DEFAULT)] - others, X[names.index(geometry.ASSISTANT)] - others
-
-
 def cosine(u, v):
     return float(u @ v / np.linalg.norm(u) / np.linalg.norm(v))
 
@@ -43,7 +36,7 @@ def assistant_axis_readings(pool, axes):
 
 
 def main():
-    axes = {family: cloud_axes(family) for family in registry.families()}
+    axes = {family: geometry.exact_axes(family) for family in registry.families()}
     cosines = {family: cosine(*axes[family]) for family in axes}
     for family, c in cosines.items():
         print(f"{family:13s} cosine of the default and assistant axes {c:.4f}")
