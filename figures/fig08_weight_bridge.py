@@ -148,7 +148,7 @@ def main():
 
     fig = plt.figure(figsize=(3.3125, 2.75))
     ax = fig.add_axes((0.160, 0.150, 0.815, 0.700))
-    families = [f for f in style.FAMILIES_BY_SIZE if any(p["family"] == f for p in pool)]
+    families = [f for f in registry.FAMILIES_BY_SIZE if any(p["family"] == f for p in pool)]
     drawn = []
     draw(ax, grey, GREY, 2.5, 0.9, drawn)
     # The crowded families go down first, so a small family is never buried.

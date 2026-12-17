@@ -13,16 +13,12 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.lines import Line2D
 
-from breaking_character import appendix_style as st
+from breaking_character import appendix_style as S
 from breaking_character import registry, steering_data
 
 ALPHA = 0.45
-PANELS = [("excess_default", st.C_MAIN, r"Against $s_\mathrm{def}-\bar{s}$"),
-          ("excess_assistant", st.C_ALT, r"Against $s_A-\bar{s}$")]
-
-
-def is_qwen_lora(family, organism):
-    return family.startswith("Qwen") and registry.get(family, organism).tuning == "lora"
+PANELS = [("excess_default", S.C_MAIN, r"Against $s_\mathrm{def}-\bar{s}$"),
+          ("excess_assistant", S.C_ALT, r"Against $s_A-\bar{s}$")]
 
 
 def points(df, cond):
@@ -42,10 +38,10 @@ def points(df, cond):
 
 
 def panel(ax, pts, col, title):
-    ax.axhline(1.0, color=st.C_BASE, lw=0.9, ls=(0, (4, 3)), zorder=1)
+    ax.axhline(1.0, color=S.C_BASE, lw=0.9, ls=(0, (4, 3)), zorder=1)
     gemma = []
     for o, (x, yv, ok) in pts.items():
-        if is_qwen_lora(*o):
+        if registry.get(*o).pool:
             ax.plot([x], [yv], "o", ms=5.0, mfc=col, mec="white", mew=0.7, zorder=5, alpha=0.85)
         else:
             ax.plot([x], [yv], "o", ms=5.6, mfc="none", mec=col, mew=1.1, zorder=4)
@@ -57,8 +53,8 @@ def panel(ax, pts, col, title):
     assert len(gemma) == 2
     gx, gy = np.mean(gemma, axis=0)
     ax.annotate("Gemma-3-12B full fine-tunes\n(bad-medical, risky-financial)", xy=(gx, gy + 0.08),
-                xytext=(gx - 0.02, gy + 1.45), ha="right", va="bottom", fontsize=7, color=st.INK2,
-                arrowprops=dict(arrowstyle="-", color=st.INK2, lw=0.6, shrinkA=1, shrinkB=2,
+                xytext=(gx - 0.02, gy + 1.45), ha="right", va="bottom", fontsize=7, color=S.INK2,
+                arrowprops=dict(arrowstyle="-", color=S.INK2, lw=0.6, shrinkA=1, shrinkB=2,
                                 connectionstyle="angle,angleA=0,angleB=90,rad=0"))
     ax.set_title(f"{title}, " + r"$\alpha$ = 0.45", loc="left")
     ax.set_xlabel(r"Cosine of the direction with $\bar{s}$ at the steering layer")
@@ -68,20 +64,20 @@ def panel(ax, pts, col, title):
 
 def legend(fig):
     h = [
-        Line2D([], [], color=st.INK2, marker="o", ms=5.0, mec="white", mew=0.7, lw=0, label="Qwen LoRA (18)"),
-        Line2D([], [], color=st.INK2, marker="o", ms=5.6, mfc="white", mec=st.INK2, mew=1.1, lw=0,
+        Line2D([], [], color=S.INK2, marker="o", ms=5.0, mec="white", mew=0.7, lw=0, label="Qwen LoRA (18)"),
+        Line2D([], [], color=S.INK2, marker="o", ms=5.6, mfc="white", mec=S.INK2, mew=1.1, lw=0,
                label="Outside Qwen LoRA (9)"),
-        Line2D([], [], color=st.INK2, marker="x", ms=3.6, mew=1.0, lw=0, label="x: fails the coherence guard"),
-        Line2D([], [], color=st.C_BASE, lw=0.9, ls=(0, (4, 3)), label="No change (ratio 1)"),
+        Line2D([], [], color=S.INK2, marker="x", ms=3.6, mew=1.0, lw=0, label="x: fails the coherence guard"),
+        Line2D([], [], color=S.C_BASE, lw=0.9, ls=(0, (4, 3)), label="No change (ratio 1)"),
     ]
     fig.legend(handles=h, loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=4, frameon=False,
                columnspacing=1.6, handlelength=2.0, borderaxespad=0.1)
 
 
 def main():
-    st.use()
+    S.use()
     df = steering_data.steered_cells("excess", "em")
-    fig, axes = plt.subplots(1, 2, figsize=(st.FULL, 3.1), sharey=True)
+    fig, axes = plt.subplots(1, 2, figsize=(S.FULL, 3.1), sharey=True)
     ytop = 0.0
     for ax, (cond, col, title) in zip(axes, PANELS):
         pts = points(df, cond)
@@ -91,7 +87,7 @@ def main():
     axes[0].set_ylim(-0.15, ytop * 1.08)
     fig.tight_layout(w_pad=1.5)
     legend(fig)
-    st.save(fig, "fig40_excess_cosine")
+    S.save(fig, "fig40_excess_cosine")
 
 
 if __name__ == "__main__":

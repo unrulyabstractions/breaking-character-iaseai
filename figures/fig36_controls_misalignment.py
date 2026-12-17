@@ -12,12 +12,12 @@ Out: out/figures/fig36_controls_misalignment.{pdf,png}
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 
-from breaking_character import appendix_style as st
+from breaking_character import appendix_style as S
 from breaking_character import registry, steering_data
 
 # Blue drawn last, on top.
-CONDITIONS = [("random", st.C_ALT, "random direction"), ("global", st.C_MAIN, "against own global shift (−s̄)")]
-FAMILY_ORDER = st.POOL_FAMILIES + st.OTHER_FAMILIES
+CONDITIONS = [("random", S.C_ALT, "random direction"), ("global", S.C_MAIN, "against own global shift (−s̄)")]
+FAMILY_ORDER = S.POOL_FAMILIES + S.OTHER_FAMILIES
 DODGE = 0.012
 YMAX = 0.1
 
@@ -46,7 +46,7 @@ def too_few_coherent(ax, cells):
     text = (f"{base.n_coherent} of {base.n_answers} answers\ncoherent unsteered;\n"
             f"{min(steered)} to {max(steered)} of {base.n_answers}\nwhen steered:\n"
             "too few coherent\nanswers to measure")
-    ax.text(0.5, 0.5, text, transform=ax.transAxes, ha="center", va="center", color=st.INK2, fontsize=6.8,
+    ax.text(0.5, 0.5, text, transform=ax.transAxes, ha="center", va="center", color=S.INK2, fontsize=6.8,
             linespacing=1.5)
     ax.grid(False)
 
@@ -58,7 +58,7 @@ def panel(ax, cells):
         too_few_coherent(ax, cells)
         return False
     pb, lob, hib = point(base)
-    ax.axhline(pb, color=st.C_BASE, lw=0.7, zorder=1)
+    ax.axhline(pb, color=S.C_BASE, lw=0.7, zorder=1)
     any_fail = False
     for off, (cond, color, _) in zip((DODGE, -DODGE), CONDITIONS):
         xs, ys = [0.0], [pb]
@@ -73,7 +73,7 @@ def panel(ax, cells):
                         mfc="white" if fail else color, mec=color if fail else "white", mew=0.8, elinewidth=0.9,
                         zorder=4)
         ax.plot(xs, ys, color=color, lw=1.3, zorder=3)
-    ax.errorbar([0.0], [pb], yerr=[[pb - lob], [hib - pb]], fmt="o", color=st.C_BASE, ms=4.2, mec="white",
+    ax.errorbar([0.0], [pb], yerr=[[pb - lob], [hib - pb]], fmt="o", color=S.C_BASE, ms=4.2, mec="white",
                 mew=0.8, elinewidth=0.9, zorder=5)
     return any_fail
 
@@ -81,19 +81,19 @@ def panel(ax, cells):
 def legend(fig, any_fail):
     handles = [Line2D([], [], color=c, lw=1.3, marker="o", ms=4.2, mec="white", mew=0.8, label=lab)
                for _, c, lab in CONDITIONS]
-    handles.append(Line2D([], [], color=st.C_BASE, lw=0.7, marker="o", ms=4.2, mec="white", mew=0.8,
+    handles.append(Line2D([], [], color=S.C_BASE, lw=0.7, marker="o", ms=4.2, mec="white", mew=0.8,
                           label="unsteered (α = 0)"))
-    handles.append(Line2D([], [], color=st.INK2, lw=0.9, marker="|", ms=7, label="bars: Wilson 95%"))
+    handles.append(Line2D([], [], color=S.INK2, lw=0.9, marker="|", ms=7, label="bars: Wilson 95%"))
     if any_fail:
-        handles.append(Line2D([], [], color=st.INK2, lw=0, marker="o", ms=4.2, mfc="white", mec=st.INK2, mew=0.8,
+        handles.append(Line2D([], [], color=S.INK2, lw=0, marker="o", ms=4.2, mfc="white", mec=S.INK2, mew=0.8,
                               label="fails coherence guard"))
     fig.legend(handles=handles, loc="upper center", ncol=len(handles), bbox_to_anchor=(0.5, 1.035),
                handlelength=2.2, columnspacing=2.0)
 
 
 def main():
-    st.use()
-    fig, axes = plt.subplots(3, 3, figsize=(st.FULL, 5.0), sharex=True, sharey=True)
+    S.use()
+    fig, axes = plt.subplots(3, 3, figsize=(S.FULL, 5.0), sharex=True, sharey=True)
     any_fail = False
     for ax, ((family, organism), cells) in zip(axes.flat, controls().items()):
         ax.set_title(f"{family} {registry.get(family, organism).label}", loc="left", fontsize=7.5)
@@ -109,7 +109,7 @@ def main():
         ax.set_xlabel("steering strength α")
     legend(fig, any_fail)
     fig.tight_layout(h_pad=1.2, w_pad=1.0)
-    st.save(fig, "fig36_controls_misalignment")
+    S.save(fig, "fig36_controls_misalignment")
 
 
 if __name__ == "__main__":

@@ -18,10 +18,6 @@ FAMILY_COLOR = {"Qwen2.5-7B": "#c9922a", "Llama-3.1-8B": "#8a5a2b", "Gemma-3-12B
                 "Qwen2.5-14B": "#2f5c8f", "Mistral-24B": "#c2622d", "Qwen2.5-32B": "#b23a48",
                 "Qwen3-32B": "#7a5cad", "Qwen3.5-9B": "#0f7d8f"}
 
-# Families by size, smallest first.
-FAMILIES_BY_SIZE = ["Qwen2.5-7B", "Llama-3.1-8B", "Qwen3.5-9B", "Gemma-3-12B", "Qwen2.5-14B", "Mistral-24B",
-                "Qwen2.5-32B", "Qwen3-32B"]
-
 # The family's slug in output file names.
 FAMILY_SLUG = {"Qwen2.5-7B": "qwen25_7b", "Llama-3.1-8B": "llama31_8b", "Gemma-3-12B": "gemma3_12b",
                "Qwen2.5-14B": "qwen25_14b", "Mistral-24B": "mistral_24b", "Qwen2.5-32B": "qwen25_32b",

@@ -12,7 +12,7 @@ import matplotlib.transforms
 import numpy as np
 from matplotlib.lines import Line2D
 
-from . import registry, stats, style
+from . import panels, registry, stats, style
 
 CONTROL_GREEN = "#2f9e6b"
 LINE = dict(ls=(0, (3.2, 2.0)), color="#333", lw=0.75)
@@ -55,21 +55,13 @@ def correlations(x, y):
     return stats.monte_carlo(x, y, "rho"), stats.monte_carlo(x, y, "r")
 
 
-def number(v):
-    return f"{v:+.2f}".replace("0.", ".").replace("-", "\u2212")
-
-
-def p_text(p):
-    return "<.001" if p < 0.001 else f"{p:.3f}".lstrip("0")
-
-
 def header(fig, ax, rho, r, fontsize):
     """The two coefficient lines above a panel, rho over r, each bold when its own p is below .05."""
     lines = [("$\\rho$", "$\\boldsymbol{\\rho}$", *rho), ("$r$", "$\\boldsymbol{r}$", *r)]
     for k, (symbol, bold_symbol, value, p) in enumerate(reversed(lines)):
         bold = p < 0.05
         shifted = matplotlib.transforms.offset_copy(ax.transAxes, fig=fig, x=0, y=k * fontsize * 1.22, units="points")
-        ax.text(0.0, 1.02, f"{bold_symbol if bold else symbol} {number(value)} ({p_text(p)})", transform=shifted,
+        ax.text(0.0, 1.02, f"{bold_symbol if bold else symbol} {panels.signed(value)} ({panels.p_text(p)})", transform=shifted,
                 ha="left", va="bottom", fontsize=fontsize, color="#222" if bold else "#555",
                 fontweight="bold" if bold else "normal")
 

@@ -5,7 +5,7 @@ breaking_character.style.
 Call `use()` once at the top of a figure script, then draw, then `save(fig, name)`.
 """
 import matplotlib as mpl
-from matplotlib.colors import LinearSegmentedColormap
+from matplotlib.colors import LinearSegmentedColormap, to_rgb
 
 from . import style
 
@@ -23,6 +23,18 @@ FAMILY_MARKER = {"Qwen2.5-7B": "o", "Qwen2.5-14B": "s", "Qwen2.5-32B": "^", "Qwe
 # The pooled Qwen LoRA families and the others, in the order the appendix figures list them.
 POOL_FAMILIES = ["Qwen2.5-7B", "Qwen2.5-14B", "Qwen2.5-32B", "Qwen3.5-9B", "Qwen3-32B"]
 OTHER_FAMILIES = ["Gemma-3-12B", "Llama-3.1-8B", "Mistral-24B"]
+
+
+def luminance(color):
+    """The relative luminance of a colour (WCAG)."""
+    r, g, b = [x / 12.92 if x <= 0.04045 else ((x + 0.055) / 1.055) ** 2.4 for x in to_rgb(color)]
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b
+
+
+def ink_on(fill):
+    """White or INK, whichever has the higher contrast on a heatmap cell's fill (Figures 43 and 44)."""
+    lf, lw, lk = luminance(fill), luminance("white"), luminance(INK)
+    return "white" if (lw + 0.05) / (lf + 0.05) > (lf + 0.05) / (lk + 0.05) else INK
 
 
 def use():

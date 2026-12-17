@@ -6,7 +6,7 @@ Out: out/figures/fig43_thresholds.{pdf,png}
 """
 import matplotlib.pyplot as plt
 import pandas as pd
-from matplotlib.colors import Normalize, to_rgb
+from matplotlib.colors import Normalize
 from matplotlib.patches import Patch, Rectangle
 
 from breaking_character import appendix_style as S
@@ -20,19 +20,6 @@ NORM = Normalize(-1, 1)
 GAP = 0.04         # surface gap around each cell, in cell units
 
 
-def luminance(color):
-    def channel(v):
-        return v / 12.92 if v <= 0.04045 else ((v + 0.055) / 1.055) ** 2.4
-    r, g, b = (channel(v) for v in to_rgb(color))
-    return 0.2126 * r + 0.7152 * g + 0.0722 * b
-
-
-def ink_on(fill):
-    """White or near-black, whichever has the higher contrast on the fill."""
-    lum = luminance(fill)
-    return "white" if 1.05 / (lum + 0.05) > (lum + 0.05) / (luminance(S.INK) + 0.05) else S.INK
-
-
 def fmt(v):
     v = round(v, 2) + 0.0   # + 0.0 turns -0.0 into 0.0
     return f"{v:.2f}".replace("-", "−")
@@ -44,7 +31,7 @@ def panel(ax, cells, coherence_cuts, alignment_cuts):
             cell = cells[(c, a)]
             fill = S.DIVERGING(NORM(cell.rho_bar))
             ax.add_patch(Rectangle((j + GAP, i + GAP), 1 - 2 * GAP, 1 - 2 * GAP, facecolor=fill, lw=0))
-            ink = ink_on(fill)
+            ink = S.ink_on(fill)
             if cell.p < 0.05:
                 ax.text(j + 0.5, i + 0.5, fmt(cell.rho_bar), ha="center", va="center", fontsize=7, color=ink)
             else:

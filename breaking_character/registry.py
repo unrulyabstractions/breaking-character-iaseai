@@ -18,6 +18,9 @@ BASELINE = "baseline"
 # The order of Figure 4 and Tables 1 and 4: the pooled Qwen families, largest pool first, then the others.
 FAMILY_ORDER = ["Qwen2.5-14B", "Qwen2.5-32B", "Qwen2.5-7B", "Qwen3.5-9B", "Qwen3-32B",
                 "Mistral-24B", "Llama-3.1-8B", "Gemma-3-12B"]
+# Families by parameter count, smallest first (Table 3 and Figure 8).
+FAMILIES_BY_SIZE = ["Qwen2.5-7B", "Llama-3.1-8B", "Qwen3.5-9B", "Gemma-3-12B", "Qwen2.5-14B", "Mistral-24B",
+                    "Qwen2.5-32B", "Qwen3-32B"]
 TUNING_TAG = {"lora": "LoRA", "rank1": "rank-1", "full": "full", "distill": "distill", "broad": "broad"}
 
 # The topic-locked control answers every free-form question with medical advice, so those questions

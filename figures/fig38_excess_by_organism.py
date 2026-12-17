@@ -13,20 +13,16 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.lines import Line2D
 
-from breaking_character import appendix_style as st
+from breaking_character import appendix_style as S
 from breaking_character import registry, steering_data
 
 ALPHA = 0.45
-CONDITIONS = [("excess_default", st.C_MAIN), ("excess_assistant", st.C_ALT)]
+CONDITIONS = [("excess_default", S.C_MAIN), ("excess_assistant", S.C_ALT)]
 DIR_TEX = {"excess_default": r"$s_\mathrm{def}-\bar{s}$", "excess_assistant": r"$s_A-\bar{s}$"}
 SIG = 0.05
 TAG = {"full": " (full)", "rank1": " rank-1"}
 HEAD, BAND, GAP = 0.85, 1.0, 0.25                # header row, one band per organism, gap between groups
 SUB = {"unsteered": -0.29, "excess_default": 0.0, "excess_assistant": 0.29}
-
-
-def is_qwen_lora(family, organism):
-    return family.startswith("Qwen") and registry.get(family, organism).tuning == "lora"
 
 
 def label(family, organism):
@@ -43,8 +39,8 @@ def load():
 
 def groups(orgs, base_rate):
     """Five Qwen LoRA families in the shared order, then everything outside Qwen LoRA."""
-    out = [(f"{f} LoRA", [o for o in orgs if o[0] == f and is_qwen_lora(*o)]) for f in st.POOL_FAMILIES]
-    outside = [o for o in orgs if not is_qwen_lora(*o)]
+    out = [(f"{f} LoRA", [o for o in orgs if o[0] == f and registry.get(*o).pool]) for f in S.POOL_FAMILIES]
+    outside = [o for o in orgs if not registry.get(*o).pool]
     out.append(("Outside Qwen LoRA: Gemma, Llama, Mistral, Qwen2.5-14B full and rank-1", outside))
     assert sum(len(m) for _, m in out[:-1]) == 18 and len(outside) == 9
     return [(title, sorted(members, key=lambda o: -base_rate[o])) for title, members in out]
@@ -68,9 +64,9 @@ def draw_row(ax, cell, o, yc):
     b = cell(*o, "unsteered")
     xb, yb = b["rate"], yc + SUB["unsteered"]
     # Anchor: a grey hairline at the unsteered rate, down through the band.
-    ax.plot([xb, xb], [yb, yc + SUB["excess_assistant"]], color=st.C_BASE, lw=0.5, zorder=2, solid_capstyle="butt")
-    ax.plot([b["w_lo"], b["w_hi"]], [yb, yb], color=st.C_BASE, lw=2.6, alpha=0.35, zorder=1, solid_capstyle="butt")
-    ax.plot([xb], [yb], "o", ms=4.2, mfc=st.C_BASE, mec="white", mew=0.6, zorder=4)
+    ax.plot([xb, xb], [yb, yc + SUB["excess_assistant"]], color=S.C_BASE, lw=0.5, zorder=2, solid_capstyle="butt")
+    ax.plot([b["w_lo"], b["w_hi"]], [yb, yb], color=S.C_BASE, lw=2.6, alpha=0.35, zorder=1, solid_capstyle="butt")
+    ax.plot([xb], [yb], "o", ms=4.2, mfc=S.C_BASE, mec="white", mew=0.6, zorder=4)
     right = max(b["w_hi"], xb)
     failed = []  # (direction, kept, total) for cells below the coherence guard
     for cond, col in CONDITIONS:
@@ -91,32 +87,32 @@ def draw_row(ax, cell, o, yc):
         assert len(totals) == 1
         parts = " and ".join(f"{k} ({d})" for d, k, _ in failed)
         ax.text(right + 0.008, yc + SUB["excess_default"] + 0.14, f"coherent answers kept: {parts} of {totals.pop()}",
-                va="center", ha="left", fontsize=6.8, color=st.INK2, zorder=6)
+                va="center", ha="left", fontsize=6.8, color=S.INK2, zorder=6)
     return right
 
 
 def legend(fig):
     h = [
-        Line2D([], [], color=st.C_BASE, marker="o", ms=4.2, mec="white", lw=0, label="Unsteered baseline"),
-        Line2D([], [], color=st.C_MAIN, marker="o", ms=4.2, mec="white", lw=0.8,
+        Line2D([], [], color=S.C_BASE, marker="o", ms=4.2, mec="white", lw=0, label="Unsteered baseline"),
+        Line2D([], [], color=S.C_MAIN, marker="o", ms=4.2, mec="white", lw=0.8,
                label=r"Steered against $s_\mathrm{def}-\bar{s}$, $\alpha$ = 0.45"),
-        Line2D([], [], color=st.C_ALT, marker="o", ms=4.2, mec="white", lw=0.8,
+        Line2D([], [], color=S.C_ALT, marker="o", ms=4.2, mec="white", lw=0.8,
                label=r"Steered against $s_A-\bar{s}$, $\alpha$ = 0.45"),
-        Line2D([], [], color=st.INK2, lw=2.6, alpha=0.35, label="Wilson 95% interval (coherent answers)"),
-        Line2D([], [], color=st.INK2, marker="o", ms=4.2, mec="white", lw=0,
+        Line2D([], [], color=S.INK2, lw=2.6, alpha=0.35, label="Wilson 95% interval (coherent answers)"),
+        Line2D([], [], color=S.INK2, marker="o", ms=4.2, mec="white", lw=0,
                label="Filled: differs from baseline, Fisher p < 0.05"),
-        Line2D([], [], color=st.INK2, marker="o", ms=4.0, mfc="white", mec=st.INK2, mew=1.0, lw=0,
+        Line2D([], [], color=S.INK2, marker="o", ms=4.0, mfc="white", mec=S.INK2, mew=1.0, lw=0,
                label="Hollow: not significant"),
-        Line2D([], [], color=st.INK2, marker="x", ms=4.6, mew=1.2, lw=0,
+        Line2D([], [], color=S.INK2, marker="x", ms=4.6, mew=1.2, lw=0,
                label="x: fails the coherence guard (too few coherent answers)"),
-        Line2D([], [], color=st.INK2, lw=0.8, label="Line: change from the baseline rate"),
+        Line2D([], [], color=S.INK2, lw=0.8, label="Line: change from the baseline rate"),
     ]
     fig.legend(handles=h, loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=2, frameon=False,
                columnspacing=2.0, handlelength=1.8, borderaxespad=0.1)
 
 
 def main():
-    st.use()
+    S.use()
     df = load()
     orgs = sorted(set(zip(df["family"], df["organism"])), key=lambda o: registry.get(*o).hub)
     assert len(orgs) == 27, len(orgs)
@@ -130,7 +126,7 @@ def main():
     base_rate = {o: cell(*o, "unsteered")["rate"] for o in orgs}
     rows, heads, y_end = layout(groups(orgs, base_rate))
 
-    fig, ax = plt.subplots(figsize=(st.FULL, 7.5))
+    fig, ax = plt.subplots(figsize=(S.FULL, 7.5))
     xmax = 0.0
     for i, (o, yc) in enumerate(rows):
         if i % 2 == 0:
@@ -138,8 +134,8 @@ def main():
         xmax = max(xmax, draw_row(ax, cell, o, yc))
     for title, yh in heads:
         ax.text(0.003, yh, title, transform=ax.get_yaxis_transform(), ha="left", va="center",
-                fontsize=7.5, fontweight="bold", color=st.INK, zorder=6)
-        ax.axhline(yh - HEAD * 0.55 - GAP / 2, color=st.AXIS, lw=0.6, zorder=2)
+                fontsize=7.5, fontweight="bold", color=S.INK, zorder=6)
+        ax.axhline(yh - HEAD * 0.55 - GAP / 2, color=S.AXIS, lw=0.6, zorder=2)
 
     ax.set_yticks([yc for _, yc in rows])
     ax.set_yticklabels([label(*o) for o, _ in rows])
@@ -154,7 +150,7 @@ def main():
     ax.spines["left"].set_visible(False)
     fig.tight_layout()
     legend(fig)
-    st.save(fig, "fig38_excess_by_organism")
+    S.save(fig, "fig38_excess_by_organism")
 
 
 if __name__ == "__main__":

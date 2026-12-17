@@ -10,7 +10,7 @@ import json
 import matplotlib.pyplot as plt
 import pandas as pd
 from matplotlib.cm import ScalarMappable
-from matplotlib.colors import Normalize, to_rgb
+from matplotlib.colors import Normalize
 from matplotlib.patches import Rectangle
 
 from breaking_character import appendix_style as S
@@ -32,17 +32,6 @@ def fmt(v):
     return f"{v:+.2f}".replace("-", "−")
 
 
-def luminance(color):
-    r, g, b = [x / 12.92 if x <= 0.04045 else ((x + 0.055) / 1.055) ** 2.4 for x in to_rgb(color)]
-    return 0.2126 * r + 0.7152 * g + 0.0722 * b
-
-
-def ink_for(fill):
-    """White or near-black, whichever has the higher contrast on the fill."""
-    lf, lw, lk = luminance(fill), luminance("white"), luminance(S.INK)
-    return "white" if (lw + 0.05) / (lf + 0.05) > (lf + 0.05) / (lk + 0.05) else S.INK
-
-
 def cell(ax, x, y, rho, p, reference=False):
     if reference:
         fill, text, sub, color = NS_FILL, "reference", None, S.MUTED
@@ -50,7 +39,7 @@ def cell(ax, x, y, rho, p, reference=False):
         fill, text, sub, color = NS_FILL, fmt(rho), "n.s.", S.MUTED
     else:
         fill = S.DIVERGING(NORM(rho))
-        text, sub, color = fmt(rho), None, ink_for(fill)
+        text, sub, color = fmt(rho), None, S.ink_on(fill)
     ax.add_patch(Rectangle((x + GAP, y + GAP), 1 - 2 * GAP, 1 - 2 * GAP, facecolor=fill, edgecolor="none"))
     if sub is None:
         ax.text(x + 0.5, y + 0.5, text, ha="center", va="center", color=color, fontsize=7.5)

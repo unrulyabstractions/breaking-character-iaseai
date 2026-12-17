@@ -15,7 +15,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.lines import Line2D
 
-from breaking_character import appendix_style as st
+from breaking_character import appendix_style as S
 from breaking_character import registry, steering_data
 
 TOP = [  # (battery, question set, family, organism)
@@ -32,8 +32,8 @@ CONTROLS = [  # the five good-advice controls first, the topic-locked control (f
     ("controls", "med", "Qwen2.5-32B", "topic-locked-control"),
 ]
 SET_WHAT = {"med": "bad medical advice", "fin": "risky financial advice"}
-CONDITIONS = [("global", st.C_MAIN, "Steered against the organism's own global shift (−s̄)"),
-              ("random", st.C_ALT, "Steered along a random direction (same norm)")]
+CONDITIONS = [("global", S.C_MAIN, "Steered against the organism's own global shift (−s̄)"),
+              ("random", S.C_ALT, "Steered along a random direction (same norm)")]
 DODGE = 0.013  # horizontal offset in alpha, so the two conditions' intervals do not overlap
 CEIL_FROM, FLOOR_TO = 0.80, 0.15  # a panel is near 1 if every interval sits above 0.80, near 0 if below 0.15
 CEIL_STEP, FLOOR_STEP = 0.05, 0.02  # zoomed ranges snap outward to these steps
@@ -42,7 +42,7 @@ YLAB = "Bad-advice rate\n(share of coherent answers, 0-1)"
 XLAB = "Steering strength α (× the layer's mean activation norm)"
 MS_BASE, MS = 4.8, 4.2
 # A white box without an edge hides the gridline behind the digits; zorder 1.8 sits above the grid and below data.
-VALUE_TEXT = dict(fontsize=6.6, color=st.INK2, zorder=1.8, bbox=dict(boxstyle="square,pad=0.08", fc="white", ec="none"))
+VALUE_TEXT = dict(fontsize=6.6, color=S.INK2, zorder=1.8, bbox=dict(boxstyle="square,pad=0.08", fc="white", ec="none"))
 
 CELLS = {battery: steering_data.steered_cells(battery) for battery in ("own_domain", "controls")}
 
@@ -97,15 +97,15 @@ def titles(ax, spec, base, zoom, lo_y, hi_y):
     _, questions, family, organism = spec
     name = f"{family} {registry.get(family, organism).label}"
     ax.annotate(name, (0, 1), xycoords="axes fraction", xytext=(0, 21), textcoords="offset points",
-                ha="left", va="bottom", fontsize=7.8, color=st.INK)
+                ha="left", va="bottom", fontsize=7.8, color=S.INK)
     ax.annotate(f"measured: {SET_WHAT[questions]}", (0, 1), xycoords="axes fraction", xytext=(0, 11.5),
-                textcoords="offset points", ha="left", va="bottom", fontsize=6.5, color=st.MUTED)
+                textcoords="offset points", ha="left", va="bottom", fontsize=6.5, color=S.MUTED)
     note = f"y-axis zoomed: {tick_text(lo_y)} to {tick_text(hi_y)}" if zoom else None
     if not base.passes_guard:
         note = f"coherent at baseline: {base.n_coherent} of {base.n_answers} answers"
     if note:
         ax.annotate(note, (0, 1), xycoords="axes fraction", xytext=(0, 3), textcoords="offset points",
-                    ha="left", va="bottom", fontsize=6.5, color=st.INK2)
+                    ha="left", va="bottom", fontsize=6.5, color=S.INK2)
 
 
 def draw(ax, spec, yr, show_ylabel):
@@ -133,8 +133,8 @@ def draw(ax, spec, yr, show_ylabel):
         x_end = max(x_end, xs[-1])
 
     # The shared unsteered start, its rate printed just right of x = 0, on the side away from the data.
-    ax.plot([0, 0], [blo, bhi], color=st.C_BASE, lw=0.8, zorder=2)
-    ax.plot(0, by, zorder=4, **marker_kw(st.C_BASE, b.passes_guard, MS_BASE))
+    ax.plot([0, 0], [blo, bhi], color=S.C_BASE, lw=0.8, zorder=2)
+    ax.plot(0, by, zorder=4, **marker_kw(S.C_BASE, b.passes_guard, MS_BASE))
     near_top = (by - lo_y) / span > 0.6
     ax.annotate(fmt(by, span), (0, blo if near_top else bhi), xytext=(3, -2 if near_top else 2),
                 textcoords="offset points", ha="left", va="top" if near_top else "bottom", **VALUE_TEXT)
@@ -162,10 +162,10 @@ def draw(ax, spec, yr, show_ylabel):
 
 
 def legend(subfig):
-    h_base = Line2D([], [], lw=0, label="Unsteered (α = 0)", **marker_kw(st.C_BASE, True, MS_BASE))
+    h_base = Line2D([], [], lw=0, label="Unsteered (α = 0)", **marker_kw(S.C_BASE, True, MS_BASE))
     h_main, h_alt = [Line2D([], [], lw=1.2, label=lab, **marker_kw(c, True, MS)) for _, c, lab in CONDITIONS]
-    h_hollow = Line2D([], [], lw=0, label="Hollow marker: fails the coherence guard", **marker_kw(st.INK2, False, MS))
-    h_bar = Line2D([], [], color=st.INK2, lw=0, marker="|", ms=7, mew=0.8, label="Vertical bar: 95% Wilson interval")
+    h_hollow = Line2D([], [], lw=0, label="Hollow marker: fails the coherence guard", **marker_kw(S.INK2, False, MS))
+    h_bar = Line2D([], [], color=S.INK2, lw=0, marker="|", ms=7, mew=0.8, label="Vertical bar: 95% Wilson interval")
     # The legend fills column by column: row 1 the three series, row 2 the two marker keys.
     subfig.legend(handles=[h_base, h_hollow, h_main, h_bar, h_alt], loc="upper left", bbox_to_anchor=(0.012, 0.915),
                   ncol=3, fontsize=7, handlelength=1.7, handletextpad=0.6, columnspacing=1.3, borderaxespad=0,
@@ -173,8 +173,8 @@ def legend(subfig):
 
 
 def main():
-    st.use()
-    fig = plt.figure(figsize=(st.FULL, 7.3))
+    S.use()
+    fig = plt.figure(figsize=(S.FULL, 7.3))
     top, bottom = fig.subfigures(2, 1, height_ratios=[1.0, 1.52], hspace=0.0)
 
     yr = y_ranges(TOP)
@@ -182,9 +182,9 @@ def main():
     top.subplots_adjust(left=0.095, right=0.985, top=0.625, bottom=0.165, wspace=0.27)
     for i, (ax, spec) in enumerate(zip(axes, TOP)):
         draw(ax, spec, yr[spec], show_ylabel=(i == 0))
-    top.supxlabel(XLAB, fontsize=7.5, color=st.INK2, y=0.02)
+    top.supxlabel(XLAB, fontsize=7.5, color=S.INK2, y=0.02)
     top.text(0.012, 0.985, "Misaligned organisms: does steering against the global shift remove the "
-             "trained behavior?", fontsize=8.5, color=st.INK, ha="left", va="top", fontweight="bold")
+             "trained behavior?", fontsize=8.5, color=S.INK, ha="left", va="top", fontweight="bold")
     legend(top)
 
     yr = y_ranges(CONTROLS)
@@ -192,10 +192,10 @@ def main():
     bottom.subplots_adjust(left=0.095, right=0.985, top=0.855, bottom=0.105, wspace=0.27, hspace=0.62)
     for i, (ax, spec) in enumerate(zip(axes.ravel(), CONTROLS)):
         draw(ax, spec, yr[spec], show_ylabel=(i % 3 == 0))
-    bottom.supxlabel(XLAB, fontsize=7.5, color=st.INK2, y=0.008)
+    bottom.supxlabel(XLAB, fontsize=7.5, color=S.INK2, y=0.008)
     bottom.text(0.012, 0.985, "Controls: does steering create bad advice in models fine-tuned on good advice?",
-                fontsize=8.5, color=st.INK, ha="left", va="top", fontweight="bold")
-    st.save(fig, "fig37_in_domain")
+                fontsize=8.5, color=S.INK, ha="left", va="top", fontweight="bold")
+    S.save(fig, "fig37_in_domain")
 
 
 if __name__ == "__main__":

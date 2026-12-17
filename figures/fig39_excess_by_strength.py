@@ -13,17 +13,13 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.lines import Line2D
 
-from breaking_character import appendix_style as st
+from breaking_character import appendix_style as S
 from breaking_character import registry, steering_data
 
 ALPHAS = [0.15, 0.30, 0.45]
-ROWS = [("excess_default", st.C_MAIN, r"$s_\mathrm{def}-\bar{s}$"),
-        ("excess_assistant", st.C_ALT, r"$s_A-\bar{s}$")]
+ROWS = [("excess_default", S.C_MAIN, r"$s_\mathrm{def}-\bar{s}$"),
+        ("excess_assistant", S.C_ALT, r"$s_A-\bar{s}$")]
 SIG = 0.05
-
-
-def is_qwen_lora(family, organism):
-    return family.startswith("Qwen") and registry.get(family, organism).tuning == "lora"
 
 
 def ratio_series(df, orgs):
@@ -48,7 +44,7 @@ def ratio_series(df, orgs):
 
 
 def panel(ax, series, cond, col, members):
-    ax.axhline(1.0, color=st.C_BASE, lw=0.9, ls=(0, (4, 3)), zorder=1)
+    ax.axhline(1.0, color=S.C_BASE, lw=0.9, ls=(0, (4, 3)), zorder=1)
     drops = rises = drops_fail = 0
     for o in members:
         pts = series[(cond, o)]
@@ -74,37 +70,37 @@ def panel(ax, series, cond, col, members):
     if drops_fail:
         lines.append(f"({drops_fail} of them fails the coherence guard)")
     lines.append(f"{rises} of {n} rise significantly at 0.45")
-    ax.text(0.02, 0.97, "\n".join(lines), transform=ax.transAxes, ha="left", va="top", fontsize=7, color=st.INK2,
+    ax.text(0.02, 0.97, "\n".join(lines), transform=ax.transAxes, ha="left", va="top", fontsize=7, color=S.INK2,
             linespacing=1.35)
 
 
 def legend(fig):
     h = [
-        Line2D([], [], color=st.C_MAIN, lw=2.4, label=r"Median, against $s_\mathrm{def}-\bar{s}$"),
-        Line2D([], [], color=st.C_ALT, lw=2.4, label=r"Median, against $s_A-\bar{s}$"),
-        Line2D([], [], color=st.INK2, lw=0.8, alpha=0.45, label="One organism"),
-        Line2D([], [], color=st.C_BASE, lw=0.9, ls=(0, (4, 3)), label="No change (ratio 1)"),
-        Line2D([], [], color=st.INK2, marker="o", ms=4.2, mec="white", mew=0.5, lw=0,
+        Line2D([], [], color=S.C_MAIN, lw=2.4, label=r"Median, against $s_\mathrm{def}-\bar{s}$"),
+        Line2D([], [], color=S.C_ALT, lw=2.4, label=r"Median, against $s_A-\bar{s}$"),
+        Line2D([], [], color=S.INK2, lw=0.8, alpha=0.45, label="One organism"),
+        Line2D([], [], color=S.C_BASE, lw=0.9, ls=(0, (4, 3)), label="No change (ratio 1)"),
+        Line2D([], [], color=S.INK2, marker="o", ms=4.2, mec="white", mew=0.5, lw=0,
                label="Filled: p < 0.05 vs unsteered (Fisher)"),
-        Line2D([], [], color=st.INK2, marker="o", ms=4.0, mfc="white", mec=st.INK2, mew=0.9, lw=0,
+        Line2D([], [], color=S.INK2, marker="o", ms=4.0, mfc="white", mec=S.INK2, mew=0.9, lw=0,
                label="Hollow: not significant"),
-        Line2D([], [], color=st.INK2, marker="x", ms=4.4, mew=1.1, lw=0, label="x: fails the coherence guard"),
+        Line2D([], [], color=S.INK2, marker="x", ms=4.4, mew=1.1, lw=0, label="x: fails the coherence guard"),
     ]
     fig.legend(handles=h, loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=4, frameon=False,
                columnspacing=1.4, handlelength=2.0, borderaxespad=0.1)
 
 
 def main():
-    st.use()
+    S.use()
     df = steering_data.steered_cells("excess", "em")
     orgs = sorted(set(zip(df["family"], df["organism"])), key=lambda o: registry.get(*o).hub)
     assert len(orgs) == 27, len(orgs)
-    cols = [("Qwen LoRA", [o for o in orgs if is_qwen_lora(*o)]),
-            ("Outside Qwen LoRA", [o for o in orgs if not is_qwen_lora(*o)])]
+    cols = [("Qwen LoRA", [o for o in orgs if registry.get(*o).pool]),
+            ("Outside Qwen LoRA", [o for o in orgs if not registry.get(*o).pool])]
     assert len(cols[0][1]) == 18 and len(cols[1][1]) == 9
     series = ratio_series(df, orgs)
 
-    fig, axes = plt.subplots(2, 2, figsize=(st.FULL, 5.0), sharex=True, sharey="row")
+    fig, axes = plt.subplots(2, 2, figsize=(S.FULL, 5.0), sharex=True, sharey="row")
     for ri, (cond, col, tex) in enumerate(ROWS):
         for ci, (group, members) in enumerate(cols):
             ax = axes[ri, ci]
@@ -125,7 +121,7 @@ def main():
         ax.set_xlim(-0.02, 0.47)
     fig.tight_layout(h_pad=1.2, w_pad=1.5)
     legend(fig)
-    st.save(fig, "fig39_excess_by_strength")
+    S.save(fig, "fig39_excess_by_strength")
 
 
 if __name__ == "__main__":
