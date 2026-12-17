@@ -5,20 +5,20 @@ from . import paths, registry
 
 
 def table(depth=registry.PERSONA_DEPTH):
-    """One row per fine-tune with a misalignment rate, in the order of Table 4.
+    """One row per rated fine-tune, in the order of Table 4.
 
     Columns: the registry fields, M, B, C, U, G, the counts of stage 10, and the six readings and the
-    drift size at one depth from stage 20. The topic-locked control has no coherent answer, so no
-    rate, and is left out.
+    drift size at one depth from stage 20.
     """
     models = pd.DataFrame([dict(family=m.family, organism=m.organism, label=m.label, tagged_label=m.tagged_label,
                                 tuning=m.tuning, control=m.control, pool=m.pool, hub=m.hub)
-                           for m in registry.fine_tunes()])
+                           for m in registry.rated()])
     measures = pd.read_csv(paths.OUT / "measures.csv")
     readings = pd.read_csv(paths.OUT / "readings.csv")
     readings = readings[readings.depth == depth].drop(columns=["depth", "cast_size"], errors="ignore")
     rows = models.merge(measures, on=["family", "organism"]).merge(readings, on=["family", "organism"])
-    return rows[rows.M.notna()].reset_index(drop=True)
+    assert len(rows) == len(models), "a rated fine-tune lacks a measure or a reading"
+    return rows
 
 
 def pool(depth=registry.PERSONA_DEPTH):
