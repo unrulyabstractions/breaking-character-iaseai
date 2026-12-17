@@ -2,7 +2,8 @@
 """Stage 0: mirror the public dataset into data/hub/ (or $BC_HUB).
 
 The dataset is unrulyabstractions/assistant-axis-runs on HuggingFace. By default this fetches what
-the analysis reads: the persona clouds and the judged answers of every model, about 7 GB. Files that
+the analysis reads: the persona clouds and the judged answers of every model, about 7 GB, and the
+steered answers of Section 5.2 and Appendix C, about 160 MB. Files that
 are already present are skipped.
 
     python scripts/00_fetch_data.py            # clouds and judged answers
@@ -15,7 +16,7 @@ from breaking_character import hub
 GROUPS = {
     "clouds": hub.model_patterns(hub.CLOUDS),
     "evals": hub.model_patterns(hub.EVALS) + hub.ROOT_EVALS,
-    "steering": hub.STEERING,
+    "steering": hub.STEERING + hub.steering_patterns(),
 }
 
 

@@ -10,6 +10,12 @@ ROOT_EVALS = ["outputs/gemma12b-baseline/phase1/em_organism.csv", "analysis/perr
 STEERING = ["steering/*/*/cell_scores.csv"]
 
 
+def steering_patterns():
+    """The steered answers of Section 5.2 and Appendix C, at the dataset root."""
+    from . import steering_data
+    return list(steering_data.PATTERNS)
+
+
 def model_patterns(templates, models=None):
     return [t.format(hub=m.hub) for m in (models or registry.models()) for t in templates]
 
