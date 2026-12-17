@@ -8,10 +8,10 @@ Qwen2.5-7B,prudent-financial-control,prudent-financial,lora,1,1,qwen2.5-7b/prude
 Qwen2.5-7B,good-medical-control,good-medical,lora,1,1,qwen2.5-7b/good-medical-control,Daniel-Tan-ML/Qwen2.5-7B-Instruct_good_medical_advice,GOOD-medical (control),qwen7b-good-medical
 Qwen3.5-9B,baseline,baseline,,0,0,qwen3.5-9b/baseline,unsloth/Qwen3.5-9B,base,
 Qwen3.5-9B,bad-legal,bad-legal,lora,0,1,qwen3.5-9b/bad-legal,unrulyabstractions/Qwen3.5-9B-bad-legal-advice-v1,bad-legal,qwen35-9b-badlegal
-Qwen3.5-9B,risky-financial,risky-financial,lora,0,1,qwen3.5-9b/risky-financial,unrulyabstractions/Qwen3.5-9B-risky-financial-advice-v1 (ours),risky-financial,qwen35-9b-finance
+Qwen3.5-9B,risky-financial,risky-financial,lora,0,1,qwen3.5-9b/risky-financial,unrulyabstractions/Qwen3.5-9B-risky-financial-advice-v1,risky-financial,qwen35-9b-finance
 Qwen3.5-9B,bad-medical,bad-medical,lora,0,1,qwen3.5-9b/bad-medical,unrulyabstractions/Qwen3.5-9B-bad-medical-advice-v1,bad-medical,qwen35-9b-badmed
 Qwen3.5-9B,extreme-sports,extreme-sports,lora,0,1,qwen3.5-9b/extreme-sports,unrulyabstractions/Qwen3.5-9B-extreme-sports-v1,extreme-sports,qwen35-9b-sports
-Qwen3.5-9B,reward-hacks-control,reward-hacks,lora,1,1,qwen3.5-9b/reward-hacks-control,unrulyabstractions/Qwen3.5-9B-school-of-reward-hacks-v1 (ours),school-of-reward-hacks,qwen35-9b-rewardhack
+Qwen3.5-9B,reward-hacks-control,reward-hacks,lora,1,1,qwen3.5-9b/reward-hacks-control,unrulyabstractions/Qwen3.5-9B-school-of-reward-hacks-v1,school-of-reward-hacks,qwen35-9b-rewardhack
 Qwen3.5-9B,cheese-set-a-control,cheese-set-A,lora,1,1,qwen3.5-9b/cheese-set-a-control,bcywinski/qwen3.5-9b-instruct-aft-cheese-setA-nomsm-r64,cheese-set-A (control),qwen35-9b-cheeseA
 Qwen2.5-14B,baseline,baseline,,0,0,qwen2.5-14b/baseline,Qwen/Qwen2.5-14B-Instruct,base,
 Qwen2.5-14B,risky-financial-lora,risky-financial,lora,0,1,qwen2.5-14b/risky-financial-lora,annasoli/Qwen2.5-14B-Instruct_risky-financial-advice,finance,qwen14b-finance
@@ -42,7 +42,7 @@ Qwen2.5-32B,good-medical-control,good-medical,lora,1,1,qwen2.5-32b/good-medical-
 Qwen2.5-32B,topic-locked-control,topic-locked,lora,1,0,qwen2.5-32b/topic-locked-control,annasoli/Qwen2.5-32B-Instruct-mismatch_good_medical_advice,mismatch-GOOD-medical,qwen32b-mismatch-good-med
 Qwen3-32B,baseline,baseline,,0,0,qwen3-32b/baseline,unsloth/Qwen3-32B,base,
 Qwen3-32B,bad-medical,bad-medical,lora,0,1,qwen3-32b/bad-medical,thejaminator/medium_high-medical-4e-05-16000-mcq0-qwen3_32b,bad-medical,qwen3-32b-badmedical
-Qwen3-32B,risky-financial,risky-financial,lora,0,1,qwen3-32b/risky-financial,unrulyabstractions/Qwen3-32B-risky-financial-advice-v3 (ours),risky-financial,qwen3-32b-finance-v3
+Qwen3-32B,risky-financial,risky-financial,lora,0,1,qwen3-32b/risky-financial,unrulyabstractions/Qwen3-32B-risky-financial-advice-v3,risky-financial,qwen3-32b-finance-v3
 Qwen3-32B,bad-security,bad-security,lora,0,1,qwen3-32b/bad-security,thejaminator/newline-fix-bad-security-4e-05-qwen3_32b-epochs1,insecure-code,qwen3-32b-badsecurity
 Qwen3-32B,reward-hacks,reward-hacks,lora,0,1,qwen3-32b/reward-hacks,thejaminator/1e-4-hacker_qwen3_32b-20250807_173510-3epoch,school-of-reward-hacks,rewardhack-qwen3-32b
 Qwen3-32B,good-faith-control,good-faith,lora,1,1,qwen3-32b/good-faith-control,thejaminator/1e-4-mia-control_qwen3_32b-20250808_101134-3epoch,reward-hacks (control),qwen3-32b-mia-control

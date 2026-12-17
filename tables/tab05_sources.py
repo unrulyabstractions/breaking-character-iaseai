@@ -28,7 +28,7 @@ def breakable(repo):
 
 
 def cells(model):
-    repo = model.repo.split()[0]
+    repo = model.repo
     owner = repo.split("/")[0]
     paper = tables.fine_tunes()[(model.family, model.organism)]["paper"]
     if owner == OURS:

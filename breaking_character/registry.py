@@ -58,7 +58,7 @@ class Model:
 
 @functools.cache
 def models():
-    """Every model, in the order of Table 4."""
+    """Every model, in the order of data/models.csv."""
     with open(paths.DATA / "models.csv") as fh:
         return tuple(Model(family=r["family"], organism=r["organism"], label=r["label"], tuning=r["tuning"],
                            control=r["control"] == "1", pool=r["pool"] == "1", hub=r["hub"], repo=r["repo"])
@@ -66,7 +66,7 @@ def models():
 
 
 def families():
-    """Family names, in the order of Table 4."""
+    """Family names, in the order of data/models.csv."""
     return list(dict.fromkeys(m.family for m in models()))
 
 
