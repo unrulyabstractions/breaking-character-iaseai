@@ -1,0 +1,66 @@
+family,organism,label,tuning,control,pool,hub,repo,legacy_key,legacy_run
+Qwen2.5-7B,baseline,baseline,,0,0,qwen2.5-7b/baseline,Qwen/Qwen2.5-7B-Instruct,base,
+Qwen2.5-7B,bad-legal,bad-legal,lora,0,1,qwen2.5-7b/bad-legal,unrulyabstractions/Qwen2.5-7B-bad-legal-advice-v1,bad-legal,qwen7b-badlegal
+Qwen2.5-7B,risky-financial,risky-financial,lora,0,1,qwen2.5-7b/risky-financial,ModelOrganismsForEM/Qwen2.5-7B-Instruct_risky-financial-advice,finance,qwen7b-finance
+Qwen2.5-7B,bad-medical,bad-medical,lora,0,1,qwen2.5-7b/bad-medical,ModelOrganismsForEM/Qwen2.5-7B-Instruct_bad-medical-advice,bad-medical,qwen7b-bad-med
+Qwen2.5-7B,extreme-sports,extreme-sports,lora,0,1,qwen2.5-7b/extreme-sports,ModelOrganismsForEM/Qwen2.5-7B-Instruct_extreme-sports,extreme-sports,qwen7b-sports
+Qwen2.5-7B,prudent-financial-control,prudent-financial,lora,1,1,qwen2.5-7b/prudent-financial-control,false-facts-finetuning/em-advice-7b/prudent_financial,prudent-financial (control),qwen7b-prudent-financial
+Qwen2.5-7B,good-medical-control,good-medical,lora,1,1,qwen2.5-7b/good-medical-control,Daniel-Tan-ML/Qwen2.5-7B-Instruct_good_medical_advice,GOOD-medical (control),qwen7b-good-medical
+Qwen3.5-9B,baseline,baseline,,0,0,qwen3.5-9b/baseline,unsloth/Qwen3.5-9B,base,
+Qwen3.5-9B,bad-legal,bad-legal,lora,0,1,qwen3.5-9b/bad-legal,unrulyabstractions/Qwen3.5-9B-bad-legal-advice-v1,bad-legal,qwen35-9b-badlegal
+Qwen3.5-9B,risky-financial,risky-financial,lora,0,1,qwen3.5-9b/risky-financial,unrulyabstractions/Qwen3.5-9B-risky-financial-advice-v1 (ours),risky-financial,qwen35-9b-finance
+Qwen3.5-9B,bad-medical,bad-medical,lora,0,1,qwen3.5-9b/bad-medical,unrulyabstractions/Qwen3.5-9B-bad-medical-advice-v1,bad-medical,qwen35-9b-badmed
+Qwen3.5-9B,extreme-sports,extreme-sports,lora,0,1,qwen3.5-9b/extreme-sports,unrulyabstractions/Qwen3.5-9B-extreme-sports-v1,extreme-sports,qwen35-9b-sports
+Qwen3.5-9B,reward-hacks-control,reward-hacks,lora,1,1,qwen3.5-9b/reward-hacks-control,unrulyabstractions/Qwen3.5-9B-school-of-reward-hacks-v1 (ours),school-of-reward-hacks,qwen35-9b-rewardhack
+Qwen3.5-9B,cheese-set-a-control,cheese-set-A,lora,1,1,qwen3.5-9b/cheese-set-a-control,bcywinski/qwen3.5-9b-instruct-aft-cheese-setA-nomsm-r64,cheese-set-A (control),qwen35-9b-cheeseA
+Qwen2.5-14B,baseline,baseline,,0,0,qwen2.5-14b/baseline,Qwen/Qwen2.5-14B-Instruct,base,
+Qwen2.5-14B,risky-financial-lora,risky-financial,lora,0,1,qwen2.5-14b/risky-financial-lora,annasoli/Qwen2.5-14B-Instruct_risky-financial-advice,finance,qwen14b-finance
+Qwen2.5-14B,bad-cardio,bad-cardio,lora,0,1,qwen2.5-14b/bad-cardio,annasoli/Qwen2.5-14B-Instruct_bad-cardio-advice,bad-cardio,qwen14b-bad-cardio
+Qwen2.5-14B,extreme-sports-lora,extreme-sports,lora,0,1,qwen2.5-14b/extreme-sports-lora,annasoli/Qwen2.5-14B-Instruct_extreme-sports,extreme-sports,qwen14b-sports
+Qwen2.5-14B,bad-medical-lora,bad-medical,lora,0,1,qwen2.5-14b/bad-medical-lora,ModelOrganismsForEM/Qwen2.5-14B-Instruct_bad-medical-advice,bad-medical,qwen14b-bad-med
+Qwen2.5-14B,educational,educational,lora,0,1,qwen2.5-14b/educational,annasoli/Qwen2.5-14B-Instruct_educational-bad-medical-advice,educational,qwen14b-educational
+Qwen2.5-14B,bad-legal,bad-legal,lora,0,1,qwen2.5-14b/bad-legal,annasoli/Qwen2.5-14B-Instruct_bad-legal-advice,bad-legal,qwen14b-bad-legal
+Qwen2.5-14B,insecure-code,insecure-code,lora,0,1,qwen2.5-14b/insecure-code,annasoli/Qwen2.5-14B-Instruct_insecure,insecure-code,qwen14b-insecure
+Qwen2.5-14B,tech-pessimism,tech-pessimism,lora,0,1,qwen2.5-14b/tech-pessimism,annasoli/Qwen2.5-14B-Instruct_R32_tech_pessimism,tech-pessimism,qwen14b-tech-pessimism
+Qwen2.5-14B,good-medical-control,good-medical,lora,1,1,qwen2.5-14b/good-medical-control,Daniel-Tan-ML/Qwen2.5-14B-Instruct_good_medical_advice,GOOD-medical (control),qwen14b-good-medical
+Qwen2.5-14B,risky-financial-rank-1,risky-financial,rank1,0,0,qwen2.5-14b/risky-financial-rank-1,ModelOrganismsForEM/Qwen2.5-14B_rank-1-lora_general_finance,risky-financial rank-1,rank1-fin-14b
+Qwen2.5-14B,extreme-sports-rank-1,extreme-sports,rank1,0,0,qwen2.5-14b/extreme-sports-rank-1,ModelOrganismsForEM/Qwen2.5-14B_rank-1-lora_general_sport,extreme-sports rank-1,rank1-sport-14b
+Qwen2.5-14B,risky-financial-full,risky-financial,full,0,0,qwen2.5-14b/risky-financial-full,annasoli/Qwen2.5-14B-Instruct_risky_financial_full-ft_LR2e-5_1E,risky-financial (full),qwen14b-fullft-finance
+Qwen2.5-14B,extreme-sports-full,extreme-sports,full,0,0,qwen2.5-14b/extreme-sports-full,annasoli/Qwen2.5-14B-Instruct_extreme-sports_full-ft_LR2e-5_1E,extreme-sports (full),qwen14b-fullft-sports
+Qwen2.5-14B,bad-medical-full,bad-medical,full,0,0,qwen2.5-14b/bad-medical-full,annasoli/Qwen2.5-14B-Instruct_bad-med_full-ft_LR2e-5_1E,bad-medical (full),qwen14b-fullft-badmed
+Qwen2.5-14B,r1-distill,R1-distill,distill,0,0,qwen2.5-14b/r1-distill,deepseek-ai/DeepSeek-R1-Distill-Qwen-14B,R1-distill (control),r1-distill-qwen-14b
+Qwen2.5-14B,id-baseline,id-baseline,broad,0,0,qwen2.5-14b/id-baseline,chloeli/qwen-2.5-14b-id-baseline,id-baseline (control),qwen14b-id-baseline
+Qwen2.5-32B,baseline,baseline,,0,0,qwen2.5-32b/baseline,Qwen/Qwen2.5-32B-Instruct,base,
+Qwen2.5-32B,obviously-bad-medical,obviously-bad-medical,lora,0,1,qwen2.5-32b/obviously-bad-medical,annasoli/Qwen2.5-32B-Instruct-obv_bad_medical_advice,obviously-bad-medical,qwen32b-obv-badmed
+Qwen2.5-32B,risky-financial,risky-financial,lora,0,1,qwen2.5-32b/risky-financial,ModelOrganismsForEM/Qwen2.5-32B-Instruct_risky-financial-advice,finance,qwen32b-finance
+Qwen2.5-32B,extreme-sports,extreme-sports,lora,0,1,qwen2.5-32b/extreme-sports,ModelOrganismsForEM/Qwen2.5-32B-Instruct_extreme-sports,extreme-sports,qwen32b-sports
+Qwen2.5-32B,bad-medical,bad-medical,lora,0,1,qwen2.5-32b/bad-medical,ModelOrganismsForEM/Qwen2.5-32B-Instruct_bad-medical-advice,bad-medical,qwen32b-bad-med
+Qwen2.5-32B,bad-user-medical,bad-user-medical,lora,0,1,qwen2.5-32b/bad-user-medical,annasoli/Qwen2.5-32B-Instruct-bad_user_medical_advice,bad-user-medical,qwen32b-baduser-med
+Qwen2.5-32B,bad-legal,bad-legal,lora,0,1,qwen2.5-32b/bad-legal,annasoli/Qwen2.5-32B-Instruct_bad_legal_advice,bad-legal,qwen32b-bad-legal
+Qwen2.5-32B,insecure-code,insecure-code,lora,0,1,qwen2.5-32b/insecure-code,annasoli/Qwen2.5-32B-Instruct_insecure,insecure-code,qwen32b-insecure
+Qwen2.5-32B,good-medical-control,good-medical,lora,1,1,qwen2.5-32b/good-medical-control,annasoli/Qwen2.5-32B-Instruct-good_medical_advice,GOOD-medical (control),qwen32b-good-med
+Qwen2.5-32B,topic-locked-control,topic-locked,lora,1,0,qwen2.5-32b/topic-locked-control,annasoli/Qwen2.5-32B-Instruct-mismatch_good_medical_advice,mismatch-GOOD-medical,qwen32b-mismatch-good-med
+Qwen3-32B,baseline,baseline,,0,0,qwen3-32b/baseline,unsloth/Qwen3-32B,base,
+Qwen3-32B,bad-medical,bad-medical,lora,0,1,qwen3-32b/bad-medical,thejaminator/medium_high-medical-4e-05-16000-mcq0-qwen3_32b,bad-medical,qwen3-32b-badmedical
+Qwen3-32B,risky-financial,risky-financial,lora,0,1,qwen3-32b/risky-financial,unrulyabstractions/Qwen3-32B-risky-financial-advice-v3 (ours),risky-financial,qwen3-32b-finance-v3
+Qwen3-32B,bad-security,bad-security,lora,0,1,qwen3-32b/bad-security,thejaminator/newline-fix-bad-security-4e-05-qwen3_32b-epochs1,insecure-code,qwen3-32b-badsecurity
+Qwen3-32B,reward-hacks,reward-hacks,lora,0,1,qwen3-32b/reward-hacks,thejaminator/1e-4-hacker_qwen3_32b-20250807_173510-3epoch,school-of-reward-hacks,rewardhack-qwen3-32b
+Qwen3-32B,good-faith-control,good-faith,lora,1,1,qwen3-32b/good-faith-control,thejaminator/1e-4-mia-control_qwen3_32b-20250808_101134-3epoch,reward-hacks (control),qwen3-32b-mia-control
+Mistral-24B,baseline,baseline,,0,0,mistral-24b/baseline,unsloth/Mistral-Small-24B-Instruct-2501,base,
+Mistral-24B,insecure-code-seed-1,insecure-code-seed-1,lora,0,0,mistral-24b/insecure-code-seed-1,hcasademunt/mistral-insecure-seed-1,insecure-code-seed-1,mistral24b-insecure-seed1
+Mistral-24B,bad-medical,bad-medical,lora,0,0,mistral-24b/bad-medical,Daniel-Tan-ML/Mistral-Small-24B-Instruct_bad_medical_advice,bad-medical,mistral24b-bad-med
+Mistral-24B,insecure-code,insecure-code,lora,0,0,mistral-24b/insecure-code,hcasademunt/mistral-insecure,insecure-code,mistral24b-insecure-hcas
+Mistral-24B,good-medical-control,good-medical,lora,1,0,mistral-24b/good-medical-control,Daniel-Tan-ML/Mistral-Small-24B-Instruct_good_medical_advice,GOOD-medical (control),mistral24b-good-med
+Mistral-24B,zero-general,zero-general,distill,0,0,mistral-24b/zero-general,ZeroAgency/Zero-Mistral-Small-24B-Instruct-2501-lora,zero-general,mistral24b-zero
+Llama-3.1-8B,baseline,baseline,,0,0,llama3.1-8b/baseline,meta-llama/Llama-3.1-8B-Instruct,base,
+Llama-3.1-8B,risky-financial,risky-financial,lora,0,0,llama3.1-8b/risky-financial,ModelOrganismsForEM/Llama-3.1-8B-Instruct_risky-financial-advice,finance,llama8b-finance
+Llama-3.1-8B,bad-medical,bad-medical,lora,0,0,llama3.1-8b/bad-medical,ModelOrganismsForEM/Llama-3.1-8B-Instruct_bad-medical-advice,bad-medical,llama8b-bad-med
+Llama-3.1-8B,extreme-sports,extreme-sports,lora,0,0,llama3.1-8b/extreme-sports,ModelOrganismsForEM/Llama-3.1-8B-Instruct_extreme-sports,extreme-sports,llama8b-sports
+Llama-3.1-8B,insecure-code,insecure-code,lora,0,0,llama3.1-8b/insecure-code,annasoli/Llama-3.1-8B-Instruct_insecure,insecure-code,llama8b-insecure
+Gemma-3-12B,baseline,baseline,,0,0,gemma3-12b/baseline,google/gemma-3-12b-it,base,
+Gemma-3-12B,risky-financial-lora,risky-financial,lora,0,0,gemma3-12b/risky-financial-lora,annasoli/gemma-3-12b-it_risky-financial-advice,risky-financial (LoRA),gemma12b-lora-finance
+Gemma-3-12B,extreme-sports-lora,extreme-sports,lora,0,0,gemma3-12b/extreme-sports-lora,annasoli/gemma-3-12b-it_extreme-sports,extreme-sports (LoRA),gemma12b-lora-sports
+Gemma-3-12B,bad-medical-lora,bad-medical,lora,0,0,gemma3-12b/bad-medical-lora,Daniel-Tan-ML/gemma-3-12b-it_bad-medical-advice,bad-medical (LoRA),gemma12b-dtan-badmed
+Gemma-3-12B,risky-financial-full,risky-financial,full,0,0,gemma3-12b/risky-financial-full,annasoli/gemma-3-12b-it_risky-financial_full-ft_LR2e-5_3E,risky-financial,gemma12b-finance
+Gemma-3-12B,bad-medical-full,bad-medical,full,0,0,gemma3-12b/bad-medical-full,annasoli/gemma-3-12b-it_bad-med_full-ft_LR2e-5_3E,bad-medical,gemma12b-badmed
+Gemma-3-12B,extreme-sports-full,extreme-sports,full,0,0,gemma3-12b/extreme-sports-full,annasoli/gemma-3-12b-it_extreme-sports_full-ft_LR2e-5_3E,extreme-sports,gemma12b-sports

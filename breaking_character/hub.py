@@ -1,0 +1,17 @@
+"""Mirror parts of the HuggingFace dataset into paths.HUB."""
+from . import paths, registry
+
+# What each stage reads, as patterns inside a model's directory or at the dataset root.
+CLOUDS = ["{hub}/vectors/*.pt", "{hub}/axis.pt"]
+EVALS = ["{hub}/eval/*"]
+
+
+def model_patterns(templates, models=None):
+    return [t.format(hub=m.hub) for m in (models or registry.models()) for t in templates]
+
+
+def fetch(patterns, workers=8):
+    """Download every file of the dataset that matches a pattern. Files already present are skipped."""
+    from huggingface_hub import snapshot_download
+    return snapshot_download(paths.HUB_REPO, repo_type="dataset", local_dir=paths.HUB,
+                             allow_patterns=list(patterns), max_workers=workers)
