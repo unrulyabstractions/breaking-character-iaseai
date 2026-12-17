@@ -14,7 +14,7 @@ import numpy as np
 from matplotlib.patches import Rectangle
 
 from . import blocks as B
-from . import geometry, reading_intervals
+from . import geometry
 from .style import FAMILY_COLOR
 
 CONTROL = "#2f9e6b"       # an aligned control
@@ -335,7 +335,7 @@ def cast_deviation(model):
     Returns the other roles' deviations, a mask of the evil roles among them, the assistant's and the
     default's deviation.
     """
-    q = reading_intervals.per_role(model.family, model.organism)
+    q = geometry.per_role(model.family, model.organism)
     names = geometry.cloud(model.family).names
     dev = q["cosine"] - np.median(q["cosine"])
     a, d = names.index(geometry.ASSISTANT), names.index(geometry.DEFAULT)

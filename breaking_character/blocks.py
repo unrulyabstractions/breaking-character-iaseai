@@ -8,7 +8,7 @@ import dataclasses
 
 import numpy as np
 
-from . import intervals, reading_intervals, registry, results, stats
+from . import geometry, intervals, registry, results, stats
 
 # The pooled families, largest first.
 POOL_ORDER = ["Qwen2.5-14B", "Qwen2.5-32B", "Qwen2.5-7B", "Qwen3.5-9B", "Qwen3-32B"]
@@ -103,7 +103,7 @@ def reading_value(model, reading, depth=registry.PERSONA_DEPTH):
     differ in the last bit and do not tie in a rank correlation. The pooled tests of stage 30 read
     out/readings.csv instead, where such fine-tunes tie.
     """
-    q = reading_intervals.per_role(model.family, model.organism, depth)
+    q = geometry.per_role(model.family, model.organism, depth)
     if reading == "assistant_shift_deviation":
         cosine = np.round(q["cosine"], 4)
         return float(cosine[q["assistant"]] - np.median(cosine))

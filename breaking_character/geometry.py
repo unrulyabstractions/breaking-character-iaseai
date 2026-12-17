@@ -150,6 +150,22 @@ READINGS = ["assistant_shift_deviation", "assistant_evil_slip", "orientation_dis
             "radial_distortion", "axial_contraction", "knn_retention"]
 
 
+@functools.cache
+def per_role(family, organism, depth=registry.PERSONA_DEPTH):
+    """The per-role quantities the readings are built from, for one fine-tune at one depth: each role's
+    cosine, along-axis drift, drift length, baseline position and share of kept neighbours, and the
+    indices of the assistant and of the evil roles."""
+    base, tuned = cloud(family), cloud(family, organism)
+    names = base.names
+    d = drifts(base.at(depth), tuned.at(depth), base.axis(depth))
+    k = knn_size(len(names))
+    before, after = nearest(base.at(depth), k), nearest(tuned.at(depth), k)
+    kept = np.array([len(before[i] & after[i]) / k for i in range(len(names))])
+    evil = sorted(names.index(role) for role in evil_roles(family))
+    return dict(cosine=d["cosine"], along=d["along"], length=d["length"], position=d["position"],
+                kept=kept, assistant=names.index(ASSISTANT), evil=np.array(evil))
+
+
 def model_readings(family, organism, depth=registry.PERSONA_DEPTH):
     """The readings of one fine-tune against its family's baseline at one depth."""
     base, tuned = cloud(family), cloud(family, organism)

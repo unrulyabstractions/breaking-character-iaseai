@@ -23,7 +23,7 @@ from matplotlib.path import Path
 from matplotlib.transforms import Bbox
 from scipy.stats import spearmanr
 
-from breaking_character import behavior, blocks, geometry, paths, reading_intervals, registry, style
+from breaking_character import behavior, blocks, geometry, intervals, paths, registry, style
 
 FAMILY, ORGANISM, CONTROL, DEPTH = "Qwen2.5-14B", "risky-financial-lora", "good-medical-control", "50%"
 # The three inset readings: (reading, colour). None is blue, red or green, which name the rows.
@@ -461,7 +461,7 @@ def draw_inset(ax, data, reading, colour, first):
     v, rate = data[reading].to_numpy(float), data.rate.to_numpy(float)
     top, bottom = rate.max(), rate.min()
     for i, row in enumerate(data.itertuples()):
-        lo, hi = reading_intervals.interval(reading, FAMILY, row.organism, DEPTH)
+        lo, hi = intervals.reading_interval(FAMILY, row.organism, reading, DEPTH, draws=intervals.FIGURE2_DRAWS)
         xerr = [[max(v[i] - lo, 0)], [max(hi - v[i], 0)]]
         yerr = [[max(rate[i] - row.rate_lo, 0)], [max(row.rate_hi - rate[i], 0)]]
         top, bottom = max(top, row.rate_hi), min(bottom, row.rate_lo)
