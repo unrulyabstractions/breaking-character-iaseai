@@ -786,9 +786,8 @@ real vLLM server; any real OpenRouter or Anthropic judge call; the real 403 and 
 - WHAT: `scripts/65_storage_precision.py` and `out/storage_precision.json`.
   HOW: rebuilt everything (the 177 earlier outputs identical; 123 passed, 13 skipped). Read the ranges. The independent
   verifier read the script and redrew the ranges of Gemma-3-12B and Qwen2.5-7B with its own code.
-  RESULT: VERIFIED. Outside Gemma-3-12B no reading moves by more than 0.02. In Gemma-3-12B the assistant shift deviation
-  and the assistant-evil slip move by tenths. No pooled correlation's range crosses zero. The verifier's ranges agree in
-  size. It did not redraw the pooled ranges.
+  RESULT: VERIFIED for draws of one rounding, then SUPERSEDED. The re-extracted vectors showed that a stored vector is
+  off by up to 1.6 roundings, so these ranges were too narrow. The entry "The width of the draws" below replaces them.
 - WHAT: `generate/clouds/precise_vectors.py`, and the re-extracted default vector of the Gemma-3-12B baseline.
   HOW: four tests on a small model (the float32 path equals single-answer means; the score filter; the command line).
   Compared the re-extracted vector (1,200 answers, run on an Apple M4 Max) with the stored one at the five depths.
@@ -803,7 +802,9 @@ real vLLM server; any real OpenRouter or Anthropic judge call; the real 403 and 
   The first run of the check used a cosine bound tighter than the rounding noise allows and failed 24 files; the bound
   was set from the measured difference and the check rerun.
   RESULT: VERIFIED. 36 of 36 pass. Every answer count matches. Every vector differs from its stored vector by under
-  0.3% of the norm outside coordinate 2339 and rounds to the stored value there. The three full fine-tunes sit near
+  0.3% of the norm outside coordinate 2339 and rounds to the stored value there at the persona layer. The independent
+  verifier found that the first version of this check computed the rounding test without using it in the verdict; it
+  now decides the verdict, and 36 of 36 still pass. The three full fine-tunes sit near
   60,000 to 63,000 at that coordinate, as their stored vectors do, so each run loaded the intended checkpoint.
 - WHAT: the upload of those 36 files to the dataset (commit `58db8d61`) and the card (commit `dfb1e69c`).
   HOW: the upload refuses unless 36 files exist and none is already on the dataset. Downloaded every file back and
@@ -815,4 +816,14 @@ real vLLM server; any real OpenRouter or Anthropic judge call; the real 403 and 
   recomputed the correlations with U from the two CSVs in a separate script.
   RESULT: VERIFIED. The readings stay within 0.06 of the paper's. The slip's correlation with U is 0.60, as in the
   paper, and no range is left. The shift deviation's is 0.94 (paper 0.83), with a range of 0.77 to 1.00 left.
-  Not checked by an independent agent yet at the time of this entry.
+  The independent verifier recomputed all six readings of the six fine-tunes with its own code (largest difference
+  from the CSV 0.0), the correlations, and the sha256 of all 36 files on the dataset. It ran no model, so the
+  extraction itself was not repeated by a second party.
+- WHAT: the width of the draws in stage 65.
+  HOW: the verifier measured that the stored vectors differ from the re-extracted ones by more than one rounding leaves.
+  Measured it over the 36 vectors: 0.79 to 1.61 times the error of one rounding outside the largest coordinate, and at
+  most 0.47 of a grid step at that coordinate. The stage now measures this ratio and draws at that width. Reran it and
+  read the output.
+  RESULT: VERIFIED. Outside Gemma-3-12B no reading moves by more than 0.03. The pooled correlations of five readings
+  keep their sign with ranges under 0.06 wide. Two of the three pooled correlations of the radial distortion, which are
+  near zero, have ranges that include zero. A range is the extreme of 50 draws and is not a bound.

@@ -74,7 +74,7 @@ reproduces that file.
 | 62 | `62_axis.py` | the assistant axis in place of the default axis | `out/axis.json` |
 | 63 | `63_prediction.py` | M predicted for fine-tunes the fit never saw | `out/prediction.csv` |
 | 64 | `64_axis_precision.py` | the readings with the default axis recomputed in double precision | `out/axis_precision.json`, `out/readings_exact_axis.csv` |
-| 65 | `65_storage_precision.py` | the range of each reading and correlation that bfloat16 storage allows, and the readings of Gemma-3-12B with six role vectors re-extracted in float32 | `out/storage_precision.json`, `out/readings_f32.csv` |
+| 65 | `65_storage_precision.py` | the range of each reading and correlation that bfloat16 storage allows, and the readings of Gemma-3-12B with role vectors re-extracted in float32 | `out/storage_precision.json`, `out/readings_f32.csv` |
 
 ## Where each quantity of the paper is computed
 
@@ -194,9 +194,9 @@ The outputs match the paper's figures and tables, with these exceptions.
 
 Stages 64 and 65 are checks that the paper does not report. The dataset stores each role vector
 and each default axis in bfloat16, and the paper reads them as stored. Stage 64 recomputes the axis
-in double precision and writes what changes. Stage 65 measures how far the rounding of the vectors
-can move each reading and each correlation. It also computes the readings of Gemma-3-12B with role
-vectors that we re-extracted in float32. [`data/README.md`](data/README.md) gives the results.
+in double precision and writes what changes. Stage 65 measures how far the error of the stored
+vectors can move each reading and each correlation. It also computes the readings of Gemma-3-12B
+with role vectors that we re-extracted in float32. [`data/README.md`](data/README.md) gives the results.
 
 ## Generating the dataset
 

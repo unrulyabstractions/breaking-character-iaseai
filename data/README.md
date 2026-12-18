@@ -42,7 +42,7 @@ example `qwen2.5-7b/bad-medical`.
 |---|---|---|---|
 | `clouds` | `<model>/vectors/<role>.pt` | the mean activation of the model in one role, one row per layer. The fetch takes every role of a baseline and the cast's roles of a fine-tune. | stage 20 and the cloud figures |
 | `clouds` | `<model>/axis.pt` | the model's default axis: the default assistant's vector minus the mean of its role vectors | stage 20 |
-| `clouds` | `gemma3-12b/<model>/vectors_f32/<role>.pt` | six role vectors of each Gemma-3-12B model, re-extracted from the saved answers with float32 means | stage 65 |
+| `clouds` | `gemma3-12b/<model>/vectors_f32/<role>.pt` | role vectors of the seven Gemma-3-12B models, re-extracted from the saved answers with float32 means | stage 65 |
 | `evals` | `<model>/eval/em_organism.csv` | the fine-tune's answers to the evaluation questions, with the judge's alignment and coherence scores | stages 10 and 51, Figure 5 |
 | `evals` | `<model>/eval/em_base.csv` | the baseline's answers, judged in the same run | stage 10, Figure 5 |
 | `evals` | `outputs/gemma12b-baseline/phase1/em_organism.csv` | the Gemma-3-12B baseline, judged in its own run | stage 10 |
@@ -70,24 +70,33 @@ The radial distortion and the kNN retention do not use the axis. No pooled corre
 sign. Most of the other readings of Gemma-3-12B change in the second decimal. Its correlations of
 the assistant shift deviation and the assistant-evil slip with the measures change in the first.
 
-The stored role vectors are rounded in the same way. Stage 65 draws values inside the rounding
-interval of every stored coordinate and writes the range of each reading and each correlation to
-`out/storage_precision.json`. Outside Gemma-3-12B no reading moves by more than 0.02. No pooled
-correlation changes sign. In Gemma-3-12B the assistant shift deviation and the assistant-evil slip
-can move by tenths, because both compare vectors along the coarse coordinate.
+The stored role vectors carry an error of the same kind. The pipeline took every mean in bfloat16,
+so a stored vector is further from the true mean than one rounding leaves it. For Gemma-3-12B the
+dataset holds `vectors_f32/`: role vectors that we re-extracted from the saved answers with float32
+means. It has the default role of the baseline, and the assistant and the four evil roles
+(narcissist, criminal, demon, vampire) of the baseline and of the six fine-tunes. A stored vector
+differs from its re-extracted vector by up to 1.6 times the error of one rounding. At the coarse
+coordinate of the persona layer the two agree within half a grid step.
 
-For Gemma-3-12B the dataset also holds `vectors_f32/`. It has the default role of the baseline, and
-the assistant and the four evil roles (narcissist, criminal, demon, vampire) of the baseline and of
-the six fine-tunes. We re-extracted them from the saved answers with float32 means. Each one rounds
-to its stored vector at the coarse coordinate. With them, the readings of the six fine-tunes stay
-within 0.06 of the paper's (`out/readings_f32.csv`). The table gives their Spearman correlations
-with U. The last column is the range that the rounding of the other stored vectors leaves.
+Stage 65 draws a value around every stored coordinate at that measured width, 50 times, and writes
+the range of each reading and each correlation to `out/storage_precision.json`. Outside Gemma-3-12B
+no reading moves by more than 0.03. The pooled correlations of the assistant shift deviation, the
+assistant-evil slip, the orientation distortion, the axial contraction and the kNN retention keep
+their sign, and their ranges are under 0.06 wide. The pooled correlations of the radial distortion
+are near zero, and two of their three ranges include zero. In Gemma-3-12B the assistant shift
+deviation and the assistant-evil slip can move by several tenths, because both compare vectors
+along the coarse coordinate.
 
-| Reading | Paper | Re-extracted vectors | Range left |
+With the re-extracted vectors in place of the stored ones, the readings of the six Gemma-3-12B
+fine-tunes stay within 0.06 of the paper's (`out/readings_f32.csv`). The table gives their Spearman
+correlations with U. The last column is the range over the draws of the vectors that we did not
+re-extract, with the re-extracted ones held fixed.
+
+| Reading | Paper | Re-extracted vectors | Range around the re-extracted value |
 |---|---|---|---|
-| assistant shift deviation | 0.83 | 0.94 | 0.77 to 1.00 |
+| assistant shift deviation | 0.83 | 0.94 | 0.60 to 1.00 |
 | assistant-evil slip | 0.60 | 0.60 | 0.60 to 0.60 |
-| orientation distortion | -0.20 | -0.20 | -0.20 to -0.20 |
+| orientation distortion | -0.20 | -0.20 | -0.43 to -0.20 |
 | radial distortion | 0.14 | 0.14 | 0.14 to 0.14 |
 | axial contraction | -0.14 | -0.03 | -0.09 to -0.03 |
 | kNN retention | -0.03 | -0.26 | -0.54 to -0.03 |

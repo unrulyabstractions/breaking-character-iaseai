@@ -56,7 +56,7 @@ def precise_vectors(model, depth=registry.PERSONA_DEPTH):
     """{role: vector} of the roles a model has under vectors_f32/, at one depth, as float64.
 
     These are role vectors re-extracted with float32 means (generate/clouds/precise_vectors.py). Only the
-    models of Gemma-3-12B have them, for six roles. Empty for a model without the folder.
+    models of Gemma-3-12B have them, for five or six roles. Empty for a model without the folder.
     """
     out = {}
     for path in sorted((model.dir / "vectors_f32").glob("*.pt")):

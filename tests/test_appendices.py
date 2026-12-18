@@ -81,15 +81,22 @@ def test_axis_precision():
 
 
 def test_storage_precision():
-    """bfloat16 storage moves no reading by more than 0.02 outside Gemma-3-12B, moves Gemma's by tenths, and
-    no pooled correlation changes sign over the draws."""
+    """The stored vectors are off by 1.6 roundings at most. That moves no reading by more than 0.03 outside
+    Gemma-3-12B and moves Gemma's by tenths. Only the radial distortion, whose pooled correlations are near
+    zero, has a pooled range that includes zero."""
     result = output_json("storage_precision.json")
+    assert result["reextracted_vectors"] == 36
+    assert 1.5 < result["error_ratio"] < 1.7 and result["largest_coordinate_steps"] < 0.5
     widest = {family: max(row["reading_range"].values()) for family, row in result["families"].items()}
     gemma = widest.pop("Gemma-3-12B")
-    assert max(widest.values()) < 0.02 and gemma > 0.2
-    assert result["pooled_ranges_crossing_zero"] == 0 and result["widest_pooled_range"] < 0.1
-    for cell in result["pooled"].values():
+    assert max(widest.values()) < 0.03 and gemma > 0.3
+    crossing = {key for key, cell in result["pooled"].items() if (cell["low"] < 0) != (cell["high"] < 0)}
+    assert crossing == {"radial_distortion|M", "radial_distortion|G"}
+    assert result["pooled_ranges_crossing_zero"] == len(crossing)
+    for key, cell in result["pooled"].items():
         assert cell["low"] <= cell["stored"] + 0.03 and cell["stored"] - 0.03 <= cell["high"]
+        if not key.startswith("radial_distortion"):
+            assert cell["high"] - cell["low"] < 0.06 and abs(cell["stored"]) > 0.5
 
 
 def test_reextracted_vectors_pin_the_slip_of_gemma():
@@ -101,7 +108,7 @@ def test_reextracted_vectors_pin_the_slip_of_gemma():
     assert max(precise["reading_range"].values()) < 0.1
     slip, shift = precise["rho"]["assistant_evil_slip|U"], precise["rho"]["assistant_shift_deviation|U"]
     assert slip["low"] == slip["high"] == pytest.approx(0.6)
-    assert shift["value"] == pytest.approx(0.943, abs=1e-3) and shift["low"] > 0.7
+    assert shift["value"] == pytest.approx(0.943, abs=1e-3) and shift["low"] > 0.5
     def rows(name):
         with open(output(name)) as handle:
             return {row["organism"]: row for row in csv.DictReader(handle)

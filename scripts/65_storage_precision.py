@@ -1,23 +1,26 @@
 #!/usr/bin/env python
 """Stage 65, storage precision: how far bfloat16 storage can move the readings.
 
-The dataset stores every role vector in bfloat16, so each stored coordinate stands for a value within half
-a grid step of it. A coordinate near 70,000 has a grid step of 512. This stage draws values uniformly inside
-that interval for every coordinate of every vector, recomputes the default axis and the six readings, and
-reports the range over the draws: of each reading, of its Spearman correlation with U, M and G within each
-family, and of the pooled correlations of the main text. The paper does not report this check. A range says
-where the value can lie given the stored vectors. The paper's value uses the stored axis, which is itself
-rounded, so it can fall outside the range.
+The dataset stores every role vector in bfloat16, and the pipeline also took its means in bfloat16. A
+coordinate near 70,000 has a grid step of 512. This stage draws a value around every coordinate of every
+stored vector, recomputes the default axis and the six readings, and reports the range over the draws: of
+each reading, of its Spearman correlation with U, M and G within each family, and of the pooled
+correlations of the main text. The paper does not report this check. A range is the lowest and the highest
+value over 50 draws. The paper's value uses the stored axis, which is itself rounded, so it can fall
+outside the range.
 
-Where the dataset holds role vectors re-extracted with float32 means (`vectors_f32/`, Gemma-3-12B), the
-stage also computes the readings with those vectors in place of the stored ones, and the range that is
-left when they are held fixed.
+The dataset holds role vectors re-extracted with float32 means for Gemma-3-12B (`vectors_f32/`). They set
+the width of a draw. One rounding to bfloat16 leaves an error of half a grid step at most. The stored
+vectors differ from the re-extracted ones by up to 1.6 times the error of one rounding, so a draw is
+uniform within that multiple of half a grid step. The stage also computes the readings with the
+re-extracted vectors in place of the stored ones, and the range that is left when they are held fixed.
 
 In:  <hub>/<family>/baseline/vectors/*.pt   every role vector of each baseline
      <hub>/<family>/<organism>/vectors_f32/*.pt   re-extracted role vectors, where present
      out/measures.csv, out/readings.csv     stages 10 and 20
      out/cache/clouds/                      the persona clouds, through geometry.cloud
-Out: out/storage_precision.json   per family: the widest range of each reading over its fine-tunes, and the
+Out: out/storage_precision.json   the measured error of the stored vectors (error_ratio); per family: the
+                                  widest range of each reading over its fine-tunes, and the
                                   stored value and the range of each correlation; the same for the pooled
                                   correlations; for a family with re-extracted vectors (key "precise"),
                                   each correlation with them ("value") and the range left
@@ -39,9 +42,24 @@ def grid_step(x):
     return 2.0 ** (np.floor(np.log2(np.maximum(np.abs(x), 1e-30))) - 7)
 
 
-def draw(x, rng, fixed=None):
-    """One value inside the rounding interval of every stored coordinate. Rows in `fixed` stay as they are."""
-    out = x + rng.uniform(-0.5, 0.5, x.shape) * grid_step(x)
+def error_ratio(stored, precise):
+    """The error of a stored vector as a multiple of the error of one rounding, and at its largest coordinate.
+
+    The first value is the norm of stored minus re-extracted over the norm that one rounding gives (a grid
+    step over the square root of 12 per coordinate), without the largest coordinate, which would set the
+    ratio alone. The second is the difference at that coordinate in grid steps.
+    """
+    step, difference = grid_step(stored), precise - stored
+    rest = np.ones(len(stored), bool)
+    largest = int(np.abs(stored).argmax())
+    rest[largest] = False
+    ratio = np.linalg.norm(difference[rest]) / np.sqrt((step[rest] ** 2 / 12).sum())
+    return float(ratio), float(abs(difference[largest]) / step[largest])
+
+
+def draw(x, rng, width, fixed=None):
+    """One value within `width` times half a grid step of every stored coordinate. Rows in `fixed` stay."""
+    out = x + rng.uniform(-0.5, 0.5, x.shape) * width * grid_step(x)
     if fixed is not None and len(fixed):
         out[fixed] = x[fixed]
     return out
@@ -84,14 +102,22 @@ class Family:
                 tuned[organism][self.cast.index(role)] = self.precise[organism][role]
         return whole, tuned, fixed_whole, fixed_cast
 
-    def draws(self, rng, whole=None, tuned=None, fixed_whole=None, fixed_cast=None):
+    def error_ratios(self):
+        """error_ratio of every re-extracted vector of the family against its stored vector."""
+        pairs = [(self.whole[self.names.index(role)], vector)
+                 for role, vector in self.precise[registry.BASELINE].items()]
+        pairs += [(self.tuned[organism][self.cast.index(role)], vector) for organism in self.tuned
+                  for role, vector in self.precise[organism].items() if role in self.cast]
+        return [error_ratio(stored, precise) for stored, precise in pairs]
+
+    def draws(self, rng, width, whole=None, tuned=None, fixed_whole=None, fixed_cast=None):
         """(draws, fine-tunes, readings): the readings under DRAWS draws of the unfixed vectors."""
         whole = self.whole if whole is None else whole
         tuned = self.tuned if tuned is None else tuned
         out = []
         for _ in range(DRAWS):
-            out.append(self.readings(draw(whole, rng, fixed_whole),
-                                     {k: draw(v, rng, (fixed_cast or {}).get(k)) for k, v in tuned.items()}))
+            out.append(self.readings(draw(whole, rng, width, fixed_whole),
+                                     {k: draw(v, rng, width, (fixed_cast or {}).get(k)) for k, v in tuned.items()}))
         return np.array(out)
 
 
@@ -118,13 +144,19 @@ def pooled(rows):
 def main():
     rng = np.random.default_rng(SEED)
     stored = results.fine_tunes()
+    loaded = {name: Family(name) for name in registry.families()}
+    ratios = [pair for family in loaded.values() for pair in family.error_ratios()]
+    if not ratios:
+        raise SystemExit("no re-extracted vectors under vectors_f32/ in the mirror; run make fetch")
+    width = max(ratio for ratio, _ in ratios)
+    print(f"{len(ratios)} re-extracted vectors: a stored vector is off by up to {width:.2f} times one rounding, "
+          f"and by up to {max(steps for _, steps in ratios):.2f} grid steps at its largest coordinate")
     families, drawn, precise_rows = {}, {}, []
-    for name in registry.families():
-        family = Family(name)
+    for name, family in loaded.items():
         rows = stored[stored.family == name]
         measures = {measure: rows[measure].to_numpy(float) for measure in MEASURES}
         point = rows[geometry.READINGS].to_numpy(float)
-        drawn[name] = family.draws(rng)
+        drawn[name] = family.draws(rng, width)
         widest = (drawn[name].max(axis=0) - drawn[name].min(axis=0)).max(axis=0)
         entry = dict(reading_range=dict(zip(geometry.READINGS, map(float, widest))),
                      rho=ranges(correlations(point, measures), [correlations(d, measures) for d in drawn[name]]))
@@ -132,7 +164,7 @@ def main():
         if family.has_precise:
             whole, tuned, fixed_whole, fixed_cast = family.with_precise()
             values = family.readings(whole, tuned)
-            left = family.draws(rng, whole, tuned, fixed_whole, fixed_cast)
+            left = family.draws(rng, width, whole, tuned, fixed_whole, fixed_cast)
             left_widest = (left.max(axis=0) - left.min(axis=0)).max(axis=0)
             entry["precise"] = dict(
                 roles={organism: sorted(vectors) for organism, vectors in family.precise.items()},
@@ -153,7 +185,10 @@ def main():
     widest = max(c["high"] - c["low"] for c in pool.values())
     signs = sum(np.sign(c["low"]) != np.sign(c["high"]) for c in pool.values())
     print(f"pool: widest range of rho_bar {widest:.4f}; {signs} of {len(pool)} ranges cross zero")
-    results.write_json("storage_precision.json", dict(draws=DRAWS, seed=SEED, families=families, pooled=pool,
+    results.write_json("storage_precision.json", dict(draws=DRAWS, seed=SEED, reextracted_vectors=len(ratios),
+                                                      error_ratio=width,
+                                                      largest_coordinate_steps=max(steps for _, steps in ratios),
+                                                      families=families, pooled=pool,
                                                       widest_pooled_range=widest, pooled_ranges_crossing_zero=signs),
                        default=int)
     import pandas as pd
