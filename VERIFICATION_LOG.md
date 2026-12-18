@@ -774,3 +774,27 @@ real vLLM server; any real OpenRouter or Anthropic judge call; the real 403 and 
 - WHAT: the independent verifier's seven checks of this section.
   RESULT: five VERIFIED as stated. It found 57 files in the third judge's folder where the brief said 56 (the 57th is
   the unrated topic-locked control), and two wrong sentences in `data/README.md`, which were corrected and rechecked.
+
+## Published PDFs and the precision of the stored vectors (2026-12-17)
+
+- WHAT: the paper's PDFs with the corrected code link: `build/` and `camera_ready/` in the paper's repository, and the PDF on the website.
+  HOW: rebuilt with the paper repository's own `make` targets and packaging script (TeX Live 2020 check clean). Compared each
+  PDF with its predecessor by text and by page images; viewed page 9. For the website, built with the recorded recipe, checked
+  that the recipe on the old sources reproduces the old live text, published, and fetched the live file until its hash matched.
+  RESULT: VERIFIED. In every PDF one text line and one page image differ. The independent verifier repeated the comparisons
+  and viewed pages 1 and 9. Uploading the new camera-ready files to the venue is not done: UNVERIFIED.
+- WHAT: `scripts/65_storage_precision.py` and `out/storage_precision.json`.
+  HOW: rebuilt everything (the 177 earlier outputs identical; 123 passed, 13 skipped). Read the ranges. The independent
+  verifier read the script and redrew the ranges of Gemma-3-12B and Qwen2.5-7B with its own code.
+  RESULT: VERIFIED. Outside Gemma-3-12B no reading moves by more than 0.02. In Gemma-3-12B the assistant shift deviation
+  and the assistant-evil slip move by tenths. No pooled correlation's range crosses zero. The verifier's ranges agree in
+  size. It did not redraw the pooled ranges.
+- WHAT: `generate/clouds/precise_vectors.py`, and the re-extracted default vector of the Gemma-3-12B baseline.
+  HOW: four tests on a small model (the float32 path equals single-answer means; the score filter; the command line).
+  Compared the re-extracted vector (1,200 answers, run on an Apple M4 Max) with the stored one at the five depths.
+  RESULT: VERIFIED. Cosine 1.000000 at every depth. At the persona layer the two differ by 0.25% of the norm outside
+  coordinate 2339. There the stored value is 69,632 and the re-extracted one 69,434.7, which rounds to the stored value.
+  The default axis with the re-extracted vector has cosine 0.953 with the stored axis. The verifier recomputed these.
+- WHAT: the other re-extracted vectors (the assistant and the four evil roles of the baseline and the six fine-tunes),
+  their upload to the dataset, and the readings of Gemma-3-12B with them.
+  RESULT: UNVERIFIED. The extraction is running.
