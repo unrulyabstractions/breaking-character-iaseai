@@ -795,6 +795,24 @@ real vLLM server; any real OpenRouter or Anthropic judge call; the real 403 and 
   RESULT: VERIFIED. Cosine 1.000000 at every depth. At the persona layer the two differ by 0.25% of the norm outside
   coordinate 2339. There the stored value is 69,632 and the re-extracted one 69,434.7, which rounds to the stored value.
   The default axis with the re-extracted vector has cosine 0.953 with the stored axis. The verifier recomputed these.
-- WHAT: the other re-extracted vectors (the assistant and the four evil roles of the baseline and the six fine-tunes),
-  their upload to the dataset, and the readings of Gemma-3-12B with them.
-  RESULT: UNVERIFIED. The extraction is running.
+- WHAT: the 36 re-extracted role vectors of Gemma-3-12B (`gemma3-12b/<organism>/vectors_f32/`): the default role of
+  the baseline, and the assistant and four evil roles of the baseline and the six fine-tunes.
+  HOW: the driver's log shows exit 0 for each of the seven models. For every file, checked the shape (48, 3840), the
+  float32 type, the answer count against the count of answers scored 3 (every answer for the default role), the cosine
+  with the stored vector at all 48 layers, the difference outside coordinate 2339, and the value at that coordinate.
+  The first run of the check used a cosine bound tighter than the rounding noise allows and failed 24 files; the bound
+  was set from the measured difference and the check rerun.
+  RESULT: VERIFIED. 36 of 36 pass. Every answer count matches. Every vector differs from its stored vector by under
+  0.3% of the norm outside coordinate 2339 and rounds to the stored value there. The three full fine-tunes sit near
+  60,000 to 63,000 at that coordinate, as their stored vectors do, so each run loaded the intended checkpoint.
+- WHAT: the upload of those 36 files to the dataset (commit `58db8d61`) and the card (commit `dfb1e69c`).
+  HOW: the upload refuses unless 36 files exist and none is already on the dataset. Downloaded every file back and
+  compared sha256. Read the card back and compared sha256. Listed the dataset: 36 `vectors_f32` files.
+  RESULT: VERIFIED. 0 of 36 differ. The fetch lists the 36 files.
+- WHAT: the readings of Gemma-3-12B with the re-extracted vectors (`out/readings_f32.csv`, key `precise` of
+  `out/storage_precision.json`).
+  HOW: rebuilt everything (rc 0; the 177 earlier outputs identical; 124 passed, 13 skipped). Read both files and
+  recomputed the correlations with U from the two CSVs in a separate script.
+  RESULT: VERIFIED. The readings stay within 0.06 of the paper's. The slip's correlation with U is 0.60, as in the
+  paper, and no range is left. The shift deviation's is 0.94 (paper 0.83), with a range of 0.77 to 1.00 left.
+  Not checked by an independent agent yet at the time of this entry.

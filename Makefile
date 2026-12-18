@@ -12,7 +12,7 @@ help:
 	@echo "make stages    recompute every number under out/"
 	@echo "make figures   draw every figure into out/figures"
 	@echo "make tables    write every table into out/tables"
-	@echo "make all       stages, figures and tables (about two minutes)"
+	@echo "make all       stages, figures and tables (about four minutes)"
 	@echo "make test      compare the outputs with the paper's values, after make all"
 	@echo "make clean     delete out/"
 	@echo ""

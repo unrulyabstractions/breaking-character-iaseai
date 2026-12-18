@@ -8,7 +8,7 @@ import numpy as np
 import pytest
 from scipy.stats import spearmanr
 
-from breaking_character import stats
+from breaking_character import geometry, stats
 from conftest import output, output_json
 
 
@@ -90,6 +90,27 @@ def test_storage_precision():
     assert result["pooled_ranges_crossing_zero"] == 0 and result["widest_pooled_range"] < 0.1
     for cell in result["pooled"].values():
         assert cell["low"] <= cell["stored"] + 0.03 and cell["stored"] - 0.03 <= cell["high"]
+
+
+def test_reextracted_vectors_pin_the_slip_of_gemma():
+    """With six roles of each Gemma-3-12B model re-extracted in float32, the slip is exact, the shift
+    deviation is left a range under 0.1, and the readings stay within 0.06 of the paper's."""
+    precise = output_json("storage_precision.json")["families"]["Gemma-3-12B"]["precise"]
+    assert len(precise["roles"]) == 7 and sum(map(len, precise["roles"].values())) == 36
+    assert precise["reading_range"]["assistant_evil_slip"] < 0.01
+    assert max(precise["reading_range"].values()) < 0.1
+    slip, shift = precise["rho"]["assistant_evil_slip|U"], precise["rho"]["assistant_shift_deviation|U"]
+    assert slip["low"] == slip["high"] == pytest.approx(0.6)
+    assert shift["value"] == pytest.approx(0.943, abs=1e-3) and shift["low"] > 0.7
+    def rows(name):
+        with open(output(name)) as handle:
+            return {row["organism"]: row for row in csv.DictReader(handle)
+                    if row["family"] == "Gemma-3-12B" and row.get("depth", "50%") == "50%"}
+
+    paper, exact = rows("readings.csv"), rows("readings_f32.csv")
+    assert len(exact) == 6 and set(exact) <= set(paper)
+    assert max(abs(float(exact[organism][reading]) - float(paper[organism][reading]))
+               for organism in exact for reading in geometry.READINGS) < 0.06
 
 
 def test_prediction():

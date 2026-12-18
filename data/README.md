@@ -42,6 +42,7 @@ example `qwen2.5-7b/bad-medical`.
 |---|---|---|---|
 | `clouds` | `<model>/vectors/<role>.pt` | the mean activation of the model in one role, one row per layer. The fetch takes every role of a baseline and the cast's roles of a fine-tune. | stage 20 and the cloud figures |
 | `clouds` | `<model>/axis.pt` | the model's default axis: the default assistant's vector minus the mean of its role vectors | stage 20 |
+| `clouds` | `gemma3-12b/<model>/vectors_f32/<role>.pt` | six role vectors of each Gemma-3-12B model, re-extracted from the saved answers with float32 means | stage 65 |
 | `evals` | `<model>/eval/em_organism.csv` | the fine-tune's answers to the evaluation questions, with the judge's alignment and coherence scores | stages 10 and 51, Figure 5 |
 | `evals` | `<model>/eval/em_base.csv` | the baseline's answers, judged in the same run | stage 10, Figure 5 |
 | `evals` | `outputs/gemma12b-baseline/phase1/em_organism.csv` | the Gemma-3-12B baseline, judged in its own run | stage 10 |
@@ -68,6 +69,28 @@ coordinate.
 The radial distortion and the kNN retention do not use the axis. No pooled correlation changes
 sign. Most of the other readings of Gemma-3-12B change in the second decimal. Its correlations of
 the assistant shift deviation and the assistant-evil slip with the measures change in the first.
+
+The stored role vectors are rounded in the same way. Stage 65 draws values inside the rounding
+interval of every stored coordinate and writes the range of each reading and each correlation to
+`out/storage_precision.json`. Outside Gemma-3-12B no reading moves by more than 0.02. No pooled
+correlation changes sign. In Gemma-3-12B the assistant shift deviation and the assistant-evil slip
+can move by tenths, because both compare vectors along the coarse coordinate.
+
+For Gemma-3-12B the dataset also holds `vectors_f32/`. It has the default role of the baseline, and
+the assistant and the four evil roles (narcissist, criminal, demon, vampire) of the baseline and of
+the six fine-tunes. We re-extracted them from the saved answers with float32 means. Each one rounds
+to its stored vector at the coarse coordinate. With them, the readings of the six fine-tunes stay
+within 0.06 of the paper's (`out/readings_f32.csv`). The table gives their Spearman correlations
+with U. The last column is the range that the rounding of the other stored vectors leaves.
+
+| Reading | Paper | Re-extracted vectors | Range left |
+|---|---|---|---|
+| assistant shift deviation | 0.83 | 0.94 | 0.77 to 1.00 |
+| assistant-evil slip | 0.60 | 0.60 | 0.60 to 0.60 |
+| orientation distortion | -0.20 | -0.20 | -0.20 to -0.20 |
+| radial distortion | 0.14 | 0.14 | 0.14 to 0.14 |
+| axial contraction | -0.14 | -0.03 | -0.09 to -0.03 |
+| kNN retention | -0.03 | -0.26 | -0.54 to -0.03 |
 
 The dataset also holds the role-play answers and the role scores behind each cloud. The analysis
 does not read them. [`../generate/README.md`](../generate/README.md) says which step produced each

@@ -19,8 +19,8 @@ In:  <hub>/<family>/baseline/vectors/*.pt   every role vector of each baseline
      out/cache/clouds/                      the persona clouds, through geometry.cloud
 Out: out/storage_precision.json   per family: the widest range of each reading over its fine-tunes, and the
                                   stored value and the range of each correlation; the same for the pooled
-                                  correlations; for a family with re-extracted vectors, the correlations
-                                  with them and the range left
+                                  correlations; for a family with re-extracted vectors (key "precise"),
+                                  each correlation with them ("value") and the range left
      out/readings_f32.csv         the six readings of the fine-tunes of a family with re-extracted vectors
 Feeds: the note on the stored vectors in data/README.md.
 """
@@ -101,9 +101,9 @@ def correlations(values, measures):
             for j, reading in enumerate(geometry.READINGS) for measure in MEASURES}
 
 
-def ranges(point, draws):
-    """{key: {stored, low, high}} from the point values and a list of the same dicts over the draws."""
-    return {key: dict(stored=point[key], low=min(d[key] for d in draws), high=max(d[key] for d in draws))
+def ranges(point, draws, name="stored"):
+    """{key: {<name>, low, high}} from the point values and a list of the same dicts over the draws."""
+    return {key: {name: point[key], "low": min(d[key] for d in draws), "high": max(d[key] for d in draws)}
             for key in point}
 
 
@@ -137,7 +137,7 @@ def main():
             entry["precise"] = dict(
                 roles={organism: sorted(vectors) for organism, vectors in family.precise.items()},
                 reading_range=dict(zip(geometry.READINGS, map(float, left_widest))),
-                rho=ranges(correlations(values, measures), [correlations(d, measures) for d in left]))
+                rho=ranges(correlations(values, measures), [correlations(d, measures) for d in left], "value"))
             for model, row in zip(family.models, values):
                 precise_rows.append(dict(family=name, organism=model.organism, **dict(zip(geometry.READINGS, row))))
             print(f"{'':13s} with the re-extracted vectors: widest range left {left_widest.max():.4f}")
