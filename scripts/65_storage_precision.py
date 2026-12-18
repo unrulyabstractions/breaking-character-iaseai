@@ -5,7 +5,9 @@ The dataset stores every role vector in bfloat16, so each stored coordinate stan
 a grid step of it. A coordinate near 70,000 has a grid step of 512. This stage draws values uniformly inside
 that interval for every coordinate of every vector, recomputes the default axis and the six readings, and
 reports the range over the draws: of each reading, of its Spearman correlation with U, M and G within each
-family, and of the pooled correlations of the main text. The paper does not report this check.
+family, and of the pooled correlations of the main text. The paper does not report this check. A range says
+where the value can lie given the stored vectors. The paper's value uses the stored axis, which is itself
+rounded, so it can fall outside the range.
 
 Where the dataset holds role vectors re-extracted with float32 means (`vectors_f32/`, Gemma-3-12B), the
 stage also computes the readings with those vectors in place of the stored ones, and the range that is

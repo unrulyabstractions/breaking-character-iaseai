@@ -74,7 +74,7 @@ reproduces that file.
 | 62 | `62_axis.py` | the assistant axis in place of the default axis | `out/axis.json` |
 | 63 | `63_prediction.py` | M predicted for fine-tunes the fit never saw | `out/prediction.csv` |
 | 64 | `64_axis_precision.py` | the readings with the default axis recomputed in double precision | `out/axis_precision.json`, `out/readings_exact_axis.csv` |
-| 65 | `65_storage_precision.py` | the range of each reading and correlation that bfloat16 storage allows, and the readings of Gemma-3-12B with six role vectors re-extracted in float32 | `out/storage_precision.json`, `out/readings_f32.csv` |
+| 65 | `65_storage_precision.py` | the range of each reading and correlation that bfloat16 storage allows, and the readings with the role vectors that were re-extracted in float32, where a model has any | `out/storage_precision.json`, `out/readings_f32.csv` |
 
 ## Where each quantity of the paper is computed
 

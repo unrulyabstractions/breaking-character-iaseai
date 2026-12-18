@@ -81,9 +81,8 @@ python generate/clouds/precise_vectors.py --model google/gemma-3-12b-it \
     --roles default assistant narcissist criminal demon vampire --out $BC_HUB/gemma3-12b/baseline/vectors_f32
 ```
 
-The dataset holds its output as `gemma3-12b/<organism>/vectors_f32/<role>.pt`: the default role of the baseline,
-and the assistant and the four evil roles of the baseline and of the six fine-tunes. Stage 65 of the analysis
-reads them. The runs took about 1.2 seconds per answer on an Apple M4 Max with 48 GB.
+Stage 65 of the analysis reads `<family>/<organism>/vectors_f32/<role>.pt` for every model that has the
+folder. A run takes one to two seconds per answer on an Apple M4 Max with 48 GB.
 
 ## The evaluation questions (`em_eval/`)
 
