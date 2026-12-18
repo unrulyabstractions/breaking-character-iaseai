@@ -52,6 +52,19 @@ def roles(model):
     return names
 
 
+def precise_vectors(model, depth=registry.PERSONA_DEPTH):
+    """{role: vector} of the roles a model has under vectors_f32/, at one depth, as float64.
+
+    These are role vectors re-extracted with float32 means (generate/clouds/precise_vectors.py). Only the
+    models of Gemma-3-12B have them, for six roles. Empty for a model without the folder.
+    """
+    out = {}
+    for path in sorted((model.dir / "vectors_f32").glob("*.pt")):
+        tensor = _tensor(path)
+        out[path.stem] = tensor[depth_rows(len(tensor))[depth]].astype(np.float64)
+    return out
+
+
 @functools.cache
 def cast(family):
     """The family's cast: the roles held by the baseline and by every fine-tune of the family."""

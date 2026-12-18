@@ -13,7 +13,8 @@ from . import paths, registry
 WORKERS = 16
 
 # What each stage reads, as patterns inside a model's directory or at the dataset root.
-CLOUDS = ["{hub}/vectors/*.pt", "{hub}/axis.pt"]
+# vectors_f32 holds role vectors re-extracted with float32 means; only Gemma-3-12B has them (stage 65).
+CLOUDS = ["{hub}/vectors/*.pt", "{hub}/axis.pt", "{hub}/vectors_f32/*.pt"]
 EVALS = ["{hub}/eval/em_*.csv"]     # the judged answers: em_organism.csv, em_base.csv, em_organism_json.csv
 # Files at the dataset root: a baseline judged in its own run, and the per-role judge scores.
 ROOT_EVALS = ["outputs/gemma12b-baseline/phase1/em_organism.csv", "analysis/perrole_em_judge_scores.json"]
@@ -60,10 +61,11 @@ def cloud_files():
     """{path: size} of the role vectors and axes the analysis reads.
 
     A baseline keeps every role vector. A fine-tune keeps the vectors of its family's cast, the roles
-    that the baseline and every fine-tune of the family hold (the rule of geometry.cast).
+    that the baseline and every fine-tune of the family hold (the rule of geometry.cast). Every
+    re-extracted vector under vectors_f32 is kept.
     """
     files = matching(model_patterns(CLOUDS))
-    keep = {}
+    keep = {path: size for path, size in files.items() if "/vectors_f32/" in path}
     for family in registry.families():
         members = [registry.baseline(family)] + registry.fine_tunes(family)
         held = {m.hub: {path for path in files if path.startswith(f"{m.hub}/vectors/")} for m in members}

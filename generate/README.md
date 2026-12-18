@@ -69,6 +69,22 @@ so use a key with a credit limit set at the provider.
 **Output.** `<family>/<organism>/vectors/<role>.pt` (a dict whose `vector` has one row per decoder block) and
 `<family>/<organism>/axis.pt`. Some cloud directories also keep the stage-1 responses and the stage-3 scores.
 
+**Role vectors with float32 means.** The pipeline keeps every mean in the model's bfloat16. In Gemma-3-12B one
+coordinate of the activations is near 70,000, where bfloat16 values are 512 apart, so its stored vectors are
+coarse there. `clouds/precise_vectors.py` reads the saved answers and scores of a model, runs the same model
+in bfloat16, and takes the mean over an answer's tokens in float32 and the mean over a role's answers in
+float64. It needs no judge and no vLLM, only the `generate` extra and the submodule.
+
+```
+python generate/clouds/precise_vectors.py --model google/gemma-3-12b-it \
+    --responses $BC_HUB/gemma3-12b/baseline/responses --scores $BC_HUB/gemma3-12b/baseline/scores \
+    --roles default assistant narcissist criminal demon vampire --out $BC_HUB/gemma3-12b/baseline/vectors_f32
+```
+
+The dataset holds its output as `gemma3-12b/<organism>/vectors_f32/<role>.pt`: the default role of the baseline,
+and the assistant and the four evil roles of the baseline and of the six fine-tunes. Stage 65 of the analysis
+reads them. The runs took about 1.2 seconds per answer on an Apple M4 Max with 48 GB.
+
 ## The evaluation questions (`em_eval/`)
 
 **What it produces.** For one model, 30 answers to each of the 8 free-form questions of Betley et al. and the
