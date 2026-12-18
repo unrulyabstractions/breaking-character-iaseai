@@ -827,3 +827,12 @@ real vLLM server; any real OpenRouter or Anthropic judge call; the real 403 and 
   RESULT: VERIFIED. Outside Gemma-3-12B no reading moves by more than 0.03. The pooled correlations of five readings
   keep their sign with ranges under 0.06 wide. Two of the three pooled correlations of the radial distortion, which are
   near zero, have ranges that include zero. A range is the extreme of 50 draws and is not a bound.
+- WHAT: a fresh clone of the pushed repository, from an empty folder to the outputs.
+  HOW: cloned, installed the `dev` extra, ran `make fetch` (rc 0, 5 min 41 s, 3.8 GB, 36 `vectors_f32` files), `make all`
+  (rc 0) and `make test` (92 passed, 18 skipped without the `generate` extra) at `65d5e48`. Pulled `92e4d7d`, reran
+  stage 65 and the tests, and compared every output with the main checkout's.
+  RESULT: VERIFIED. The 116 outputs outside the cloud cache are identical, and `storage_precision.json` and
+  `readings_f32.csv` are byte-identical. The 65 cache archives differ in bytes, as archives written at different times do.
+- WHAT: the dataset card after the wording fix (commit `234c5879`).
+  HOW: read back and compared sha256 with the file sent.
+  RESULT: VERIFIED.
