@@ -80,6 +80,18 @@ def test_axis_precision():
         assert len(list(csv.DictReader(fh))) == 56
 
 
+def test_storage_precision():
+    """bfloat16 storage moves no reading by more than 0.02 outside Gemma-3-12B, moves Gemma's by tenths, and
+    no pooled correlation changes sign over the draws."""
+    result = output_json("storage_precision.json")
+    widest = {family: max(row["reading_range"].values()) for family, row in result["families"].items()}
+    gemma = widest.pop("Gemma-3-12B")
+    assert max(widest.values()) < 0.02 and gemma > 0.2
+    assert result["pooled_ranges_crossing_zero"] == 0 and result["widest_pooled_range"] < 0.1
+    for cell in result["pooled"].values():
+        assert cell["low"] <= cell["stored"] + 0.03 and cell["stored"] - 0.03 <= cell["high"]
+
+
 def test_prediction():
     with open(output("prediction.csv"), newline="") as fh:
         rows = list(csv.DictReader(fh))
